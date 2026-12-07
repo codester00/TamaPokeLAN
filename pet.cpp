@@ -705,6 +705,7 @@ void Pet::begin() {
 
 void Pet::newEgg() {
   ceremony = CER_NONE;
+  ceremonyWaiting = false;
   neglectTicks = 0;
   unattended = 0;     // a different creature: a fresh grace window
   petStep = 0;
@@ -750,6 +751,11 @@ void Pet::newEgg() {
   ageMinutes = 0;
   careMistakes = 0;
   mistakeCooldown = 0;
+  // the last creature's declines are not this one's (v4.14): they outlived it,
+  // so a decline at level 40 held the next creature's evolution until 41
+  evoDeclinedLv = 0;
+  evoDeclinedAge = 0;
+  farDeclinedAge = 0;
   sleeping = false;
   frozen = false;
   save();
@@ -831,22 +837,26 @@ void Pet::syncClock(uint32_t nowEpoch) {
   // dawn, gets up for the day, passes out at night when drained, and the
   // 8-hour window, slip-ups and a runaway all count as they would have.
   const uint32_t from = nowEpoch - mins * 60;
+  uint32_t applied = 0;
   for (uint32_t i = 0; i < mins; i++) {
     lastSeenEpoch = from + (i + 1) * 60;
     minuteStep(false);
+    applied++;
+    if (ceremony != CER_NONE) break;   // it ran away while the board was off
   }
   lastSeenEpoch = nowEpoch;
   if (!isEgg()) {
     // la evolucion NO se aplica offline: queda lista y la dispara el usuario
     // tocando al bicho cuando vuelve (para que vea la transformacion)
   }
-  Serial.printf("offline: %u min applied (lv.%u)\n", mins, level());
+  Serial.printf("offline: %u of %u min applied (lv.%u)%s\n", applied, mins, level(),
+                ceremony == CER_RUNAWAY ? ", it ran away" : "");
   save();
 }
 
 void Pet::update(uint32_t nowMs) {
   // fin de ceremonia: la criatura se va y queda un huevo nuevo
-  if (ceremony != CER_NONE && !timerRunning(millis(), ceremonyUntil)) {
+  if (ceremony != CER_NONE && !ceremonyWaiting && !timerRunning(millis(), ceremonyUntil)) {
     snapshotForParty();  // hand it over BEFORE newEgg() erases everything
     newEgg();
     return;
@@ -898,7 +908,7 @@ void Pet::minuteStep(bool live) {
   // floor change cannot quietly start penalising the 8 hours again.
   if (mistakeCooldown > 0) mistakeCooldown--;
   if (unattended >= GRACE_MIN && lowestStat() <= 10 && mistakeCooldown == 0) {
-    careMistakes++;
+    addCareMistake();
     mistakeCooldown = 60;
     if (bond > 1) bond--;  // el descuido enfria el vinculo, pero sin arrasarlo:
                            // a -3 cada 30 min se perdia mucho mas de lo que se
@@ -908,17 +918,27 @@ void Pet::minuteStep(bool live) {
   checkMedals();  // la evolucion la dispara el usuario (canEvolveNow + tap), no el tick
   checkLearnGates();
 
-  // abandono total: con TODO a cero durante una hora queda lista para escaparse;
-  // NO se va sola, la dispara el usuario con el boton (final triste, lo presencia)
+  // Total neglect: everything at zero for an hour, past the 8-hour window, and
+  // it RUNS AWAY BY ITSELF (v4.14, the owner's call). It used to wait for the
+  // player to tap a button, so a forgotten creature was never forgotten -- it
+  // waited, sometimes for weeks, and a dialog or a closed screen kept it
+  // waiting. Nothing on screen can stop it now: the held ceremony is shown
+  // when the player is next there to see it. Only an open fight, trade or LAN
+  // session (holdRunaway) defers it, to the first minute after it closes.
   if (inTotalNeglect() && unattended >= GRACE_MIN) {   // the window forgives even this
     if (neglectTicks < RUNAWAY_TICKS) neglectTicks++;
   } else {
     neglectTicks = 0;  // un solo cuidado la salva
   }
+  if (canRunawayNow() && !holdRunaway) {
+    startRunaway(true);
+    return;            // it is gone: no more of this minute
+  }
 
-  // Night and drained: it passes out (v4.13). This wins over a runaway armed
-  // the same evening -- asleep it cannot run away, and it wakes at 06:00 with
-  // its energy back -- so a forgotten creature runs away the next day instead.
+  // Night and drained: it passes out (v4.13). Since v4.14 a creature that met
+  // the runaway's terms has already gone above; one that only nears them
+  // passes out, wakes at 06:00 with its energy back, and runs away by itself
+  // the moment it meets them awake again.
   passOutCheck();
 
   // autoguardado periodico: NO escribir a flash aqui (corre dentro del loop,
@@ -940,7 +960,7 @@ void Pet::passOutCheck() {
   passOutMin = 0;
   sleeping = true;
   sleepAuto = SLEEP_PASSED;
-  careMistakes++;             // passing out on the floor is a slip-up
+  addCareMistake();           // passing out on the floor is a slip-up
   if (bond > 1) bond--;
   mistakeCooldown = 0;        // and the hourly ones start the moment it wakes
   pendingSave = true;
@@ -954,6 +974,7 @@ void Pet::passOutCheck() {
 void Pet::reviveFrom(const PartyMon &m) {
   if (m.empty()) return;
   ceremony = CER_NONE;
+  ceremonyWaiting = false;
   neglectTicks = 0;
   unattended = 0;     // a different creature: a fresh grace window
   petStep = 0;
@@ -1039,6 +1060,7 @@ PartyMon Pet::toPartyMon() const {
 bool Pet::switchTo(const PartyMon &m) {
   if (m.empty()) return false;
   ceremony = CER_NONE;
+  ceremonyWaiting = false;
   neglectTicks = 0;
   unattended = 0;     // a different creature: a fresh grace window
   petStep = 0;
@@ -1953,6 +1975,9 @@ bool Pet::canFarewellNow() const {
 // ever. A creature already marked for its trade evolution (traded, or the
 // Linking Cord) does have one ahead, and waits for it like any other.
 bool Pet::evolutionAhead() const {
+  // At MAX_LEVEL a declined evolution stops holding the farewell (v4.14): the
+  // player who keeps the form gets both offers, the evolution again each day.
+  if (level() >= MAX_LEVEL && evoDeclinedLv >= MAX_LEVEL) return false;
   switch (evoInfo().status) {
     case EVO_LEVELS: case EVO_BLOCKED: case EVO_READY:
       // a target this card cannot draw never comes (canEvolveNow()'s rule)
@@ -1962,8 +1987,9 @@ bool Pet::evolutionAhead() const {
   }
 }
 
-// abandono total durante 1h: lista para escaparse. La dispara el usuario con el
-// boton (final triste); cuidarla un solo tick la salva (neglectTicks se resetea)
+// Total neglect for an hour: it runs away. minuteStep() starts it by itself
+// (v4.14); the button and the console RUN still can. One tick of care saves
+// it (neglectTicks resets).
 bool Pet::canRunawayNow() const {
   if (frozen || settingOn(SET_NO_RUNAWAY)) return false;   // the console's RUN still works
   // inTotalNeglect() as well as the counter, and NOT just the counter. The
@@ -2015,13 +2041,22 @@ void Pet::startFarewell() {
   save();
 }
 
-void Pet::startRunaway() {
+void Pet::startRunaway(bool held) {
   if (isEgg() || ceremony != CER_NONE) return;
   lastEnd = CER_RUNAWAY;
   ceremony = CER_RUNAWAY;
   ceremonyUntil = millis() + CEREMONY_MS;
-  sfxPlay(SFX_BYE);
+  ceremonyWaiting = held;   // shown in full once somebody is there to see it
+  learnQCount = 0;          // no move offer stands between the player and this
+  if (!held) sfxPlay(SFX_BYE);
   save();
+}
+
+void Pet::ceremonySeen() {
+  if (!ceremonyWaiting) return;
+  ceremonyWaiting = false;
+  ceremonyUntil = millis() + CEREMONY_MS;
+  sfxPlay(SFX_BYE);
 }
 
 void Pet::release() {
@@ -2212,8 +2247,13 @@ Pet::EvoInfo Pet::evoInfo() const {
   // evoPen is the day owed for retiring the PREVIOUS creature early. It rides
   // on the same threshold careMistakes already moves, so there is one rule for
   // "this creature evolves later" rather than two that can disagree.
+  // At MAX_LEVEL the levels stop gating (v4.14): mistakes and the early-retire
+  // day can push the threshold past 100, and a creature that never levels
+  // again would then never evolve -- or be offered its farewell, which waits
+  // for an evolution ahead. From 100 only care decides, checked like any
+  // other READY; wantEvolveButton() re-offers a decline once a day.
   uint16_t needed = (uint16_t)(d.evolveLevel + careMistakes + evoPen);
-  if (level() < needed) {
+  if (level() < needed && level() < MAX_LEVEL) {
     e.status = EVO_LEVELS;
     e.levelsLeft = (uint16_t)(needed - level());
     return e;
@@ -2243,6 +2283,8 @@ void Pet::evolve() {
 void Pet::evolveInto(int16_t next, bool byTrade) {
   prevSpeciesId = speciesId;
   speciesId = next;
+  evoDeclinedLv = 0;   // a decline was this form's; the new one may evolve again
+  evoDeclinedAge = 0;
   // Nincada's shell (v3.82): the sketch decides whether a Shedinja comes too.
   for (int i = 0; i < BRANCH_EVO_COUNT; i++)
     if (BRANCH_EVOS[i].kind == BR_SHED && BRANCH_EVOS[i].from == prevSpeciesId &&

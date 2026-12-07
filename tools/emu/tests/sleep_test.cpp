@@ -67,7 +67,7 @@ static bool same(const Pet &a, const Pet &b, const char *what){
             a.sleeping == b.sleeping && a.sleepAuto == b.sleepAuto &&
             a.careMistakes == b.careMistakes && a.unattended == b.unattended &&
             a.canRunawayNow() == b.canRunawayNow() && a.ageMinutes == b.ageMinutes &&
-            a.bond == b.bond;
+            a.bond == b.bond && a.ceremony == b.ceremony;
   if (!ok)
     printf("      on : food=%u joy=%u ene=%u hyg=%u slept=%d/%u mist=%u un=%u run=%d\n"
            "      off: food=%u joy=%u ene=%u hyg=%u slept=%d/%u mist=%u un=%u run=%d\n",
@@ -157,25 +157,37 @@ int main(){
     ck(p.energy <= GRACE_FLOOR + 5, "running on empty by late morning");
   }
 
-  // --- 6. a forgotten pet: passing out wins over a runaway at night, and the
-  //     runaway waits for the next day. It wakes at 06:00 already neglected,
-  //     with no sleep floors under it, so the slip-ups start at once.
+  // --- 6. a forgotten pet RUNS AWAY BY ITSELF (v4.14, the owner's rule):
+  //     all four at zero past the window, it is gone an hour later -- no tap,
+  //     no dialog, and its ceremony waits to be seen.
   {
     Pet p; fresh(p, T(1, 17));
     p.fullness = p.joy = p.energy = p.hygiene = 0;
     p.unattended = GRACE_MIN;                // the 8 hours long gone
-    runTo(p, T(1, 19, 30));
-    ck(p.canRunawayNow(), "all four at zero for an hour: a runaway is armed by 19:30");
+    runTo(p, T(1, 17) + (RUNAWAY_TICKS - 1) * 60);
+    ck(p.ceremony == CER_NONE, "under an hour at zero: still here");
+    runTo(p, T(1, 17) + (RUNAWAY_TICKS + 1) * 60);
+    ck(p.ceremony == CER_RUNAWAY && p.ceremonyHeld(), "an hour at zero: it ran away by itself, its ceremony waiting to be seen");
+    uint32_t age = p.ageMinutes;
+    runTo(p, T(1, 23));
+    ck(p.ceremony == CER_RUNAWAY && p.ageMinutes == age, "and time stands still: it is gone");
+  }
+
+  // --- 6a. nearly forgotten at night: it passes out before it meets the
+  //      runaway's terms, wakes at 06:00 with its energy back, and runs away
+  //      by itself once it meets them awake -- before the next night.
+  {
+    Pet p; fresh(p, T(1, NAP_END));
+    p.energy = 0; p.unattended = GRACE_MIN;
+    p.fullness = p.joy = p.hygiene = 30;     // not yet at zero when it drops
     runTo(p, T(1, NAP_END) + PASSOUT_MIN * 60 + 60);
-    ck(p.sleeping && p.sleepAuto == SLEEP_PASSED, "but at night it passes out anyway");
-    ck(!p.canRunawayNow(), "and asleep it cannot run away");
+    ck(p.sleeping && p.sleepAuto == SLEEP_PASSED && p.ceremony == CER_NONE, "drained at night: it passes out first");
     runTo(p, T(2, NAP_START) - 60);
     uint16_t mistakes = p.careMistakes;
     runTo(p, T(2, NAP_START, 3));
-    ck(!p.sleeping && p.careMistakes > mistakes, "up at 06:00, and the slip-ups start at once");
-    ck(!p.canRunawayNow(), "with its energy back it cannot run away in the morning");
+    ck(!p.sleeping && p.ceremony == CER_NONE && p.careMistakes > mistakes, "up at 06:00, still here, and the slip-ups start at once");
     runTo(p, T(2, 20) - 60);
-    ck(p.canRunawayNow(), "but left alone all day, the runaway comes before the next night");
+    ck(p.ceremony == CER_RUNAWAY, "left alone after it wakes, it runs away by itself before the next night");
   }
 
   // --- 6b. a poor night: after passing out, food, joy and hygiene fall

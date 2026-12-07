@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.13"
+#define FW_VERSION "4.14"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -1590,6 +1590,9 @@ void loop() {
     uint32_t t0;
     ~PassTimer() { if (!serialCommandRan) slowCheck("whole loop", t0); loopEnd = millis(); }
   } pass{ now };
+  // A forgotten creature runs away by itself (v4.14), but never out of an open
+  // fight, trade or LAN session: those finish first.
+  pet.holdRunaway = battleOpen || tradeOpen || lanOpen;
   TIMED("pet update", pet.update(now));
 
   // The link is pumped here rather than from the LAN screen, because it has to
@@ -1735,7 +1738,9 @@ void loop() {
 // brillo segun sueno + inactividad (proteccion del AMOLED)
 void updateBrightness(uint32_t now) {
   // los eventos visibles despiertan la pantalla solos
-  if (pet.evolving() || pet.ceremony || pet.eating() || pet.showHeart()) {
+  // ... except a runaway nobody saw start (v4.14): it waits for a person, and
+  // lighting the panel for it would play it to an empty room.
+  if (pet.evolving() || (pet.ceremony && !pet.ceremonyHeld()) || pet.eating() || pet.showHeart()) {
     lastInteract = now;
   }
   uint32_t idle = now - lastInteract;
@@ -2030,7 +2035,7 @@ void handleSerial() {
     sfxPlay(SFX_HATCH);  // prueba de audio
     Serial.println("DONE");
   } else if (line == "ABANDON") {
-    pet.dbgRunawayReady();  // fuerza el estado "lista para escaparse" (test del boton)
+    pet.dbgRunawayReady();  // forces the runaway-ready state; it leaves by itself on the next minute (v4.14)
     Serial.println("DONE");
   } else if (line == "EXPORT") {
     // Prints the whole save as a block of IMPORT commands. Pasting that block
@@ -5285,6 +5290,9 @@ void render() {
   drawScene(pet.isEgg() ? 0 : DEX_TBL[pet.speciesId].biome, millis(), gNight);
 
   if (pet.ceremony) {
+    // A runaway that started while nobody was looking plays its ten seconds
+    // now that the pet screen is on a lit panel (v4.14).
+    if (!screenOff && dimStage == 0) pet.ceremonySeen();
     const DexEntry &d = DEX_TBL[pet.speciesId];
     const char *msg = (pet.ceremony == CER_FAREWELL) ? T(S_FAREWELL)
                       : (pet.ceremony == CER_RUNAWAY) ? T(S_RUNAWAY)

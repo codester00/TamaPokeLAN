@@ -175,8 +175,10 @@ not be harmed and cannot run away.
 - After the 8 hours, neglect counts. A need at 10 or below is a **care
   mistake** (at most one an hour). Each mistake delays every evolution by one
   level and cools your bond.
-- With all four needs at **zero for an hour**, it is ready to **run away**.
-  From fully cared for, that takes about 13 hours if it stays awake.
+- With all four needs at **zero for an hour**, it **runs away by itself**.
+  From fully cared for, that takes about 13 hours if it stays awake. Nothing
+  on screen stops it; if nobody was there to see it go, it waits on the main
+  screen and says goodbye when you are next there.
 - The 8 hours count whether the board is on or off, so a school or work day
   with the board switched off is just as safe.
 
@@ -249,6 +251,11 @@ A Pokemon knows up to **four moves**.
 When an evolution is ready, a button appears. **Tap it to watch it happen**,
 or tap **keep form** to wait; it asks again at the next level. An evolution
 needs every need at **40 or more** at that moment.
+
+Care mistakes can push an evolution past **level 100**. At 100 the levels stop
+counting: once every need is at 40 or more, the button appears, and if you keep
+form it asks again a day later. A level 100 Pokemon that keeps its form is also
+offered its farewell.
 
 | How it evolves | What to do |
 |---|---|
@@ -342,7 +349,7 @@ each one.
 |---|---|---|
 | **Farewell** | Offered once it is in its **final form** and has lived **3 days** (level 73) | It joins your **party**, and your next egg is **blessed**. You can say "stay together" and it asks again a day later. |
 | **Release** | Any time: hold your Pokemon on the main screen for 3 seconds | It joins your party, and the next egg is ordinary. |
-| **Run away** | All four needs at zero for an hour | It is gone for good, and the next egg can only be **common**. |
+| **Run away** | All four needs at zero for an hour: it leaves by itself | It is gone for good, and the next egg can only be **common**. |
 
 **RETIRE** on the menu ends a Pokemon whenever you like. Retiring one that has
 earned its farewell is the same as the farewell. Retiring one that has not
@@ -1292,7 +1299,7 @@ One item per win, a second 25% of the time (50% on hard):
 | Needs fall (awake) | about 10 an hour (hygiene 7.5) |
 | The 8-hour rule | all four needs at 90 or more |
 | Care mistake | a need at 10 or below, after the 8 hours |
-| Runaway | all needs at zero for an hour |
+| Runaway | all needs at zero for an hour; it leaves by itself |
 | Nap | 06:00 to 18:00; up when energy is full |
 | Bedtime | 18:00 to 06:00; sleeps in until 08:00 (petting or care wakes it) |
 | Passing out | awake and worn out for 2 hours after 18:00 (20:00 at the earliest); a care mistake, up at 06:00 |

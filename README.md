@@ -3,7 +3,7 @@
 [![Flash in browser](https://img.shields.io/badge/flash-in%20browser-FF6B00?logo=googlechrome&logoColor=white)](https://codester00.github.io/TamaPokeLAN/web/)
 [![MakerWorld](https://img.shields.io/badge/MakerWorld-3D%20case-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/es/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi)
 ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C?logo=espressif&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-v4.13-8A2BE2)
+![Firmware](https://img.shields.io/badge/firmware-v4.14-8A2BE2)
 ![Code](https://img.shields.io/badge/code-MIT-blue)
 ![Languages](https://img.shields.io/badge/languages-6-FFCB05)
 [![Stars](https://img.shields.io/github/stars/DylanPDao/TamaPoke?style=flat&logo=github&color=yellow)](https://github.com/DylanPDao/TamaPoke/stargazers)
@@ -284,8 +284,9 @@ the navigation — three axes, one meaning each, everywhere:
 - It keeps **living while powered off** (the RTC runs), catching up to **2 weeks**
   max. **Since v4.13 the catch-up is the same game as a running board**: every
   minute the board was off is played through the same rules with the clock
-  moving, so it sleeps, wakes, gets hungry, makes slip-ups and can be ready to
-  run away exactly as if the board had stayed on. Switching off to save battery
+  moving, so it sleeps, wakes, gets hungry, makes slip-ups and **runs away**
+  exactly as if the board had stayed on (since v4.14 the catch-up stops there:
+  a creature forgotten for two weeks is gone, not a level 100 waiting for you). Switching off to save battery
   changes nothing about how the creature lives.
 
 ### The four stats (0–100)
@@ -318,9 +319,10 @@ While **awake**:
   with rest, so a full top-up usually means a nap.
 - **Past 8 hours** the needs fall to 0. A **care slip-up** is any need at **≤ 10**
   (counted at most once an hour); each one **delays evolution by 1 level** and
-  cools the bond by 1. An hour at **zero on everything** makes it ready to
-  **run away** — roughly 13 hours untended from full, if it is awake (at night a
-  drained creature passes out instead: see Sleep below).
+  cools the bond by 1. Slip-ups stop counting at **255** (since v4.14; they
+  used to wrap back to 0). An hour at **zero on everything**, awake, and it
+  **runs away by itself** — roughly 13 hours untended from full (at night a
+  drained creature may pass out first: see Sleep below).
 - **Fitness** (shown on the card, 0–99) starts at **75**, and next to it the
   creature's **weight in kg**: its real Pokédex weight at fitness 75, **1% lighter
   per point above, 1% heavier per point below** — so at most 24% under, at worst
@@ -413,9 +415,9 @@ While **awake**:
   sleeping in, energy back but hungry, dirty and sad, and slip-ups start at
   once if the 8-hour window is spent. The 2 hours count from 18:00, so it
   passes out at **20:00 at the earliest**; one still with energy at dawn stays
-  up all day, tired. Asleep it cannot run away, so passing out wins over a
-  runaway readied that evening: a creature forgotten all day is ready to run
-  away by the next afternoon instead. With no clock there is no night, so it
+  up all day, tired. Asleep it cannot run away; a forgotten creature that
+  passes out before its hour at zero is up runs away by itself once it has
+  woken and spent that hour. With no clock there is no night, so it
   never passes out.
 - ⏰ **The morning (v4.12):** from 06:00 to 08:00 it **sleeps in**: a creature
   that went to bed at night stays asleep until 08:00 — unless disturbed: since
@@ -525,6 +527,10 @@ While **awake**:
 - **Never automatic** — a button appears and **you tap to witness it** (with a
   flicker between the old and new form). Each **slip-up delays it by 1 level**.
 - You can **decline** ("keep form"); it re-offers at the next level.
+- **At level 100 the levels stop counting (v4.14).** Slip-ups can push an
+  evolution past 100, which used to mean never; from 100 only care decides (every
+  need at 40+), and a decline re-offers **a day later**. A level 100 creature
+  whose evolution you declined is offered its farewell as well.
 - **Stone evolutions need their stone (v3.81)**, used from the bag on the live
   pet, at any level, and they happen on the spot. There is **no level route**
   any more: a Pikachu waits for its Thunderstone, and its farewell does not
@@ -1644,8 +1650,8 @@ trade screen until it is settled:
 
 ### The three endings, retiring, and your party
 
-Every life ends one of three ways. You choose and witness each — none ever
-auto-fires:
+Every life ends one of three ways. You choose the farewell and the release; the
+runaway chooses itself (since v4.14), and you still witness all three:
 
 - 💛 **Farewell** — offered once it's a **final form** that has lived **3 days**.
   A Pokémon whose next form comes only by trade (Kadabra, Haunter, Graveler,
@@ -1654,10 +1660,13 @@ auto-fires:
   was never offered a farewell at all).
   Triggering it **blesses your next egg**; you can postpone it ("stay together",
   re-offered a day later).
-- 💔 **Run-away** — if you let **all four stats sit at 0 for a full hour**. A
-  single act of care cancels it. It **curses the next egg** (forces Common).
-  **Does not ask for confirmation, deliberately** — a creature you had to
-  authorise to leave would not really be at stake.
+- 💔 **Run-away** — if you let **all four stats sit at 0 for a full hour**, it
+  **leaves by itself** (since v4.14; it used to wait for a tap, so a forgotten
+  creature never left). A single act of care before then cancels it. Nothing on
+  screen stops it, and only an open battle, trade or LAN session delays it, to
+  the minute it closes. If nobody saw it go — the board off or dimmed — the
+  creature waits on the pet screen and its goodbye plays when you are next there;
+  the egg comes after. It **curses the next egg** (forces Common).
 - 👋 **Release** — long-press the creature on the main screen to let it go on
   your terms, no conditions.
 
@@ -2060,7 +2069,7 @@ beach, forest, volcano, mountain, snow). Sleeping forces night.
 `EGG <dex> [shiny]` (hatch a chosen species — the only way to test the
 legendary/shiny IV guarantees, which apply at hatch) ·
 `SHINY` · `NICK <x>` · `BYE` / `RUN` (farewell / runaway) · `ABANDON` (force the
-runaway-ready state) · `WIPE` (factory reset → new game) · `BEEP` (audio test) ·
+runaway-ready state; it leaves by itself within the minute) · `WIPE` (factory reset → new game) · `BEEP` (audio test) ·
 `REG` (Pokédex) · `EGGS` (simulate 20 eggs) · `GAL` (gallery) · `CAREDAY` ·
 `PARTY` / `PARTY <dex>` / `PARTY CLEAR` (inspect and fill the party) ·
 `FOCUS <slot>` (swap the creature you are raising with a party slot) ·

@@ -734,7 +734,21 @@ public:
   // retire that is already running actually was, and outlives the moment it began.
   bool retireIsEarly() const { return retirePending; }
   uint8_t evoPenalty() const { return evoPen; }
-  void startRunaway();   // tambien usable desde la consola serie (RUN)
+  // The runaway (v4.14): it STARTS BY ITSELF once canRunawayNow() holds --
+  // minuteStep() calls it with held = true, live or in the catch-up -- and the
+  // button and the console RUN still start it by hand. A held ceremony is the
+  // creature already gone: time is stopped and nothing can save it, but its
+  // ten seconds on screen wait for ceremonySeen(), so a player who was away,
+  // asleep or on another screen still sees why there is an egg.
+  void startRunaway(bool held = false);   // tambien usable desde la consola serie (RUN)
+  bool ceremonyHeld() const { return ceremonyWaiting; }
+  void ceremonySeen();   // the sketch: the ceremony is on a lit panel now
+  // The sketch sets this every loop while a fight, a trade or LAN is open: the
+  // runaway waits for it to close rather than pull the live pet out of a battle.
+  bool holdRunaway = false;
+  // THE way a care mistake is counted (v4.14): capped at 255, never wrapping
+  // back to 0 -- a two-week absence counted 217 and would have forgiven itself.
+  void addCareMistake() { if (careMistakes < 255) careMistakes++; }
 
   bool isEgg() const { return speciesId < 0; }
   uint8_t eggCracks() const { return eggTaps; }
@@ -855,9 +869,15 @@ public:
   // SHOWN? Public so a test can drive it without reconstructing canEvolveNow().
   bool evoTargetShowable() const;
   // el usuario decide en un dialogo; "mantener/quedaros" pospone y re-ofrece luego
-  bool wantEvolveButton() const { return canEvolveNow() && level() > evoDeclinedLv; }
+  // A decline holds until the next level; at MAX_LEVEL there is no next level,
+  // so it holds a day of age instead (v4.14): the daily check.
+  bool wantEvolveButton() const {
+    if (!canEvolveNow()) return false;
+    if (level() >= MAX_LEVEL && evoDeclinedLv >= MAX_LEVEL) return ageMinutes >= evoDeclinedAge + 1440;
+    return level() > evoDeclinedLv;
+  }
   bool wantFarewellButton() const { return canFarewellNow() && ageMinutes >= farDeclinedAge; }
-  void declineEvolve() { evoDeclinedLv = level(); }              // re-ofrece al subir de nivel
+  void declineEvolve() { evoDeclinedLv = level(); evoDeclinedAge = ageMinutes; }  // re-offered at the next level, or a day later at MAX_LEVEL
   void declineFarewell() { farDeclinedAge = ageMinutes + 1440; } // re-ofrece dentro de 1 dia
   // primera partida: el jugador elige inicial (Bulbasaur/Charmander/Squirtle)
   bool awaitingStarter() const { return starterPick; }
@@ -954,7 +974,7 @@ public:
   PetMood mood() const;
   // progreso de la ceremonia de despedida/escapada, 0..1 (para animarla)
   float ceremonyT() const {
-    if (ceremony == CER_NONE) return 0.0f;
+    if (ceremony == CER_NONE || ceremonyWaiting) return 0.0f;   // held: its first frame
     uint32_t n = millis();
     uint32_t left = timeLeft(n, ceremonyUntil);
     return 1.0f - (float)left / (float)CEREMONY_MS;
@@ -1053,6 +1073,7 @@ private:
   uint8_t ticksSinceSave = 0;
   bool pendingSave = false;     // guardado periodico pendiente de volcar
   uint8_t evoDeclinedLv = 0;    // "mantener forma": no ofrecer evolucion hasta subir de nivel
+  uint32_t evoDeclinedAge = 0;  // the age of that decline: MAX_LEVEL re-offers a day later
   uint32_t farDeclinedAge = 0;  // "quedaros juntos": no ofrecer despedida hasta esta edad
   bool starterPick = false;     // primera partida: esperando que el jugador elija inicial
   uint8_t evoPen = 0;           // levels added to this creature's evolution gate
@@ -1066,6 +1087,7 @@ private:
   void passOutCheck();
   uint16_t goodTicks = 0;  // racha bien cuidado: forja la DEF
   uint32_t ceremonyUntil = 0;
+  bool ceremonyWaiting = false;   // a held runaway: its timer starts when it is seen
   uint8_t bondToday = 0;       // tope diario de subida de vinculo
   uint32_t medalUntil = 0;     // celebracion de medalla en pantalla
   uint32_t milestoneUntil = 0; // celebracion de hito de racha

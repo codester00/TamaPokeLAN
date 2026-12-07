@@ -34,6 +34,10 @@ static void fresh(Pet &p) {
   p.careMistakes = 0;
   p.feedCandy();                    // topped up = just cared for (petting is not care)
   p.fullness = p.joy = p.energy = p.hygiene = 100;
+  // weight drains energy above 50, and the suite shares one NVS store: without
+  // this a case inherited the last case's weight (v4.14 found it, when a
+  // runaway's save changed what the next case loaded)
+  p.weight = WEIGHT_START;
   p.lastSeenEpoch = at(0);
 }
 static uint32_t clockMin = 0;
@@ -85,9 +89,9 @@ int main() {
     live(p, GRACE_MIN + 90);
     ck(p.careMistakes >= 1, "an hour and a half past the window, mistakes count");
     live(p, 4 * 60);
-    ck(p.canRunawayNow(), "and left long enough it is ready to run away");
+    ck(p.ceremony == CER_RUNAWAY, "and left long enough it runs away by itself (v4.14)");
     baseSec = 13UL * 3600 + 90;
-    printf("      runaway-ready by %lu min untended\n", (unsigned long)p.unattended);
+    printf("      ran away after %lu min untended\n", (unsigned long)p.unattended);
   }
 
   // --- 4. a single action does NOT restart the window (the owner's rule):
@@ -262,7 +266,10 @@ int main() {
     ck(off.careMistakes > 0 && off.unattended >= GRACE_MIN, "twenty hours off: the window ran out and it counted");
     ck(on.careMistakes == off.careMistakes && on.fullness == off.fullness && on.energy == off.energy &&
        on.joy == off.joy && on.hygiene == off.hygiene && on.unattended == off.unattended &&
-       on.sleeping == off.sleeping, "and exactly as a board left on");
+       on.sleeping == off.sleeping && on.ceremony == off.ceremony, "and exactly as a board left on");
+    if (on.fullness != off.fullness || on.ceremony != off.ceremony)
+      printf("      on: food=%u un=%u cer=%u mist=%u  off: food=%u un=%u cer=%u mist=%u sl=%d age=%u/%u\n", on.fullness, on.unattended, on.ceremony,
+             on.careMistakes, off.fullness, off.unattended, off.ceremony, off.careMistakes, off.sleeping, on.ageMinutes, off.ageMinutes);
   }
 
   printf("%s\n", bad ? "FAILURES" : "all good");

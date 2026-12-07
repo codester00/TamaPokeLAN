@@ -943,6 +943,46 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: a forgotten creature runs away, mistakes cap, level 100 evolves (v4.14)
+
+Owner, 2026-12-07, after a two-week trip left a level 100 IVYSAUR that never
+evolved, never ran away and was never offered its farewell: 217 care mistakes
+put its evolution at 249 (`EVO_LEVELS` forever, and the farewell waits for an
+evolution ahead), and the runaway was ready a few hours each afternoon,
+waiting for a tap. `forgotten_test` (Pet), `runaway_ui_test` (the real loop),
+`sleep_test` § 6/6a and `decay_test` § 3/8 rewritten; fifteen guards
+negative-checked.
+
+- **The runaway starts by itself**: `minuteStep()` calls `startRunaway(true)`
+  when `canRunawayNow()` holds (live and in the catch-up, which now STOPS at
+  it -- `syncClock()` logs the minutes it actually applied). The terms are
+  unchanged, so "on waking" needs nothing special: a creature that passed out
+  short of its hour runs once it has spent that hour awake. **Only
+  `Pet::holdRunaway`** defers it -- set by `loop()` every pass to
+  `battleOpen || tradeOpen || lanOpen`. No dialog does: `startRunaway()` drops
+  the learn queue (it is drawn over the ceremony).
+- **A held ceremony** (`ceremonyWaiting`, RAM): the creature is gone (time
+  stopped, buttons dead) but `update()` does not end it until
+  `ceremonySeen()`, which the pet screen's ceremony branch calls on a lit
+  panel (`!screenOff && dimStage == 0`); its ten seconds and SFX_BYE start
+  then. `updateBrightness()` does NOT wake the panel for a held one (it would
+  play to an empty room); `ceremonyT()` is 0 while held. A reboot loses it, as
+  any ceremony; the creature is back with its stats at zero and leaves an hour
+  later (`neglectTicks` is RAM).
+- **`addCareMistake()`** is THE increment, capped at 255 (both sites).
+- **At MAX_LEVEL the levels stop gating** (`evoInfo()`): READY/BLOCKED by care
+  only. `wantEvolveButton()` re-offers a decline at 100 after 1440 minutes of
+  age (`evoDeclinedAge`, RAM like `evoDeclinedLv`), and `evolutionAhead()` is
+  false at 100 once declined, so the farewell is offered too.
+- **Found alongside**: `evoDeclinedLv` and `farDeclinedAge` were never reset by
+  `newEgg()` (nor the former by `evolveInto()`), so a decline outlived its
+  creature -- the next one's evolution waited for the old decline's level, its
+  farewell for the old age. Both reset now; with the L100 rule a decline at
+  100 would otherwise have silenced the next creature's evolutions for good.
+- `decay_test`'s `fresh()` now sets the weight: the suite shares one NVS store
+  and a case inherited an overweight creature (double energy drain) once the
+  runaway's save changed what the next case loaded.
+
 ### Done: board off = board on, and passing out (v4.13)
 
 Owner, 2026-11-11, from a board: put to bed, the board switched off overnight
