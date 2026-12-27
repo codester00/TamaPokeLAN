@@ -3,7 +3,7 @@
 [![Flash in browser](https://img.shields.io/badge/flash-in%20browser-FF6B00?logo=googlechrome&logoColor=white)](https://codester00.github.io/TamaPokeLAN/web/)
 [![MakerWorld](https://img.shields.io/badge/MakerWorld-3D%20case-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/es/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi)
 ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C?logo=espressif&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-v4.14-8A2BE2)
+![Firmware](https://img.shields.io/badge/firmware-v4.15-8A2BE2)
 ![Code](https://img.shields.io/badge/code-MIT-blue)
 ![Languages](https://img.shields.io/badge/languages-6-FFCB05)
 [![Stars](https://img.shields.io/github/stars/DylanPDao/TamaPoke?style=flat&logo=github&color=yellow)](https://github.com/DylanPDao/TamaPoke/stargazers)
@@ -807,6 +807,11 @@ Below it, the **area row** names where the next encounter comes from; tap it for
 the region's list of areas. Then the normal/hard pill and one large action.
 (The mixed ALL region is switched off in Explore for now.)
 
+**Your whole party comes** (since v4.15): every wild fight brings everyone in
+the party, the creature you are raising first, then the rest in party-slot
+order. It used to borrow, without showing it, whatever team was last picked for
+a gym or a LAN battle -- so after taking two into a gym, Explore brought two.
+
 **CAUGHT** (v3.64): a small ball on the wild creature's name plate means you
 already own one of its species — in Bill's PC, your party, or as the creature you
 are raising.
@@ -1397,8 +1402,8 @@ rival is not a loss: they are the one who dropped.
 ### Gym battles and badges
 
 **Choosing your team, and its order** (since v3.70). Tapping a leader opens the
-team picker: your creature and the six in your party, two to a row, paged by
-dragging along the rim (the scrollbar there shows which page). Tap a creature to
+team picker: your whole party of six -- the creature you are raising and the
+five beside it -- two to a row, on one page. Tap a creature to
 bring it; the number on its card is its place in the **battle order**, and **1
 leads** -- so tap them in the order you want them to fight, and tap one again to
 take it out (the rest move up). The picker remembers your last team and its
@@ -1670,7 +1675,14 @@ runaway chooses itself (since v4.14), and you still witness all three:
 - 👋 **Release** — long-press the creature on the main screen to let it go on
   your terms, no conditions.
 
-**Farewell and release bank the creature** into your party (6 slots) instead
+**Your party is six in all** (since v4.15): the creature you are raising is
+its first member, shown in a gold ring in the first slot of the party screen
+(tap it for its card), and up to **five** more are banked beside it. Before
+v4.15 the creature being raised did not count, so a full party was seven; a save
+like that opens on a screen that asks you to send one of the six banked to
+**Bill's PC** (tap it, then YES) before anything else, and nothing is lost.
+
+**Farewell and release bank the creature** into your party (five banked slots) instead
 of ending the relationship — species, nickname, shiny status, IVs, training,
 moves, level and its whole care state, frozen until you raise it again.
 **A runaway does not join** — that's what makes it the one ending with a real

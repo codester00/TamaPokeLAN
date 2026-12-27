@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.14"
+#define FW_VERSION "4.15"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -327,7 +327,7 @@ enum : uint8_t {
   SCR_STARTER = 0, SCR_REGION, SCR_GALLERY, SCR_DEXPICK, SCR_MOVEPICK, SCR_BOX,
   SCR_PARTY, SCR_KEYBOARD, SCR_CARD, SCR_PLAYER, SCR_CLOCK, SCR_GYM, SCR_GYMPICK,
   SCR_EXPLORE, SCR_MART, SCR_LAN, SCR_PICK, SCR_BATTLE, SCR_WIN, SCR_LEARN, SCR_TRAIN, SCR_MENU,
-  SCR_BAGSCR, SCR_GAME, SCR_MAIN, SCR_TRADE, SCR_AVATAR, SCR_BLACKOUT, SCR_AREA, SCR_HALL, SCR_CODES, SCR_PC, SCR_PCPICK, SCR_PCRING, SCR_JUMP, SCR_LEAGUE, SCR_PLAZA, SCR_ZONE, SCR_BHALL, SCR_COUNT
+  SCR_BAGSCR, SCR_GAME, SCR_MAIN, SCR_TRADE, SCR_AVATAR, SCR_BLACKOUT, SCR_AREA, SCR_HALL, SCR_CODES, SCR_PC, SCR_PCPICK, SCR_PCRING, SCR_JUMP, SCR_LEAGUE, SCR_PLAZA, SCR_ZONE, SCR_BHALL, SCR_TRIM, SCR_COUNT
 };
 extern const char *const SCREEN_NAME[];   // const is internal linkage in C++
 
@@ -431,7 +431,7 @@ const char *const SCREEN_NAME[] = {
   "party", "keyboard", "card", "player", "clock", "gym", "gympick",
   "explore", "mart", "lan", "pick", "battle", "win", "learn", "train", "menu",
   "bag", "minigame", "main", "trade", "avatar", "blackout", "area", "hall",
-  "codes", "pc", "pcpick", "pcring", "jump", "league", "plaza", "zone", "bhall"
+  "codes", "pc", "pcpick", "pcring", "jump", "league", "plaza", "zone", "bhall", "trim"
 };
 // Unsized on purpose: sized by SCR_COUNT, five missing names compiled to null
 // and HEALTH and the crash breadcrumb printed "(null)" (v3.63-v3.92).
@@ -903,6 +903,7 @@ uint8_t squadSequence(uint16_t mask, uint8_t *out);
 CreatureUid lanMineUid[TRAINER_TEAM_MAX];   // lan.mine's IDs, this board only (v3.69)
 uint8_t pickPage = 0;
 #define PICK_PER_PAGE 6
+static_assert(PARTY_BANKED + 1 <= PICK_PER_PAGE, "the team picker shows the whole party on one page (v4.15)");
 #define PICK_CELL_W 150
 #define PICK_CELL_H 74
 #define PICK_X(i) (78 + ((i) % 2) * (PICK_CELL_W + 10))
@@ -1497,6 +1498,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(TP_INT), touchIsr, FALLING);
 
   party.begin();
+  party.compact();   // v4.15: a creature in the slot outside the party moves into a gap
   bag.begin();
   ppLoad();          // before anything can run the clock: a rest refills it
   pet.begin();
@@ -2420,7 +2422,7 @@ void onSwipeV(int dir) {
   if (pet.awaitingStarter()) return;  // bloqueado durante la eleccion de inicial
   if (blackoutOpen) { blackoutDismiss(); return; }
   if (menuOpen) { menuOpen = false; return; }   // any swipe closes the menu
-  if (battleOpen) return;   // no swiping out of a fight
+  if (battleOpen || (!tradeOpen && partyTrimDue())) return;   // no swiping out of a fight or the trim
   const bool back = dir > 0;
   if (codesOpen) { if (back) codesOpen = false; return; }
   if (jumpOpen) { if (back) jumpOpen = false; return; }
@@ -2808,24 +2810,38 @@ bool monSheetConfirmTap(int16_t x, int16_t y, bool fromBox) {
 
 // The six party/box slots on a RING rather than a 2x3 grid; the geometry is
 // declared with the other party layout constants above.
-void partySlotPos(int i, int *cx, int *cy) {
-  float a = (-120.0f + 60.0f * (float)i) * 0.01745329f;   // clockwise from top-left
+// ringSlotPos/ringSlotAt are the RAW ring, position 0-5: the old box's pages,
+// a species' six in Bill's PC, and the overfull party's chooser use it as is.
+void ringSlotPos(int r, int *cx, int *cy) {
+  float a = (-120.0f + 60.0f * (float)r) * 0.01745329f;   // clockwise from top-left
   if (cx) *cx = CX + (int)(cosf(a) * PSLOT_RING);
   if (cy) *cy = PSLOT_CY + (int)(sinf(a) * PSLOT_RING);
 }
 
-// Which slot a tap landed in, or -1. The draw path and both tap paths ask this
-// one function; the grid they replace had its rectangle written out in three
-// places, which is how the party screen's controls drifted apart before.
-int partySlotAt(int16_t x, int16_t y) {
-  for (int i = 0; i < PARTY_SLOTS; i++) {
+// Which ring position a tap landed in, or -1. The draw path and every tap path
+// ask this one function; the grid it replaced had its rectangle written out in
+// three places, which is how the party screen's controls drifted apart before.
+int ringSlotAt(int16_t x, int16_t y) {
+  for (int r = 0; r < 6; r++) {
     int sx, sy;
-    partySlotPos(i, &sx, &sy);
+    ringSlotPos(r, &sx, &sy);
     int dx = x - sx, dy = y - sy;
-    if (dx * dx + dy * dy <= PSLOT_R * PSLOT_R) return i;
+    if (dx * dx + dy * dy <= PSLOT_R * PSLOT_R) return r;
   }
   return -1;
 }
+
+// THE party ring (v4.15): position 0 is the creature being raised, positions
+// 1-5 the banked party.slots[0..PARTY_BANKED-1]. partySlotPos/partySlotAt
+// speak in PARTY INDICES, so every caller that stores into party.slots[i]
+// keeps doing so; the live pet's position has its own pair.
+void partySlotPos(int i, int *cx, int *cy) { ringSlotPos(i + 1, cx, cy); }
+int partySlotAt(int16_t x, int16_t y) {
+  int r = ringSlotAt(x, y);
+  return (r >= 1 && r <= PARTY_BANKED) ? r - 1 : -1;
+}
+void partyPetSlotPos(int *cx, int *cy) { ringSlotPos(0, cx, cy); }
+bool partyPetSlotAt(int16_t x, int16_t y) { return ringSlotAt(x, y) == 0; }
 
 bool partyHubAt(int16_t x, int16_t y) {
   int dx = x - CX, dy = y - PSLOT_CY;
@@ -2912,7 +2928,17 @@ void partyTap(int16_t x, int16_t y) {
     sfxPlay(SFX_TAP);
     return;
   }
-  for (int i = 0; i < PARTY_SLOTS; i++) {
+  if (partyPetSlotAt(x, y)) {        // the creature being raised (v4.15)
+    // It cannot be swapped with the PC, take a newcomer's place, or step out
+    // for a withdrawal; a look opens its card, as swiping up on it does.
+    if (partyPick || boxSel || pet.isEgg() || pet.ceremony != CER_NONE) { sfxPlay(SFX_DENY); return; }
+    uiTileGo(TILE_PET);
+    cardOpen = true;
+    cardPage = 0;
+    sfxPlay(SFX_TAP);
+    return;
+  }
+  for (int i = 0; i < PARTY_BANKED; i++) {
     if (partySlotAt(x, y) != i) continue;
     if (boxSel) {                    // a box creature is waiting for a slot
       boxViewSwap((uint8_t)i, boxSel - 1);
@@ -2953,7 +2979,7 @@ void onSwipe(int dir) {
   if (pet.awaitingStarter()) { rpickSwipe(dir); return; }
   if (menuOpen) { menuOpen = false; return; }   // any swipe closes the menu
   if (blackoutOpen) { blackoutDismiss(); return; }
-  if (battleOpen || tradeOpen) return;   // no swiping out of a fight or a trade
+  if (battleOpen || tradeOpen || partyTrimDue()) return;   // no swiping out of a fight, a trade or the trim
   if (codesOpen) { codesOpen = false; return; }
   if (jumpOpen) { jumpOpen = false; return; }
 
@@ -3012,6 +3038,7 @@ void onTap(int16_t x, int16_t y) {
     }
     return;
   }
+  if (!tradeOpen && partyTrimDue()) { trimTap(x, y); return; }
   if (tradeOpen) {
     switch (tradeLayer()) {
       case TL_SHEET: tradeSheetTap(x, y); break;
@@ -3571,6 +3598,7 @@ uint8_t uiCurrentScreen() {
     if (l == TL_PC) return pcPick ? SCR_PCPICK : pcSpecies ? SCR_PCRING : SCR_PC;
     return SCR_TRADE;
   }
+  if (partyTrimDue()) return SCR_TRIM;
   if (codesOpen) return SCR_CODES;
   if (jumpOpen) return SCR_JUMP;
   if (blackoutOpen) return SCR_BLACKOUT;
@@ -3763,6 +3791,7 @@ uint8_t uiRimPage() {
 
 // dir > 0 is clockwise, which is forwards.
 void onRim(int dir) {
+  if (!tradeOpen && partyTrimDue()) return;
   if (rpickSwipe(-dir)) return;   // the chooser pages itself, and WRAPS
   uint8_t n = 1;
   uint8_t *p = uiRimTarget(&n);
@@ -5160,6 +5189,10 @@ void render() {
     }
     return;
   }
+  // Modal too (v4.15): a party of seven from an older save sends one to the PC
+  // before anything else can happen. It is asked of the party itself, not a
+  // flag, so however a seventh arrives the screen comes.
+  if (partyTrimDue()) { renderTrim(); return; }
   if (codesOpen) {
     renderCodes();
     return;
@@ -6676,13 +6709,29 @@ static void btlRecordPp() {
 // leader's, so Brock is two-on-two. The caps are applied while BUILDING the
 // combatants, so nothing is ever written back to the stored creature, exactly
 // like ailments.
+static void buildSquadFrom(uint8_t maxLvl, uint8_t maxCount, const uint8_t *seq, uint8_t seqN);
 static void buildSquad(uint8_t maxLvl, uint8_t maxCount, uint16_t mask) {
+  uint8_t seq[PARTY_SLOTS + 1];
+  uint8_t seqN = squadSequence(mask, seq);   // in the order picked: the first leads
+  buildSquadFrom(maxLvl, maxCount, seq, seqN);
+}
+
+// THE Explore team (v4.15, owner): the whole party, the creature being raised
+// first, then the banked in slot order -- never the last team picked for a gym,
+// which Explore used to inherit without showing it.
+static void buildWildSquad() {
+  uint8_t seq[PARTY_SLOTS + 1];
+  uint8_t k = 0;
+  for (uint8_t n = 0; n <= PARTY_SLOTS; n++)
+    if (pickExists(n)) seq[k++] = n;
+  buildSquadFrom(0, TRAINER_TEAM_MAX, seq, k);
+}
+
+static void buildSquadFrom(uint8_t maxLvl, uint8_t maxCount, const uint8_t *seq, uint8_t seqN) {
   btlSquadN = 0;
   btlSquadAt = 0;
   btlPetIn = false;
   if (maxCount > TRAINER_TEAM_MAX) maxCount = TRAINER_TEAM_MAX;
-  uint8_t seq[PARTY_SLOTS + 1];
-  uint8_t seqN = squadSequence(mask, seq);   // in the order picked: the first leads
   for (uint8_t k = 0; k < seqN && btlSquadN < maxCount; k++) {
     uint8_t n = seq[k];
     if (n == 0) {
@@ -8770,7 +8819,7 @@ static void renderPlayerBadges() {
   snprintf(l, sizeof(l), T(S_POKEDEX_FMT), pet.registeredCount(), DEX_COUNT);
   gfx->setCursor(CX - (int)strlen(l) * 6, 312);
   gfx->print(l);
-  snprintf(l, sizeof(l), T(S_PARTY_FMT), party.count());
+  snprintf(l, sizeof(l), T(S_PARTY_FMT), party.count() + 1);   // the live pet is one of the six (v4.15)
   gfx->setCursor(CX - (int)strlen(l) * 6, 338);
   gfx->print(l);
 }
@@ -11064,11 +11113,15 @@ static void renderTradePick() {
   else snprintf(top, sizeof(top), "%s %u", T(S_BOX_BTN), (unsigned)tradePickSrc);
   // the hub opens Bill's PC (v4.12); on the old box's pages it pages on
   drawPartyHub(top, (tradePickSrc == 0 && pcAvailable()) ? T(S_PC_BTN) : T(S_TRADE_HUBHINT), false);
-  for (int i = 0; i < PARTY_SLOTS; i++) {
-    PartyMon m;
-    if (tradePickSrc == 0) m = party.slots[i];
-    else boxViewAt((uint16_t)((tradePickSrc - 1) * BOX_PER_PAGE + i), m);
-    drawPartySlot(i, m);
+  if (tradePickSrc == 0) {               // the party: the live pet first, never tradeable
+    drawPetSlot();
+    for (int i = 0; i < PARTY_BANKED; i++) drawPartySlot(i, party.slots[i]);
+  } else {
+    for (int i = 0; i < BOX_PER_PAGE; i++) {
+      PartyMon m;
+      boxViewAt((uint16_t)((tradePickSrc - 1) * BOX_PER_PAGE + i), m);
+      drawRingSlot(i, m);
+    }
   }
   gfx->fillRoundRect(PARTYCLOSE_X, PARTYCLOSE_Y, PARTYCLOSE_W, PARTYCLOSE_H, 12, UI_TRACK);
   gfx->drawRoundRect(PARTYCLOSE_X, PARTYCLOSE_Y, PARTYCLOSE_W, PARTYCLOSE_H, 12, UI_INK);
@@ -11236,7 +11289,8 @@ static void tradePickTap(int16_t x, int16_t y) {
     sfxPlay(SFX_TAP);
     return;
   }
-  int i = partySlotAt(x, y);
+  if (tradePickSrc == 0 && partyPetSlotAt(x, y)) { sfxPlay(SFX_DENY); return; }   // the live pet stays
+  int i = tradePickSrc == 0 ? partySlotAt(x, y) : ringSlotAt(x, y);
   if (i < 0) return;
   PartyMon m;
   if (tradePickSrc == 0) m = party.slots[i];
@@ -12217,6 +12271,7 @@ void shedinjaCheck() {
 // The partner pick. Returns to the bag either way, with a toast saying what
 // happened; only a real pair spends the cord.
 void cordPickTap(int16_t x, int16_t y) {
+  if (partyPetSlotAt(x, y)) { sfxPlay(SFX_DENY); return; }   // the cord's own holder
   int i = partySlotAt(x, y);
   bool cancel = (y >= PARTYCLOSE_Y && y <= PARTYCLOSE_Y + PARTYCLOSE_H &&
                  x >= PARTYCLOSE_X && x <= PARTYCLOSE_X + PARTYCLOSE_W) || y < 34;
@@ -12243,7 +12298,7 @@ void cordPickTap(int16_t x, int16_t y) {
 // took. Same cancel strip as the Linking Cord's partner pick.
 void vitPickTap(int16_t x, int16_t y) {
   int i = partySlotAt(x, y);
-  bool hub = partyHubAt(x, y);
+  bool hub = partyHubAt(x, y) || (partyPetSlotAt(x, y) && !pet.isEgg());   // either is the live pet
   bool cancel = (y >= PARTYCLOSE_Y && y <= PARTYCLOSE_Y + PARTYCLOSE_H &&
                  x >= PARTYCLOSE_X && x <= PARTYCLOSE_X + PARTYCLOSE_W) || y < 34;
   if (i < 0 && !hub && !cancel) return;               // a miss on the ring: nothing
@@ -12774,7 +12829,7 @@ bool startWildBattle(uint8_t region, bool hard) {
     btlYou = Combatant();
     btlPetIn = false;
   } else {
-    buildSquad(0, TRAINER_TEAM_MAX, squadMask);
+    buildWildSquad();
     if (!btlSquadN) return false;
   }
   if (legend >= 0 && !pet.legendMet((uint8_t)legend)) {
@@ -14453,7 +14508,7 @@ static void pcRenderRing() {
   for (uint8_t i = 0; i < PC_PER_SPECIES; i++) {
     PartyMon m;
     pcGet(pcSpecies, i, m);
-    drawPartySlot(i, m);
+    drawRingSlot(i, m);
   }
   drawPartyHub(T(S_PC_BTN), T(S_BACK), false);
   uiChrome();
@@ -14471,7 +14526,7 @@ void renderPc() {
 static void pcRingTap(int16_t x, int16_t y) {
   if (tradeOpen) {                         // chosen for a trade (v4.12): its card
     if (partyHubAt(x, y)) { pcBack(); sfxPlay(SFX_TAP); return; }
-    int i = partySlotAt(x, y);
+    int i = ringSlotAt(x, y);
     if (i < 0 || i >= PC_PER_SPECIES) return;
     PartyMon m;
     if (!pcGet(pcSpecies, (uint8_t)i, m)) { sfxPlay(SFX_DENY); return; }
@@ -14500,7 +14555,7 @@ static void pcRingTap(int16_t x, int16_t y) {
     return;
   }
   if (partyHubAt(x, y)) { pcBack(); sfxPlay(SFX_TAP); return; }
-  int i = partySlotAt(x, y);
+  int i = ringSlotAt(x, y);
   if (i < 0 || i >= PC_PER_SPECIES) return;
   PartyMon m;
   if (!pcGet(pcSpecies, (uint8_t)i, m)) { sfxPlay(SFX_DENY); return; }
@@ -14669,7 +14724,7 @@ void renderBox() {
   for (uint8_t i = 0; i < BOX_PER_PAGE; i++) {
     PartyMon m;
     boxViewAt((uint16_t)(boxPage * BOX_PER_PAGE + i), m);
-    drawPartySlot(i, m);
+    drawRingSlot(i, m);
   }
   {
     char pg[12];
@@ -14709,7 +14764,7 @@ void boxTap(int16_t x, int16_t y) {
   }
   for (uint8_t i = 0; i < BOX_PER_PAGE; i++) {
     uint16_t idx = (uint16_t)(boxPage * BOX_PER_PAGE + i);
-    if (partySlotAt(x, y) != (int)i) continue;
+    if (ringSlotAt(x, y) != (int)i) continue;
     PartyMon here;
     bool has = boxViewAt(idx, here);
     if (boxSwapFrom) {           // a party slot is waiting: complete the trade
@@ -14745,9 +14800,29 @@ void boxTap(int16_t x, int16_t y) {
 
 // ---------- party ----------
 
-void drawPartySlot(int i, const PartyMon &m) {
+void drawPartySlot(int i, const PartyMon &m) { drawRingSlot(i + 1, m); }
+
+// The creature being raised, in the party ring's first position (v4.15): drawn
+// like a banked slot from a snapshot of the live pet, in a gold ring so it reads
+// as the one being raised. An egg shows as one.
+void drawPetSlot() {
   int cx, cy;
-  partySlotPos(i, &cx, &cy);
+  partyPetSlotPos(&cx, &cy);
+  if (pet.isEgg()) {
+    gfx->fillCircle(cx, cy, PSLOT_R, UI_WHITE);
+    gfx->setTextColor(UI_INK);
+    gfx->setTextSize(2);
+    gfx->setCursor(cx - (int)strlen(T(S_EGG_HDR)) * 6, cy - 8);
+    gfx->print(T(S_EGG_HDR));
+  } else {
+    drawRingSlot(0, pet.toPartyMon());
+  }
+  for (int k = 0; k < 3; k++) gfx->drawCircle(cx, cy, PSLOT_R + 1 + k, UI_BAR_WARN);
+}
+
+void drawRingSlot(int r, const PartyMon &m) {
+  int cx, cy;
+  ringSlotPos(r, &cx, &cy);
   gfx->fillCircle(cx, cy, PSLOT_R, m.empty() ? UI_TRACK : UI_WHITE);
   gfx->drawCircle(cx, cy, PSLOT_R, UI_INK);
   gfx->drawCircle(cx, cy, PSLOT_R - 1, UI_INK);
@@ -14800,7 +14875,7 @@ void renderParty() {
   gfx->fillCircle(CX, CY, 231, UI_BG_DAY);
 
   char head[24];
-  snprintf(head, sizeof(head), T(S_PARTY_FMT), party.count());
+  snprintf(head, sizeof(head), T(S_PARTY_FMT), party.count() + 1);   // the live pet is one of the six
   gfx->setTextColor(UI_INK);
   if (cordPick || vitPick) {
     // The Linking Cord asking for KARRABLAST's or SHELMET's partner, or a
@@ -14850,7 +14925,8 @@ void renderParty() {
     gfx->print(T(S_PARTY_FULL));
   }
 
-  for (int i = 0; i < PARTY_SLOTS; i++) drawPartySlot(i, party.slots[i]);
+  drawPetSlot();
+  for (int i = 0; i < PARTY_BANKED; i++) drawPartySlot(i, party.slots[i]);
 
   // exit: an explicit button, always in the same place
   const char *ex = partyPick ? T(S_PARTY_LETGO) : T(S_CLOSE);
@@ -14863,6 +14939,81 @@ void renderParty() {
   gfx->print(ex);
   uiChrome();
   gfx->flush();
+}
+
+// ---------- a party of seven (v4.15) ----------
+// Before v4.15 the creature being raised was not a party member, so a save
+// could hold it AND six banked. Now a trainer holds six in all, and an older
+// save's seventh is the player's to choose (owner, 2026-12-27): the six banked
+// on the raw ring, a tap asks, YES sends that one to Bill's PC (or, with six of
+// its species already there, to the leftovers the PC grid lists). The screen
+// is modal and is asked of the party itself -- partyTrimDue() -- so nothing can
+// start (a fight brings the first six, a farewell would bank an eighth) until
+// it is done.
+uint8_t trimSel = 0;   // party index + 1 being asked about, 0 = none
+
+bool partyTrimDue() { return party.overfull() && !pet.awaitingStarter(); }
+
+// THE move off the party for the trim: the PC, else the leftovers -- the
+// leftovers always have room, so a creature is never stuck in a seventh slot.
+bool trimSend(uint8_t i) {
+  if (i >= PARTY_SLOTS || party.slots[i].empty() || tradeLocked(party.slots[i])) return false;
+  if (!pcDeposit(i)) {
+    PartyMon p = party.slots[i];
+    if (!boxStore(p)) return false;
+    party.slots[i] = PartyMon();
+    if (!party.save()) {
+      party.slots[i] = p;
+      for (auto &b : party.box) if (!b.empty() && b.uid == p.uid) b = PartyMon();
+      party.boxSave();
+      return false;
+    }
+  }
+  party.compact();   // the last slot moves into the gap, so slots 0-4 hold the five
+  return true;
+}
+
+void renderTrim() {
+  gfx->fillScreen(RGB565_BLACK);
+  gfx->fillCircle(CX, CY, 231, UI_BG_DAY);
+  gfx->setTextColor(UI_INK);
+  gfx->setTextSize(3);
+  gfx->setCursor(CX - (int)strlen(T(S_TRIM_TITLE)) * 9, 42);
+  gfx->print(T(S_TRIM_TITLE));
+  gfx->setTextSize(1);
+  gfx->setCursor(CX - (int)strlen(T(S_TRIM_ASK)) * 3, PSLOT_PROMPT_Y);
+  gfx->print(T(S_TRIM_ASK));
+  for (int r = 0; r < PARTY_SLOTS; r++) drawRingSlot(r, party.slots[r]);
+  drawPartyHub(T(S_PC_BTN), "", false);
+  if (trimSel && trimSel <= PARTY_SLOTS && !party.slots[trimSel - 1].empty()) {
+    const PartyMon &m = party.slots[trimSel - 1];
+    char q[48];
+    snprintf(q, sizeof(q), T(S_TRIM_Q), m.nick[0] ? m.nick : DEX_TBL[m.dex].name);
+    drawConfirmPanel(q, nullptr, nullptr, UI_INK, T(S_YES), UI_BAR_OK, UI_WHITE, T(S_NO), UI_TRACK, UI_INK);
+  }
+  gfx->flush();
+}
+
+// Where the trim's slot r is drawn, and its confirm's two buttons, for a test.
+void trimSlotPos(int r, int *x, int *y) { ringSlotPos(r, x, y); }
+
+void trimTap(int16_t x, int16_t y) {
+  if (trimSel) {                              // modal: YES, NO, nothing else
+    uint8_t i = trimSel - 1;
+    if (inRect(x, y, CONFIRM_BTN_X, CONFIRM_B1_Y, CONFIRM_BTN_W, CONFIRM_BTN_H)) {
+      trimSel = 0;
+      sfxPlay(trimSend(i) ? SFX_MEDAL : SFX_DENY);
+    } else if (inRect(x, y, CONFIRM_BTN_X, CONFIRM_B2_Y, CONFIRM_BTN_W, CONFIRM_BTN_H)) {
+      trimSel = 0;
+      sfxPlay(SFX_TAP);
+    }
+    return;
+  }
+  int r = ringSlotAt(x, y);
+  if (r < 0 || party.slots[r].empty()) return;
+  if (tradeLocked(party.slots[r])) { sfxPlay(SFX_DENY); return; }
+  trimSel = (uint8_t)(r + 1);
+  sfxPlay(SFX_TAP);
 }
 
 // ---------- teclado para renombrar ----------

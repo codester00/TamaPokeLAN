@@ -11,6 +11,11 @@
 // A runaway does not: it is the game's one punishing outcome, and letting a
 // neglected pet come back as a team member would take the sting out of it.
 #define PARTY_SLOTS 6
+// v4.15: the creature being raised is a party member, so a trainer holds six in
+// all -- the live pet and at most PARTY_BANKED banked. The stored array stays
+// PARTY_SLOTS long (the NVS blob's size does not change); the last slot is only
+// ever full on a save from before v4.15, until the player sends one to the PC.
+#define PARTY_BANKED (PARTY_SLOTS - 1)
 // The box: storage beyond the six that fight. Deliberately a SEPARATE NVS key
 // rather than a bigger party blob -- growing that blob would change its stride
 // and the length-based migration in begin() cannot tell a stride change from a
@@ -139,8 +144,10 @@ public:
   void loadBox(const char *key);
   bool boxKeyStored(const char *key) { return prefs.isKey(key); }
   uint8_t count() const;
-  bool isFull() const { return count() >= PARTY_SLOTS; }
-  int firstFree() const;        // index of the first empty slot, -1 if full
+  bool isFull() const { return count() >= PARTY_BANKED; }
+  int firstFree() const;        // the first empty slot below PARTY_BANKED, -1 if full
+  bool overfull() const { return count() > PARTY_BANKED; }   // a pre-v4.15 save of seven
+  bool compact();               // a creature in the last slot moves to a free one
   bool add(const PartyMon &m);  // into the first free slot; false if full
   void replaceAt(uint8_t i, const PartyMon &m);
   void releaseAt(uint8_t i);    // free a slot again

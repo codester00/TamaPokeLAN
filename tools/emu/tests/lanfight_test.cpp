@@ -89,7 +89,7 @@ int main() {
   for (int i = 0; i < 3; i++) render();
   if (pet.awaitingStarter()) pet.chooseStarter(4);
   strongPet();
-  for (int i = 0; i < PARTY_SLOTS; i++) {
+  for (int i = 0; i < PARTY_BANKED; i++) {
     PartyMon m; m.dex = 130 + i; m.level = 80;   // GYARADOS.. strong enough
     m.ivAtk = m.ivDef = m.ivSpe = m.ivHp = 20;
     m.moves[0] = 1;

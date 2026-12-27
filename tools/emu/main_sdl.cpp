@@ -466,7 +466,7 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   else if (!strcmp(screen, "lan")) { lanOpen = true; lan.state = LINK_OFF; }
   else if (!strcmp(screen, "lanpick")) {
     static const int f[]={9,25,143,94,131,3};
-    for(int i=0;i<6;i++){ PartyMon m; m.dex=f[i]; m.level=40+i*5;
+    for(int i=0;i<PARTY_BANKED;i++){ PartyMon m; m.dex=f[i]; m.level=40+i*5;   // five beside the live pet (v4.15)
       m.ivAtk=m.ivDef=m.ivSpe=m.ivHp=25; party.replaceAt(i,m); }
     lanWantHost = true;
     pickTrainer = PICK_LAN; pickHard = false; pickPage = 0;
@@ -549,7 +549,7 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   else if (!strcmp(screen, "pick")) {
     static const int fill[]={9,25,143,94,131,3};
     static const int fill6[]={9,25,143,94,131,3};
-    for(int i=0;i<6;i++){ PartyMon m; m.dex=fill6[i]; m.level=40+i*6;
+    for(int i=0;i<PARTY_BANKED;i++){ PartyMon m; m.dex=fill6[i]; m.level=40+i*6;   // five beside the live pet (v4.15)
       m.ivAtk=m.ivDef=m.ivSpe=m.ivHp=25; party.replaceAt(i,m); }
     pickTrainer = 7; pickHard = false; pickPage = 0;
     pickDefault(6); pickOpen = true;
@@ -631,7 +631,7 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
     partyOpen = true;
     static const int fill[] = { 6, 25, 149, 94, 143, 131 };
     static const char *nk[] = { "EMBER", "SPARK", "", "SPOOK", "", "" };
-    int n = !strcmp(screen, "partyfull") ? 6 : 3;
+    int n = !strcmp(screen, "partyfull") ? PARTY_BANKED : 3;   // full = five beside the live pet (v4.15)
     for (int i = 0; i < n; i++) {
       PartyMon m;
       m.dex = fill[i]; m.level = 40 + i * 7; m.shiny = (i == 2);

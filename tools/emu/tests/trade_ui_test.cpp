@@ -194,6 +194,13 @@ static bool tapCellOf(int16_t dex) {   // pages the grid (as the rim would) to f
   }
   return false;
 }
+void ringSlotPos(int r, int *cx, int *cy);
+static void tapRing(int r) {           // the PC's ring and the leftovers' pages: the raw ring
+  int x, y;
+  ringSlotPos(r, &x, &y);
+  onTap((int16_t)x, (int16_t)y);
+  render();
+}
 static void tapSlot(int i) {
   int x, y;
   partySlotPos(i, &x, &y);
@@ -314,11 +321,11 @@ int main() {
   ck(pcOpen && pcPick && !strcmp(SCREEN_NAME[uiCurrentScreen()], "pcpick"), "the hub opens Bill's PC on its chooser");
   tapRegionRow(0);
   ck(pcOpen && !pcPick && tapCellOf(25) && pcSpecies == 25, "its region's grid, and the species' ring of six");
-  tapSlot(0);
+  tapRing(0);
   ck(tradeSheetOpen && trade.mine.empty(), "a PC creature opens its card too");
   onSwipeV(+1);
   ck(!tradeSheetOpen && pcOpen && pcSpecies == 25, "down closes the card back to the ring");
-  tapSlot(0);
+  tapRing(0);
   tapSheet(true);
   ck(!tradeSheetOpen && !pcOpen && !tradePicking && trade.mine.uid == pcm.uid,
      "TRADE offers it and goes back to GIVE / GET");
@@ -334,7 +341,7 @@ int main() {
     for (int sl = 0; sl < 6 && !found; sl++) {
       PartyMon m;
       if (tradePickSrc && boxViewAt((uint16_t)((tradePickSrc - 1) * 6 + sl), m) && m.uid == pik.uid) {
-        tapSlot(sl); found = true;
+        tapRing(sl); found = true;
       }
     }
     if (!found) tapHit(hubHit);

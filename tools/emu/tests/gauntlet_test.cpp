@@ -286,11 +286,24 @@ int main() {
   pet.lastSeenEpoch = 21000UL * 86400 + 3600;
   GauntletRules d = gauntletDaily(pet.today());
   uint8_t placed = 0;
-  for (int16_t s = 1; s <= DEX_COUNT && placed < d.size; s++)
-    if (gauntletSpeciesFits(d, s) && speciesShowable(s) && DEX_TBL[s].rarity != R_LEGENDARIO) party.slots[placed++] = mon(s, d.levelCap ? d.levelCap : 70);
+  // Five banked at most beside the live pet (v4.15); a team of six brings the
+  // live pet too, made a species that fits.
+  int16_t petFit = 0;
+  for (int16_t s = 1; s <= DEX_COUNT && (placed < d.size && placed < PARTY_BANKED || (d.size > PARTY_BANKED && !petFit)); s++)
+    if (gauntletSpeciesFits(d, s) && speciesShowable(s) && DEX_TBL[s].rarity != R_LEGENDARIO) {
+      if (placed < d.size && placed < PARTY_BANKED) party.slots[placed++] = mon(s, d.levelCap ? d.levelCap : 70);
+      else petFit = s;
+    }
+  for (int i = placed; i < PARTY_SLOTS; i++) party.slots[i] = PartyMon();
   uint16_t mask = 0;
   for (uint8_t i = 0; i < placed; i++) mask |= (uint16_t)(2 << i);
-  ck(placed == d.size, "(a team for the day's rules)");
+  if (petFit) {
+    pet.dbgHatchAs(petFit, false);
+    pet.ageMinutes = (uint32_t)((d.levelCap ? d.levelCap : 70) - 1) * MINUTES_PER_LEVEL;
+    mask |= 1;
+  }
+  printf("      (daily team of %u: %u banked%s)\n", d.size, placed, petFit ? " + the live pet" : "");
+  ck(placed + (petFit ? 1 : 0) == d.size, "(a team for the day's rules)");
   ck(gauntletBegin(d, true, mask) && gauntletNextFight(), "a daily run");
   fightOut(false);
   ck(!gaunt.active && gaunt.claimDay != pet.today(), "lost its first battle: the day's 2x is still unclaimed");

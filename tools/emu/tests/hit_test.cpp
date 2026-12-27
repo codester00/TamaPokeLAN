@@ -56,6 +56,8 @@ int uiCareArcTop(int i);
 int uiHeaderNameBottom();
 void partySlotPos(int i, int *cx, int *cy);
 int partySlotAt(int16_t x, int16_t y);
+void ringSlotPos(int r, int *cx, int *cy);
+int ringSlotAt(int16_t x, int16_t y);
 bool partyHubAt(int16_t x, int16_t y);
 #include "badges.h"
 #include "trainers.h"
@@ -340,28 +342,29 @@ int main(){
     ck(clear == 4, "every care arc clears the Pokemon name band");
   }
 
-  // The party ring. Its radius is MEASURED off partySlotAt() rather than read
+  // The party ring (the raw ring since v4.15: position 0 is the live pet,
+  // party slot i sits at i + 1 -- party6_test checks that). Its radius is MEASURED off ringSlotAt() rather than read
   // from PSLOT_R, so this checks the hit areas the firmware actually answers
   // with -- the drawn size and the tapped size are what drift apart.
   {
     const int FINGER = uiTapFinger();
     int c0x, c0y;
-    partySlotPos(0, &c0x, &c0y);
+    ringSlotPos(0, &c0x, &c0y);
     int r = 0;
-    while (r < 200 && partySlotAt((int16_t)(c0x + r + 1), (int16_t)c0y) == 0) r++;
+    while (r < 200 && ringSlotAt((int16_t)(c0x + r + 1), (int16_t)c0y) == 0) r++;
     printf("      party ring: 6 slots, measured %d px across\n", (r + 1) * 2);
     ck((r + 1) * 2 >= FINGER, "a party slot is at least a finger across");
 
     int overlap = 0, offGlass = 0, wrongOwner = 0, hubClash = 0;
     for (int i = 0; i < PARTY_SLOTS; i++) {
       int ax, ay;
-      partySlotPos(i, &ax, &ay);
+      ringSlotPos(i, &ax, &ay);
       if (uiSafeHalfWidth(ay) < abs(ax - 233) + r) offGlass++;
-      if (partySlotAt((int16_t)ax, (int16_t)ay) != i) wrongOwner++;
+      if (ringSlotAt((int16_t)ax, (int16_t)ay) != i) wrongOwner++;
       if (partyHubAt((int16_t)ax, (int16_t)ay)) hubClash++;
       for (int j = i + 1; j < PARTY_SLOTS; j++) {
         int bx2, by2;
-        partySlotPos(j, &bx2, &by2);
+        ringSlotPos(j, &bx2, &by2);
         int dx = ax - bx2, dy = ay - by2;
         if (dx * dx + dy * dy < (2 * r) * (2 * r)) overlap++;
       }
@@ -375,9 +378,9 @@ int main(){
     // else may answer there -- the same rule that keeps the mon sheet's
     // primary action, not its dead gap, on the centre line.
     int hy = 0;
-    for (int i = 0; i < PARTY_SLOTS; i++) { int sx, sy; partySlotPos(i, &sx, &sy); hy += sy; }
+    for (int i = 0; i < PARTY_SLOTS; i++) { int sx, sy; ringSlotPos(i, &sx, &sy); hy += sy; }
     hy /= PARTY_SLOTS;
-    ck(partyHubAt(233, (int16_t)hy) && partySlotAt(233, (int16_t)hy) < 0,
+    ck(partyHubAt(233, (int16_t)hy) && ringSlotAt(233, (int16_t)hy) < 0,
        "the hub owns the middle of the ring outright");
   }
 

@@ -477,6 +477,8 @@ Swipe right from your Pokemon to **EXPLORE**. Pick a **region** with the arrows
 at the top, then tap the **area row** to choose where to go. Then pick **easy**
 or **hard** and tap the big button to meet a Pokemon.
 
+- **Your whole party fights**, the Pokemon you are raising first, then the rest
+  in party order. The team you picked for a gym does not carry over.
 - **Areas open with badges**, as in the games. A locked area says what it
   needs, for example **REQUIRES BOULDER BADGE**. A badge won on easy or hard
   both count.
@@ -591,7 +593,10 @@ and **GIVE UP**.
 
 ### The party
 
-**PARTY** holds **six** Pokemon. Tap one to open its card.
+**PARTY** holds **six** Pokemon, and the one you are raising is one of them:
+it sits in the first slot in a gold ring, so up to **five** more fit beside it.
+Tap the one you are raising to open its card, or any other to open its card
+with these choices:
 
 - **RAISE THIS ONE** swaps it with the Pokemon you are raising. Nothing is lost
   either way, and each keeps its care state.

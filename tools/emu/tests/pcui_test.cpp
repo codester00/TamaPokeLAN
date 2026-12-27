@@ -19,6 +19,7 @@ void setup(); void render();
 void onTap(int16_t x, int16_t y);
 void onSwipeV(int dir);
 void partySlotPos(int i, int *cx, int *cy);
+void ringSlotPos(int r, int *cx, int *cy);   // the PC ring is the raw ring
 bool monSheetBtn(int16_t x, int16_t y, bool left);
 bool monSheetPcBtn(int16_t x, int16_t y);
 void uiConfirmRects(int *b1Top, int *b1Bot, int *b2Top, int *b2Bot);
@@ -90,7 +91,7 @@ int main() {
   pcPage = (19 - 1) / 16;               // Rattata is on the second page
   render();
   ck(tapCellOf(19) && pcSpecies == 19, "a held species opens its ring of six");
-  int sx, sy; partySlotPos(1, &sx, &sy); onTap(sx, sy); render();
+  int sx, sy; ringSlotPos(1, &sx, &sy); onTap(sx, sy); render();
   ck(boxDetail != 0, "a creature in the ring opens its sheet");
   tapSheetBtn(true); render();
   ck(pcCount(19) == 1 && ownedCount(19) == 3, "TO PARTY moves it out of the PC into a free party slot");
@@ -99,7 +100,7 @@ int main() {
   ck(inParty, "and it is in the party");
 
   // --- release from the ring, behind the confirmation
-  partySlotPos(0, &sx, &sy); onTap(sx, sy); render();
+  ringSlotPos(0, &sx, &sy); onTap(sx, sy); render();
   tapSheetBtn(false); render();
   tapYes(); render();
   ck(pcCount(19) == 0 && !pcFind(r1.uid, nullptr, nullptr), "RELEASE lets it go after YES");
@@ -126,7 +127,7 @@ int main() {
 
   // --- a seventh of a species: one of the six makes room
   for (int i = 0; i < 6; i++) pcPut(mon(41));
-  for (int i = 0; i < PARTY_SLOTS; i++) party.slots[i] = mon(100 + i);
+  for (int i = 0; i < PARTY_BANKED; i++) party.slots[i] = mon(100 + i);
   party.save();
   PartyMon seventh = mon(41);
   pet.setEnded(seventh, CER_RELEASE);
@@ -134,7 +135,7 @@ int main() {
   onTap(233, 233); render();
   ck(pcOpen && pcSeventh && pcSpecies == 41, "a seventh Zubat's hub opens the Zubat ring to choose");
   PartyMon goner; pcGet(41, 2, goner);
-  partySlotPos(2, &sx, &sy); onTap(sx, sy); render();
+  ringSlotPos(2, &sx, &sy); onTap(sx, sy); render();
   ck(pcFind(seventh.uid, nullptr, nullptr) && !pcFind(goner.uid, nullptr, nullptr) && pcCount(41) == 6,
      "the tapped one goes and the newcomer takes its slot");
   ck(!partyPick && !pcOpen && pet.endedKind == CER_NONE, "and the newcomer is settled");

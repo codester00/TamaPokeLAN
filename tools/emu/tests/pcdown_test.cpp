@@ -70,7 +70,7 @@ int main() {
   pcBegin(!pcEverHeld());
   pcMigrateBox();
   ck(!pcAvailable(), "(the PC is down)");
-  for (int i = 0; i < PARTY_SLOTS; i++) party.slots[i] = mon(16);
+  for (int i = 0; i < PARTY_BANKED; i++) party.slots[i] = mon(16);
   party.save();
   for (auto &b : party.box) b = PartyMon();
   party.boxSave();
@@ -97,7 +97,7 @@ int main() {
   ck(pcDeposit(2) && party.slots[2].empty() && inOldBox(out), "and a deposit goes into it");
 
   // full box too: no room, and the chooser is the honest answer
-  for (int i = 0; i < PARTY_SLOTS; i++) party.slots[i] = mon(16);
+  for (int i = 0; i < PARTY_BANKED; i++) party.slots[i] = mon(16);
   for (auto &b : party.box) b = mon(16);
   ck(!roomFor(19) && !storeNewCreature(mon(19)), "with the old box full too there is no room");
 

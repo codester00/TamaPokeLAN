@@ -94,7 +94,7 @@ int main(){
   if (pet.isEgg()) pet.dbgHatchAs(6,false);
   pet.ageMinutes = 60UL*60; pet.relearnFromLevel();
   while (pet.hasLearnOffer()) pet.declineLearn();
-  for (int i=0;i<PARTY_SLOTS;i++){ PartyMon m; m.dex=9+i; m.level=40;
+  for (int i=0;i<PARTY_BANKED;i++){ PartyMon m; m.dex=9+i; m.level=40;
     m.ivAtk=m.ivDef=m.ivSpe=m.ivHp=20; party.replaceAt(i,m); }
   for (int i=0;i<BOX_SLOTS;i++){ PartyMon m; m.dex=1+i; m.level=20;
     m.ivAtk=m.ivDef=m.ivSpe=m.ivHp=20; party.box[i]=m; }
@@ -105,8 +105,8 @@ int main(){
   clearAll(); partyOpen=true; boxOpen=true;       check("box",      &boxOpen,      &boxPage);
   clearAll(); movePickOpen=true; movePickParty=0; movePickSlot=0;
                                                   check("movepick", &movePickOpen, &movePickPage);
-  clearAll(); pickTrainer=7; pickHard=false; pickDefault(squadCap(7,false)); pickOpen=true;
-                                                  check("teampick", &pickOpen,     &pickPage);
+  // The team picker is no longer paged (v4.15): six in all fit its one page,
+  // which pickorder_test checks; a static_assert in the sketch keeps it so.
   // The bag is paged too. It needs enough DISTINCT items to reach a second page
   // -- with one page it would close on the swipe and the check would fail for
   // the right reason, which is not the same as passing.

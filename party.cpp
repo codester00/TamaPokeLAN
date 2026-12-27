@@ -157,9 +157,26 @@ uint8_t Party::count() const {
 }
 
 int Party::firstFree() const {
-  for (int i = 0; i < PARTY_SLOTS; i++)
+  if (count() >= PARTY_BANKED) return -1;
+  for (int i = 0; i < PARTY_BANKED; i++)
     if (slots[i].empty()) return i;
   return -1;
+}
+
+// The last stored slot is outside the party since v4.15. A creature left there
+// (a pre-v4.15 save whose party had a gap) moves into the gap; with no gap the
+// party is overfull and the player chooses who goes to the PC. True if it moved.
+bool Party::compact() {
+  PartyMon &last = slots[PARTY_SLOTS - 1];
+  if (last.empty()) return false;
+  for (int i = 0; i < PARTY_BANKED; i++)
+    if (slots[i].empty()) {
+      slots[i] = last;
+      last = PartyMon();
+      save();
+      return true;
+    }
+  return false;
 }
 
 bool Party::add(const PartyMon &m) {

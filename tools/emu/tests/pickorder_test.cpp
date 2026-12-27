@@ -64,6 +64,7 @@ static void tapCandidate(uint8_t n) {
   }
 }
 
+uint8_t pickCandidates();
 int main() {
   setup();
   for (int i = 0; i < 3; i++) render();
@@ -73,7 +74,7 @@ int main() {
   pet.energy = pet.fullness = pet.joy = pet.hygiene = 100;
   pet.sleeping = false;
   const int16_t DEX[PARTY_SLOTS] = { 25, 235, 7, 1, 16, 19 };   // SMEARGLE is slot 2
-  for (int i = 0; i < PARTY_SLOTS; i++) {
+  for (int i = 0; i < PARTY_BANKED; i++) {
     PartyMon m; m.dex = DEX[i]; m.level = 30;
     m.ivAtk = m.ivDef = m.ivSpe = m.ivHp = 20;
     m.moves[0] = MV_TACKLE;
@@ -122,9 +123,11 @@ int main() {
   ck(pickPosition(1) == 1 && pickPosition(0) == 2 && pickPosition(3) == 0,
      "a two-creature leader keeps the first two of it");
 
-  // --- 4. seven candidates page on the rim, with the scrollbar -------------------------
+  // --- 4. six candidates are one page (v4.15: the live pet is one of the six) -----------
+  // Seven used to make two pages, paged on the rim with a scrollbar; a party of
+  // six fits one, and the picker must neither page nor draw a bar.
   openPick();
-  ck(uiRimPages() == 2, "seven candidates make two pages, paged on the rim");
+  ck(pickCandidates() == PARTY_BANKED + 1 && uiRimPages() == 1, "six candidates make one page");
   // pixels on the scrollbar's ring (radius 222, the right-hand side) that are
   // not the screen's own background, right of everything else it draws (x 420+)
   auto rimInk = [&]() {
@@ -141,9 +144,9 @@ int main() {
     return n;
   };
   long withBar = rimInk();
-  ck(withBar > 40, "the picker draws a scrollbar on the rim");
+  ck(withBar <= 40, "no scrollbar on a single page");
   onRim(1); render();
-  ck(pickPage == 1 && pickOpen, "the rim drag pages it, and it stays open");
+  ck(pickPage == 0 && pickOpen, "the rim drag does not page it, and it stays open");
 
   printf(bad ? "\n%d FAILED\n" : "\nall passed\n", bad);
   return bad ? 1 : 0;

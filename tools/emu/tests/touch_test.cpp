@@ -579,24 +579,24 @@ int main(int argc, char **argv) {
   printf("PASS: hard mode keeps its own unlock order\n");
   gymHard = false; gymOpen = false; pet.badges = 0;
 
-  // ---- a live pet plus a FULL party is 7 candidates against a cap of 6. The
-  // 7th used to be counted but never drawn and never tappable, so FIGHT sat
-  // inert with no way to fix it.
+  // ---- a live pet plus a FULL party is the cap (v4.15: six in all). It used
+  // to be 7 against a cap of 6, and the 7th was once counted but never drawn
+  // and never tappable, so FIGHT sat inert with no way to fix it.
   battleOpen = false; pickOpen = false;
-  for (int i = 0; i < PARTY_SLOTS; i++) { PartyMon m; m.dex = 9 + i * 10; m.level = 40;
+  for (int i = 0; i < PARTY_BANKED; i++) { PartyMon m; m.dex = 9 + i * 10; m.level = 40;
     m.ivAtk = m.ivDef = m.ivSpe = m.ivHp = 25; party.replaceAt(i, m); }
   pickTrainer = 0; pickHard = false; pickPage = 0;
   pickDefault(squadCap(0, false));
   printf("     candidates=%u chosen=%u cap=%u\n",
          pickCandidates(), pickChosen(), squadCap(0, false));
-  if (pickCandidates() != PARTY_SLOTS + 1) { printf("FAIL: expected 7 candidates\n"); return 1; }
-  printf("PASS: a live pet plus a full party is 7 candidates\n");
+  if (pickCandidates() != PARTY_BANKED + 1 || pickCandidates() != squadCap(0, false)) {
+    printf("FAIL: expected 6 candidates, the cap\n"); return 1; }
+  printf("PASS: a live pet plus a full party is 6 candidates, the cap\n");
   if (pickChosen() > squadCap(0, false)) {
     printf("FAIL: the picker opens over its own cap\n"); return 1; }
   printf("PASS: it opens with a valid selection, not everything\n");
-  { uint8_t pages = (pickCandidates() + 6 - 1) / 6;
-    if (pages < 2) { printf("FAIL: 7 candidates must span 2 pages\n"); return 1; }
-    printf("PASS: the 7th is reachable on page %u of %u\n", pages, pages); }
+  if (pickChosen() != pickCandidates()) { printf("FAIL: a full party does not all come\n"); return 1; }
+  printf("PASS: the whole party is picked, on one page\n");
   for (int i = 0; i < PARTY_SLOTS; i++) party.releaseAt(i);
   squadMask = 0xFFFF;
 
