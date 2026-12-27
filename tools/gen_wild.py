@@ -83,7 +83,12 @@ CRYSTAL = 'https://raw.githubusercontent.com/pret/pokecrystal/master/'
 EMERALD = 'https://raw.githubusercontent.com/pret/pokeemerald/master/'
 # The Gen 3 decomps share one JSON shape and one script language.
 GEN3 = {'frlg': FRLG, 'emerald': EMERALD}
-PLATINUM = 'https://raw.githubusercontent.com/pret/pokeplatinum/master/'
+# Pinned (2026-12-27): on 2026-11-04 pokeplatinum moved its map scripts
+# (1f3d93a) and then its encounter tables (2f43c3b) into a per-map build, so
+# the res/field/ files read here are gone from master. This is 1f3d93a's
+# parent, the last commit with every file this generator reads.
+PLATINUM = ('https://raw.githubusercontent.com/pret/pokeplatinum/'
+            '91260044f5597ecb422365a7f9b77bf6e03f7a38/')
 # PokeAPI's data dump: the source for regions no disassembly covers (Unova
 # onward). Fetched from GitHub, not pokeapi.co, which some networks block.
 POKEAPI = 'https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/'

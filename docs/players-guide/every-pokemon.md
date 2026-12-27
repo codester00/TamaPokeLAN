@@ -881,8 +881,8 @@ One row per species, in Pokedex order. **Wild** is the best area for it and its 
 | 834 | Drednaw | Water/Rock | GIANTS MIRROR (Galar) 7.5%, +20 more | - | Chewtle: level 22 | - |
 | 835 | Yamper | Electric | ROUTE 4 (Galar) 6.7%, +5 more | common | - | - |
 | 836 | Boltund | Electric | LAKE OF OUTRAGE (Galar) 1.0%, +2 more | - | Yamper: level 25 | - |
-| 837 | Rolycoly | Rock | ROUTE 3 (Galar) 41%, +7 more | - | - | no art yet |
-| 838 | Carkol | Rock/Fire | GALAR MINE (Galar) 8.3%, +7 more | - | Rolycoly: level 18 | no art yet |
+| 837 | Rolycoly | Rock | ROUTE 3 (Galar) 41%, +7 more | common | - | - |
+| 838 | Carkol | Rock/Fire | GALAR MINE (Galar) 8.3%, +7 more | - | Rolycoly: level 18 | - |
 | 839 | Coalossal | Rock/Fire | LAKE OF OUTRAGE (Galar) 0.7%, +1 more | - | Carkol: level 34 | no art yet |
 | 840 | Applin | Grass/Dragon | ROUTE 5 (Galar) 3.9%, +12 more | common | - | - |
 | 841 | Flapple | Grass/Dragon | - | - | Applin: level 30, your choice of branch | - |
@@ -922,7 +922,7 @@ One row per species, in Pokedex order. **Wild** is the best area for it and its 
 | 875 | Eiscue | Ice | N. PALDEAN SEA (Paldea) 1.5%, +6 more | common | - | - |
 | 876 | Indeedee | Psychic/Normal | GLIMWOOD TANGLE (Galar) 4.2%, +4 more | rare | - | - |
 | 877 | Morpeko | Electric/Dark | OUTER SPIKEMUTH (Galar) 2.5%, +2 more | common | - | - |
-| 878 | Cufant | Steel | AREA ZERO (Paldea) 3.2%, +14 more | - | - | no art yet |
+| 878 | Cufant | Steel | AREA ZERO (Paldea) 3.2%, +14 more | common | - | - |
 | 879 | Copperajah | Steel | AREA ZERO (Paldea) 1.1%, +11 more | - | Cufant: level 34 | - |
 | 880 | Dracozolt | Electric/Dragon | - | rare | - | - |
 | 881 | Arctozolt | Electric/Ice | - | rare | - | - |
@@ -1011,7 +1011,7 @@ One row per species, in Pokedex order. **Wild** is the best area for it and its 
 | 959 | Tinkaton | Fairy/Steel | - | - | Tinkatuff: level 38 | - |
 | 960 | Wiglett | Water | E. PALDEAN SEA (Paldea) 5.2%, +6 more | common | - | - |
 | 961 | Wugtrio | Water | E. PALDEAN SEA (Paldea) 1.7%, +4 more | - | Wiglett: level 26 | - |
-| 962 | Bombirdier | Flying/Dark | W. PALDEAN SEA (Paldea) 3.0%, +7 more | - | - | no art yet |
+| 962 | Bombirdier | Flying/Dark | W. PALDEAN SEA (Paldea) 3.0%, +7 more | rare | - | - |
 | 963 | Finizen | Water | E. PALDEAN SEA (Paldea) 2.6%, +13 more | common | - | - |
 | 964 | Palafin | Water | - | - | Finizen: level 38 | - |
 | 965 | Varoom | Steel/Poison | EAST PROV. 3 (Paldea) 0.5%, +5 more | common | - | - |

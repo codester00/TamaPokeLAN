@@ -231,7 +231,7 @@ Bug specialist. 3 Pokemon, best level 15: your team fights at level 15 at most, 
 | Tarountula | Bug | 14 | Struggle Bug, Bug Bite, Tackle, Feint |
 | Teddiursa | Normal | 15 | Scratch, Tackle, Fury Swipes, Bulldoze |
 
-**Hit them with** Rock, Flying, Fire moves. **Their attacks are** Normal, Ground, Bug. **Tested team:** Oricorio, Vivillon, Spidops, Mudbray, Kricketune, Drifloon. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 15 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
+**Hit them with** Rock, Flying, Fire moves. **Their attacks are** Normal, Ground, Bug. **Tested team:** Oricorio, Misdreavus, Vivillon, Spidops, Mudbray, Kricketune. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 15 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
 
 ## With the Bug Badge
 
@@ -244,7 +244,7 @@ Grass specialist. 3 Pokemon, best level 17: your team fights at level 17 at most
 | Smoliv | Grass/Normal | 16 | Razor Leaf, Tackle, Absorb, Growth |
 | Sudowoodo | Rock | 17 | Rock Throw, Tackle, Fake Tears |
 
-**Hit them with** Bug, Fighting, Ice moves. **Their attacks are** Normal, Grass, Rock. **Tested team:** Skiddo, Bronzor, Tinkatink, Makuhita, Riolu, Meditite. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 17 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
+**Hit them with** Bug, Fighting, Ice moves. **Their attacks are** Normal, Grass, Rock. **Tested team:** Skiddo, Bronzor, Tinkatink, Makuhita, Riolu, Oricorio. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 17 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
 
 ## With the Grass Badge
 
@@ -338,7 +338,7 @@ Opens after the Grass Badge; levels 14-22; one weather a day: clear, overcast, r
 | Toxel | Electric/Poison | 14-22 | 1.6% | 1.6% | 1.5% | only in clear, overcast, rain, thunderstorm (1.8% on such a day) |
 | Wiglett | Water | 14-22 | 1.6% | 1.6% | 1.5% | only in clear, overcast, rain, thunderstorm (1.8% on such a day) |
 | Gastly | Ghost/Poison | 14-22 | 0.5% | 0.5% | 1.6% |  |
-| Bombirdier | Flying/Dark | 14-22 | 1.3% | 1.3% | 1.3% | no art yet: not met |
+| Bombirdier | Flying/Dark | 14-22 | 1.3% | 1.3% | 1.3% |  |
 | Combee | Bug/Flying | 14-22 | 1.3% | 1.3% | 1.3% |  |
 | Diglett | Ground | 14-22 | 1.3% | 1.3% | 1.3% | only in clear, overcast, rain, thunderstorm (1.5% on such a day) |
 | Girafarig | Normal/Psychic | 14-22 | 1.3% | 1.3% | 1.3% | only in clear, overcast, rain, thunderstorm (1.5% on such a day) |
@@ -665,7 +665,7 @@ Electric specialist. 4 Pokemon, best level 24: your team fights at level 24 at m
 | Luxio | Electric | 23 | Spark, Thundershock, Bite, Quick Attack |
 | Mismagius | Ghost | 24 | Shadow Sneak, Psybeam, Magical Leaf, Confusion |
 
-**Hit them with** Dark, Ghost, Rock moves. **Their attacks are** Normal, Water, Electric, Grass, Flying, Psychic, Ghost, Dark. **Careful with** Water, Fighting, Ground Pokemon: several of those attacks hit them hard. **Tested team:** Farigiraf, Salazzle, Greedent, Deino, Umbreon, Cyclizar. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 24 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Dark, Ghost, Rock moves. **Their attacks are** Normal, Water, Electric, Grass, Flying, Psychic, Ghost, Dark. **Careful with** Water, Fighting, Ground Pokemon: several of those attacks hit them hard. **Tested team:** Umbreon, Farigiraf, Salazzle, Greedent, Deino, Oinkologne. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 24 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Electric Badge
 
@@ -692,8 +692,8 @@ Opens after the Electric Badge; levels 20-28; one weather a day: clear, overcast
 | Shuppet | Ghost | 20-28 | - | - | 1.9% | only in clear, overcast, rain, thunderstorm (- on such a day) |
 | Bramblin | Grass/Ghost | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Bronzor | Steel/Psychic | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
-| Carkol | Rock/Fire | 20-28 | 1.7% | 1.7% | 1.6% | no art yet: not met; only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
-| Cufant | Steel | 20-28 | 1.7% | 1.7% | 1.6% | no art yet: not met; only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
+| Carkol | Rock/Fire | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
+| Cufant | Steel | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Hoppip | Grass/Flying | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Litleo | Fire/Normal | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Lokix | Bug/Dark | 24-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
@@ -702,7 +702,7 @@ Opens after the Electric Badge; levels 20-28; one weather a day: clear, overcast
 | Nacli | Rock | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Pawniard | Dark/Steel | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Pineco | Bug | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
-| Rolycoly | Rock | 20-28 | 1.7% | 1.7% | 1.6% | no art yet: not met; only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
+| Rolycoly | Rock | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Rufflet | Normal/Flying | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Sandygast | Ghost/Ground | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
 | Shellder | Water | 20-28 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (1.9% on such a day) |
@@ -790,7 +790,7 @@ Opens after the Electric Badge; levels 20-28; one weather a day: clear, overcast
 | Maschiff | Dark | 20-28 | 1.5% | 1.5% | 1.4% | no art yet: not met |
 | Skiddo | Grass | 20-28 | 1.5% | 1.5% | 1.4% |  |
 | Gastly | Ghost/Poison | 20-28 | 0.5% | 0.5% | 1.4% |  |
-| Bombirdier | Flying/Dark | 20-28 | 1.2% | 1.2% | 1.2% | no art yet: not met |
+| Bombirdier | Flying/Dark | 20-28 | 1.2% | 1.2% | 1.2% |  |
 | Combee | Bug/Flying | 20-28 | 1.2% | 1.2% | 1.2% |  |
 | Dugtrio | Ground | 26-28 | 1.2% | 1.2% | 1.2% |  |
 | Falinks | Fighting | 20-28 | 1.2% | 1.2% | 1.2% |  |
@@ -828,9 +828,9 @@ Opens after the Electric Badge; levels 20-28; one weather a day: clear, overcast
 | Arrokuda | Water | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Basculin | Water | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Bramblin | Grass/Ghost | 20-28 | 1.9% | 1.9% | 1.7% |  |
-| Carkol | Rock/Fire | 20-28 | 1.9% | 1.9% | 1.7% | no art yet: not met |
+| Carkol | Rock/Fire | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Chewtle | Water | 20-28 | 1.9% | 1.9% | 1.7% |  |
-| Cufant | Steel | 20-28 | 1.9% | 1.9% | 1.7% | no art yet: not met |
+| Cufant | Steel | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Deerling | Normal/Grass | 20-28 | 1.9% | 1.9% | 1.7% | only in clear, overcast, rain, thunderstorm (2.4% on such a day) |
 | Flamigo | Flying/Fighting | 20-28 | 1.9% | 1.9% | 1.7% | no art yet: not met |
 | Lokix | Bug/Dark | 24-28 | 1.9% | 1.9% | 1.7% |  |
@@ -839,7 +839,7 @@ Opens after the Electric Badge; levels 20-28; one weather a day: clear, overcast
 | Nacli | Rock | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Pawniard | Dark/Steel | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Psyduck | Water | 20-28 | 1.9% | 1.9% | 1.8% |  |
-| Rolycoly | Rock | 20-28 | 1.9% | 1.9% | 1.7% | no art yet: not met |
+| Rolycoly | Rock | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Rufflet | Normal/Flying | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Salandit | Poison/Fire | 20-28 | 1.9% | 1.9% | 1.7% |  |
 | Sinistea | Ghost | 20-28 | 1.9% | 1.9% | 1.7% |  |
@@ -981,7 +981,7 @@ Opens after the Electric Badge; levels 20-28; one weather a day: clear, overcast
 | Basculin | Water | 20-28 | 0.9% | 0.9% | 0.9% | only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
 | Chewtle | Water | 20-28 | 0.9% | 0.9% | 0.9% | only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
 | Croagunk | Poison/Fighting | 20-28 | 0.9% | 0.9% | 0.9% | only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
-| Cufant | Steel | 20-28 | 0.9% | 0.9% | 0.9% | no art yet: not met; only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
+| Cufant | Steel | 20-28 | 0.9% | 0.9% | 0.9% | only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
 | Flamigo | Flying/Fighting | 20-28 | 0.9% | 0.9% | 0.9% | no art yet: not met; only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
 | Foongus | Grass/Poison | 20-28 | 0.9% | 0.9% | 0.9% | only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
 | Goomy | Dragon | 20-28 | 0.9% | 0.9% | 0.9% | only in clear, overcast, rain, thunderstorm (1.0% on such a day) |
@@ -1013,7 +1013,7 @@ Opens after the Electric Badge; levels 20-28; one weather a day: clear, overcast
 | Skwovet | Normal | 20-28 | 0.8% | 0.8% | 0.7% | only in clear, overcast, rain, thunderstorm (0.8% on such a day) |
 | Sliggoo | Dragon | 40 | 0.8% | 0.8% | 0.7% | only in clear, overcast, rain, thunderstorm (0.8% on such a day); above the area's levels |
 | Tauros | Normal | 20-28 | 0.8% | 0.8% | 0.7% |  |
-| Bombirdier | Flying/Dark | 20-28 | 0.6% | 0.6% | 0.6% | no art yet: not met; only in clear, overcast, rain, thunderstorm (0.7% on such a day) |
+| Bombirdier | Flying/Dark | 20-28 | 0.6% | 0.6% | 0.6% | only in clear, overcast, rain, thunderstorm (0.7% on such a day) |
 | Dratini | Dragon | 20-28 | 0.6% | 0.6% | 0.6% | only in clear, overcast, rain, thunderstorm (0.7% on such a day) |
 | Gogoat | Grass | 32 | 0.6% | 0.6% | 0.6% | only in clear, overcast, rain, thunderstorm (0.7% on such a day); above the area's levels |
 | Greavard | Ghost | 20-28 | 0.6% | 0.6% | 0.6% | only in clear, overcast, rain, thunderstorm (0.7% on such a day) |
@@ -1044,7 +1044,7 @@ Water specialist. 3 Pokemon, best level 30: your team fights at level 30 at most
 | Wugtrio | Water | 29 | Water Pulse, Slam, Aqua Jet, Water Gun |
 | Crabominable | Fighting/Ice | 30 | Ice Punch, Slam, Dizzy Punch, Rock Smash |
 
-**Hit them with** Grass, Electric, Fairy moves. **Their attacks are** Normal, Water, Ice, Fighting. **Careful with** Ground, Rock Pokemon: several of those attacks hit them hard. **Tested team:** Gyarados, Dondozo, Lucario, Vaporeon, Overqwil, Scovillain. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 30 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
+**Hit them with** Grass, Electric, Fairy moves. **Their attacks are** Normal, Water, Ice, Fighting. **Careful with** Ground, Rock Pokemon: several of those attacks hit them hard. **Tested team:** Basculegion, Lucario, Gardevoir, Overqwil, Golduck, Slowbro. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 30 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
 
 ## With the Water Badge
 
@@ -1073,16 +1073,16 @@ Opens after the Water Badge; levels 26-34; one weather a day: clear, overcast, r
 | Wooper | Water/Ground | 26-34 | 2.3% | 2.3% | 2.2% | only in clear, overcast, rain, thunderstorm (2.8% on such a day) |
 | Skwovet | Normal | 26-34 | 2.1% | 2.1% | 2.1% |  |
 | Barboach | Water/Ground | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
-| Carkol | Rock/Fire | 26-34 | 1.7% | 1.7% | 1.6% | no art yet: not met; only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
+| Carkol | Rock/Fire | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Floatzel | Water | 26-34 | 1.7% | 1.7% | 1.6% |  |
 | Fomantis | Grass | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Goomy | Dragon | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Meowth | Normal | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
-| Rolycoly | Rock | 26-34 | 1.7% | 1.7% | 1.6% | no art yet: not met; only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
+| Rolycoly | Rock | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Rufflet | Normal/Flying | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Yungoos | Normal | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Bramblin | Grass/Ghost | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
-| Cufant | Steel | 26-34 | 1.7% | 1.7% | 1.6% | no art yet: not met; only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
+| Cufant | Steel | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Impidimp | Dark/Fairy | 26-34 | 1.7% | 1.7% | 1.6% |  |
 | Lokix | Bug/Dark | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
 | Nacli | Rock | 26-34 | 1.7% | 1.7% | 1.6% | only in clear, overcast, rain, thunderstorm (2.1% on such a day) |
@@ -1139,7 +1139,7 @@ Opens after the Water Badge; levels 26-34; one weather a day: clear, overcast, r
 | Wattrel | Electric/Flying | 26-34 | 4.4% | 4.4% | 4.2% |  |
 | Murkrow | Dark/Flying | 26-34 | - | - | 4.2% |  |
 | Skiddo | Grass | 26-34 | 3.7% | 3.7% | 3.5% |  |
-| Bombirdier | Flying/Dark | 26-34 | 3.0% | 3.0% | 2.8% | no art yet: not met |
+| Bombirdier | Flying/Dark | 26-34 | 3.0% | 3.0% | 2.8% |  |
 | Floatzel | Water | 26-34 | 3.0% | 3.0% | 2.8% |  |
 | Pelipper | Water/Flying | 26-34 | 3.0% | 3.0% | 2.8% |  |
 | Phanpy | Ground | 26-34 | 3.0% | 3.0% | 2.8% |  |
@@ -1215,7 +1215,7 @@ Opens after the Water Badge; levels 26-34; one weather a day: clear, overcast, r
 | Gastly | Ghost/Poison | 26-34 | 0.3% | 0.3% | 1.1% | only in clear, overcast, rain, thunderstorm, snow, snowstorm (0.4% on such a day) |
 | Haunter | Ghost/Poison | 26-34 | - | - | 1.1% | only in clear, overcast, rain, thunderstorm, snow, snowstorm (- on such a day) |
 | Barboach | Water/Ground | 26-34 | 0.9% | 0.9% | 0.8% | only in clear, overcast, rain, thunderstorm (1.3% on such a day) |
-| Bombirdier | Flying/Dark | 26-34 | 0.9% | 0.9% | 0.8% | no art yet: not met; only in clear, overcast, rain, thunderstorm, snow, snowstorm (1.0% on such a day) |
+| Bombirdier | Flying/Dark | 26-34 | 0.9% | 0.9% | 0.8% | only in clear, overcast, rain, thunderstorm, snow, snowstorm (1.0% on such a day) |
 | Croagunk | Poison/Fighting | 26-34 | 0.9% | 0.9% | 0.8% | only in clear, overcast, rain, thunderstorm (1.3% on such a day) |
 | Dugtrio | Ground | 26-34 | 0.9% | 0.9% | 0.8% | only in clear, overcast, rain, thunderstorm, snow, snowstorm (1.0% on such a day) |
 | Floatzel | Water | 26-34 | 0.9% | 0.9% | 0.8% | only in clear, overcast, rain, thunderstorm, snow, snowstorm (1.0% on such a day) |
@@ -1270,7 +1270,7 @@ Normal specialist. 3 Pokemon, best level 36: your team fights at level 36 at mos
 | Dudunsparce | Normal | 35 | Ancientpower, Screech, Defense Curl |
 | Staraptor | Normal/Flying | 36 | Double-Edge, Close Combat, Take Down, Aerial Ace |
 
-**Hit them with** Fighting, Rock, Ice moves. **Their attacks are** Normal, Fighting, Flying, Rock. **Careful with** Ice, Bug Pokemon: several of those attacks hit them hard. **Tested team:** Magnezone, Glimmora, Corviknight, Electrode, Rotom, Slaking. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 36 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
+**Hit them with** Fighting, Rock, Ice moves. **Their attacks are** Normal, Fighting, Flying, Rock. **Careful with** Ice, Bug Pokemon: several of those attacks hit them hard. **Tested team:** Magnezone, Glimmora, Jolteon, Vaporeon, Donphan, Rotom. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 36 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
 
 ## With the Normal Badge
 
@@ -1290,10 +1290,10 @@ Opens after the Normal Badge; levels 32-40; one weather a day: clear, overcast, 
 | Swablu | Normal/Flying | 32-40 | 1.5% | 1.5% | 1.5% |  |
 | Axew | Dragon | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Bramblin | Grass/Ghost | 32-40 | 1.3% | 1.3% | 1.2% |  |
-| Carkol | Rock/Fire | 32-40 | 1.3% | 1.3% | 1.2% | no art yet: not met |
+| Carkol | Rock/Fire | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Cetoddle | Ice | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Cubchoo | Ice | 32-40 | 1.3% | 1.3% | 1.2% |  |
-| Cufant | Steel | 32-40 | 1.3% | 1.3% | 1.2% | no art yet: not met |
+| Cufant | Steel | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Flittle | Psychic | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Foongus | Grass/Poison | 32-40 | 1.3% | 1.3% | 1.3% |  |
 | Hoppip | Grass/Flying | 32-40 | 1.3% | 1.3% | 1.3% |  |
@@ -1305,7 +1305,7 @@ Opens after the Normal Badge; levels 32-40; one weather a day: clear, overcast, 
 | Numel | Fire/Ground | 32-40 | 1.3% | 1.3% | 1.3% |  |
 | Pawniard | Dark/Steel | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Pineco | Bug | 32-40 | 1.3% | 1.3% | 1.3% |  |
-| Rolycoly | Rock | 32-40 | 1.3% | 1.3% | 1.2% | no art yet: not met |
+| Rolycoly | Rock | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Rufflet | Normal/Flying | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Salandit | Poison/Fire | 32-40 | 1.3% | 1.3% | 1.2% |  |
 | Sawsbuck | Normal/Grass | 34-40 | 1.3% | 1.3% | 1.3% |  |
@@ -1327,7 +1327,7 @@ Opens after the Normal Badge; levels 32-40; one weather a day: clear, overcast, 
 | Skwovet | Normal | 32-40 | 1.1% | 1.1% | 1.1% |  |
 | Gastly | Ghost/Poison | 32-40 | 0.3% | 0.3% | 1.1% |  |
 | Haunter | Ghost/Poison | 32-40 | - | - | 1.1% |  |
-| Bombirdier | Flying/Dark | 32-40 | 0.9% | 0.9% | 0.8% | no art yet: not met |
+| Bombirdier | Flying/Dark | 32-40 | 0.9% | 0.9% | 0.8% |  |
 | Dugtrio | Ground | 32-40 | 0.9% | 0.9% | 0.8% |  |
 | Gogoat | Grass | 32-40 | 0.9% | 0.9% | 0.8% |  |
 | Greavard | Ghost | 32-40 | 0.9% | 0.9% | 0.8% |  |
@@ -1433,7 +1433,7 @@ Opens after the Normal Badge; levels 32-40; one weather a day: clear, overcast, 
 | Cetoddle | Ice | 32-40 | 1.2% | 1.2% | 1.1% |  |
 | Chewtle | Water | 32-40 | 1.2% | 1.2% | 1.1% |  |
 | Cubchoo | Ice | 32-40 | 1.2% | 1.2% | 1.1% |  |
-| Cufant | Steel | 32-40 | 1.2% | 1.2% | 1.1% | no art yet: not met |
+| Cufant | Steel | 32-40 | 1.2% | 1.2% | 1.1% |  |
 | Finneon | Water | 32-40 | 1.2% | 1.2% | 1.1% |  |
 | Flamigo | Flying/Fighting | 32-40 | 1.2% | 1.2% | 1.1% | no art yet: not met |
 | Flittle | Psychic | 32-40 | 1.2% | 1.2% | 1.1% |  |
@@ -1528,7 +1528,7 @@ Opens after the Normal Badge; levels 32-40; one weather a day: clear, overcast, 
 | Barboach | Water/Ground | 32-40 | 2.1% | 2.1% | 1.9% |  |
 | Basculin | Water | 32-40 | 2.1% | 2.1% | 1.9% |  |
 | Chewtle | Water | 32-40 | 2.1% | 2.1% | 1.9% |  |
-| Cufant | Steel | 32-40 | 2.1% | 2.1% | 1.9% | no art yet: not met |
+| Cufant | Steel | 32-40 | 2.1% | 2.1% | 1.9% |  |
 | Flamigo | Flying/Fighting | 32-40 | 2.1% | 2.1% | 1.9% | no art yet: not met |
 | Flittle | Psychic | 32-40 | 2.1% | 2.1% | 1.9% |  |
 | Goomy | Dragon | 32-40 | 2.1% | 2.1% | 1.9% |  |
@@ -1548,7 +1548,7 @@ Opens after the Normal Badge; levels 32-40; one weather a day: clear, overcast, 
 | Diglett | Ground | 32-40 | 1.7% | 1.7% | 1.6% |  |
 | Fidough | Fairy | 32-40 | 1.7% | 1.7% | 1.6% |  |
 | Skwovet | Normal | 32-40 | 1.7% | 1.7% | 1.6% |  |
-| Bombirdier | Flying/Dark | 32-40 | 1.4% | 1.4% | 1.3% | no art yet: not met |
+| Bombirdier | Flying/Dark | 32-40 | 1.4% | 1.4% | 1.3% |  |
 | Clodsire | Poison/Ground | 32-40 | 1.4% | 1.4% | 1.3% |  |
 | Combee | Bug/Flying | 32-40 | 1.4% | 1.4% | 1.3% |  |
 | Dugtrio | Ground | 32-40 | 1.4% | 1.4% | 1.3% |  |
@@ -1603,7 +1603,7 @@ Ghost specialist. 4 Pokemon, best level 42: your team fights at level 42 at most
 | Houndstone | Ghost | 41 | Play Rough, Crunch, Dig, Lick |
 | Toxtricity | Electric/Poison | 42 | Poison Jab, Discharge, Shock Wave, Acid |
 
-**Hit them with** Ghost, Dark, Psychic moves. **Their attacks are** Normal, Electric, Grass, Poison, Ground, Ghost, Dark, Fairy. **Careful with** Water, Psychic, Rock Pokemon: several of those attacks hit them hard. **Tested team:** Ursaluna, Hippowdon, Camerupt, Pyroar, Mudsdale, Bellibolt. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 42 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Ghost, Dark, Psychic moves. **Their attacks are** Normal, Electric, Grass, Poison, Ground, Ghost, Dark, Fairy. **Careful with** Water, Psychic, Rock Pokemon: several of those attacks hit them hard. **Tested team:** Camerupt, Ursaluna, Hippowdon, Glaceon, Cryogonal, Pyroar. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 42 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Ghost Badge
 
@@ -1634,7 +1634,7 @@ Opens after the Ghost Badge; levels 35-43; one weather a day: clear, overcast, r
 | Yungoos | Normal | 35-43 | 1.8% | 1.8% | 1.6% |  |
 | Arrokuda | Water | 35-43 | 1.8% | 1.8% | 1.6% |  |
 | Chewtle | Water | 35-43 | 1.8% | 1.8% | 1.6% |  |
-| Cufant | Steel | 35-43 | 1.8% | 1.8% | 1.6% | no art yet: not met |
+| Cufant | Steel | 35-43 | 1.8% | 1.8% | 1.6% |  |
 | Flamigo | Flying/Fighting | 35-43 | 1.8% | 1.8% | 1.6% | no art yet: not met |
 | Flittle | Psychic | 35-43 | 1.8% | 1.8% | 1.6% |  |
 | Lokix | Bug/Dark | 35-43 | 1.8% | 1.8% | 1.6% |  |
@@ -1645,7 +1645,7 @@ Opens after the Ghost Badge; levels 35-43; one weather a day: clear, overcast, r
 | Murkrow | Dark/Flying | 35-43 | - | - | 1.6% |  |
 | Fidough | Fairy | 35-43 | 1.5% | 1.5% | 1.4% |  |
 | Skwovet | Normal | 35-43 | 1.5% | 1.5% | 1.4% |  |
-| Bombirdier | Flying/Dark | 35-43 | 1.2% | 1.2% | 1.1% | no art yet: not met |
+| Bombirdier | Flying/Dark | 35-43 | 1.2% | 1.2% | 1.1% |  |
 | Clodsire | Poison/Ground | 35-43 | 1.2% | 1.2% | 1.1% |  |
 | Combee | Bug/Flying | 35-43 | 1.2% | 1.2% | 1.1% |  |
 | Dugtrio | Ground | 35-43 | 1.2% | 1.2% | 1.1% |  |
@@ -1706,7 +1706,7 @@ Psychic specialist. 4 Pokemon, best level 45: your team fights at level 45 at mo
 | Armarouge | Fire/Psychic | 44 | Lava Plume, Flame Charge, Ember, Calm Mind |
 | Florges | Fairy | 45 | Moonblast, Solar Beam, Magical Leaf, Synthesis |
 
-**Hit them with** Poison, Steel, Dark moves. **Their attacks are** Normal, Fire, Grass, Psychic, Dark, Fairy. **Careful with** Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Slaking, Basculegion, Hippowdon, Overqwil, Skuntank, Camerupt. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 45 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Poison, Steel, Dark moves. **Their attacks are** Normal, Fire, Grass, Psychic, Dark, Fairy. **Careful with** Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Florges, Basculegion, Overqwil, Pyroar, Garganacl, Golduck. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 45 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Psychic Badge
 
@@ -1720,7 +1720,7 @@ Ice specialist. 4 Pokemon, best level 48: your team fights at level 48 at most, 
 | Cetitan | Ice | 47 | Body Slam, Bounce, Ice Shard, Take Down |
 | Altaria | Dragon/Flying | 48 | Dragon Pulse, Hurricane, Moonblast, Dragonbreath |
 
-**Hit them with** Rock, Steel, Fire moves. **Their attacks are** Normal, Water, Ice, Flying, Bug, Dragon, Fairy. **Careful with** Grass, Dragon, Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Magnezone, Pyroar, Tinkaton, Copperajah, Salazzle, Klefki. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 48 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Rock, Steel, Fire moves. **Their attacks are** Normal, Water, Ice, Flying, Bug, Dragon, Fairy. **Careful with** Grass, Dragon, Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Magnezone, Glimmora, Tinkaton, Revavroom, Copperajah, Bronzong. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 48 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Ice Badge
 
@@ -1738,7 +1738,7 @@ Opens after the Ice Badge; levels 48-56; one weather a day: clear, overcast, rai
 | Arrokuda | Water | 48-56 | 2.7% | 2.7% | 2.6% |  |
 | Cetoddle | Ice | 48-56 | 2.7% | 2.7% | 2.6% |  |
 | Cubchoo | Ice | 48-56 | 2.7% | 2.7% | 2.6% |  |
-| Cufant | Steel | 48-56 | 2.7% | 2.7% | 2.6% | no art yet: not met |
+| Cufant | Steel | 48-56 | 2.7% | 2.7% | 2.6% |  |
 | Flabebe | Fairy | 48-56 | 2.7% | 2.7% | 2.6% |  |
 | Flamigo | Flying/Fighting | 48-56 | 2.7% | 2.7% | 2.6% | no art yet: not met |
 | Fomantis | Grass | 48-56 | 2.7% | 2.7% | 2.6% |  |
@@ -1868,7 +1868,7 @@ Opens after the Ice Badge; levels 48-56; one weather a day: clear, overcast, rai
 | Axew | Dragon | 48-56 | 1.6% | 1.6% | 1.5% |  |
 | Cetoddle | Ice | 48-56 | 1.6% | 1.6% | 1.5% |  |
 | Cubchoo | Ice | 48-56 | 1.6% | 1.6% | 1.5% |  |
-| Cufant | Steel | 48-56 | 1.6% | 1.6% | 1.5% | no art yet: not met |
+| Cufant | Steel | 48-56 | 1.6% | 1.6% | 1.5% |  |
 | Finneon | Water | 48-56 | 1.6% | 1.6% | 1.5% |  |
 | Fomantis | Grass | 48-56 | 1.6% | 1.6% | 1.5% |  |
 | Hawlucha | Fighting/Flying | 48-56 | 1.6% | 1.6% | 1.5% |  |
@@ -1960,7 +1960,7 @@ Opens after the Ice Badge; levels 48-56; one weather a day: clear, overcast, rai
 | Deerling | Normal/Grass | 48-56 | 3.0% | 3.0% | 2.8% |  |
 | Swablu | Normal/Flying | 48-56 | 2.4% | 2.4% | 2.2% |  |
 | Axew | Dragon | 48-56 | 2.0% | 2.0% | 1.9% |  |
-| Cufant | Steel | 48-56 | 2.0% | 2.0% | 1.9% | no art yet: not met |
+| Cufant | Steel | 48-56 | 2.0% | 2.0% | 1.9% |  |
 | Fomantis | Grass | 48-56 | 2.0% | 2.0% | 1.9% |  |
 | Foongus | Grass/Poison | 48-56 | 2.0% | 2.0% | 1.9% |  |
 | Hawlucha | Fighting/Flying | 48-56 | 2.0% | 2.0% | 1.9% |  |
@@ -2054,7 +2054,7 @@ Opens after the Ice Badge; levels 48-56; one weather a day: clear, overcast, rai
 | Chewtle | Water | 48-56 | 1.7% | 1.7% | 1.7% |  |
 | Croagunk | Poison/Fighting | 48-56 | 1.7% | 1.7% | 1.7% |  |
 | Cubchoo | Ice | 48-56 | 1.7% | 1.7% | 1.7% |  |
-| Cufant | Steel | 48-56 | 1.7% | 1.7% | 1.7% | no art yet: not met |
+| Cufant | Steel | 48-56 | 1.7% | 1.7% | 1.7% |  |
 | Hawlucha | Fighting/Flying | 48-56 | 1.7% | 1.7% | 1.7% |  |
 | Lokix | Bug/Dark | 48-56 | 1.7% | 1.7% | 1.7% |  |
 | Nacli | Rock | 48-56 | 1.7% | 1.7% | 1.7% |  |
@@ -2136,7 +2136,7 @@ Opens after the Ice Badge; levels 48-56; one weather a day: clear, overcast, rai
 | Chewtle | Water | 48-56 | 3.2% | 3.2% | 3.0% |  |
 | Croagunk | Poison/Fighting | 48-56 | 3.2% | 3.2% | 3.0% |  |
 | Cubchoo | Ice | 48-56 | 3.2% | 3.2% | 3.0% |  |
-| Cufant | Steel | 48-56 | 3.2% | 3.2% | 3.0% | no art yet: not met |
+| Cufant | Steel | 48-56 | 3.2% | 3.2% | 3.0% |  |
 | Fomantis | Grass | 48-56 | 3.2% | 3.2% | 3.0% |  |
 | Foongus | Grass/Poison | 48-56 | 3.2% | 3.2% | 3.0% |  |
 | Hawlucha | Fighting/Flying | 48-56 | 3.2% | 3.2% | 3.0% |  |
@@ -2217,7 +2217,7 @@ Steel specialist. 5 Pokemon, best level 59: your team fights at level 59 at most
 | Corviknight | Flying/Steel | 58 | Brave Bird, Drill Peck, Steel Wing, Peck |
 | Tinkaton | Fairy/Steel | 59 | Play Rough, Flash Cannon, Slam, Metal Claw |
 
-**Hit them with** Fire, Ground, Fighting moves. **Their attacks are** Normal, Electric, Ground, Flying, Psychic, Dark, Steel, Fairy. **Careful with** Fighting, Poison, Rock Pokemon: several of those attacks hit them hard. **Tested team:** Pyroar, Volcarona, Houndoom, Salazzle, Ursaluna, Hippowdon. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 59 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
+**Hit them with** Fire, Ground, Fighting moves. **Their attacks are** Normal, Electric, Ground, Flying, Psychic, Dark, Steel, Fairy. **Careful with** Fighting, Poison, Rock Pokemon: several of those attacks hit them hard. **Tested team:** Pyroar, Salazzle, Houndoom, Arcanine, Ursaluna, Volcarona. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 59 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
 
 #### Elite Four, seat 3: Larry
 Flying specialist. 5 Pokemon, best level 60: your team fights at level 60 at most, and on hard you bring 5 at most. Prize money: $3,000 on easy, $6,000 on hard (half again for a rematch).
@@ -2230,7 +2230,7 @@ Flying specialist. 5 Pokemon, best level 60: your team fights at level 60 at mos
 | Staraptor | Normal/Flying | 59 | Giga Impact, Brave Bird, Double-Edge, Close Combat |
 | Hawlucha | Fighting/Flying | 60 | Hi Jump Kick, Bounce, Submission, Aerial Ace |
 
-**Hit them with** Rock, Ice, Electric moves. **Their attacks are** Normal, Grass, Fighting, Flying, Dragon, Fairy. **Careful with** Fighting, Rock, Dragon Pokemon: several of those attacks hit them hard. **Tested team:** Glimmora, Kilowattrel, Jolteon, Ampharos, Dedenne, Magnezone. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 60 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
+**Hit them with** Rock, Ice, Electric moves. **Their attacks are** Normal, Grass, Fighting, Flying, Dragon, Fairy. **Careful with** Fighting, Rock, Dragon Pokemon: several of those attacks hit them hard. **Tested team:** Glimmora, Magnezone, Glaceon, Ampharos, Kilowattrel, Rotom. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 60 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
 
 #### Elite Four, seat 4: Hassel
 Dragon specialist. 5 Pokemon, best level 61: your team fights at level 61 at most, and on hard you bring 5 at most. Prize money: $3,050 on easy, $6,100 on hard (half again for a rematch).
@@ -2243,7 +2243,7 @@ Dragon specialist. 5 Pokemon, best level 61: your team fights at level 61 at mos
 | Flapple | Grass/Dragon | 60 | Dragon Pulse, Fly, Dragonbreath, Wing Attack |
 | Baxcalibur | Dragon/Ice | 61 | Ice Beam, Dragon Claw, Crunch, Dragonbreath |
 
-**Hit them with** Dragon, Fairy, Ice moves. **Their attacks are** Normal, Water, Ice, Poison, Flying, Bug, Dragon, Dark. **Careful with** Grass, Ground, Psychic Pokemon: several of those attacks hit them hard. **Tested team:** Haxorus, Gardevoir, Tinkaton, Copperajah, Tauros, Orthworm. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 61 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
+**Hit them with** Dragon, Fairy, Ice moves. **Their attacks are** Normal, Water, Ice, Poison, Flying, Bug, Dragon, Dark. **Careful with** Grass, Ground, Psychic Pokemon: several of those attacks hit them hard. **Tested team:** Slaking, Haxorus, Tinkaton, Copperajah, Corviknight, Garchomp. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 61 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
 
 #### Champion: Geeta
 Rock specialist. 6 Pokemon, best level 62: your team fights at level 62 at most, and on hard you bring 6 at most. Prize money: $6,200 on easy, $12,400 on hard (half again for a rematch).
@@ -2257,7 +2257,7 @@ Rock specialist. 6 Pokemon, best level 62: your team fights at level 62 at most,
 | Kingambit | Dark/Steel | 61 | Iron Head, Metal Claw, Scratch, Iron Defense |
 | Glimmora | Rock/Poison | 62 | Sludge Wave, Power Gem, Rock Slide, Ancientpower |
 
-**Hit them with** Ground, Dark, Ghost moves. **Their attacks are** Normal, Fire, Water, Grass, Ice, Poison, Ground, Rock, Dark, Steel. **Careful with** Rock, Fire, Grass Pokemon: several of those attacks hit them hard. **Tested team:** Annihilape, Toxicroak, Slaking, Garchomp, Gyarados, Goodra. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 62 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 6).
+**Hit them with** Ground, Dark, Ghost moves. **Their attacks are** Normal, Fire, Water, Grass, Ice, Poison, Ground, Rock, Dark, Steel. **Careful with** Rock, Fire, Grass Pokemon: several of those attacks hit them hard. **Tested team:** Annihilape, Toxicroak, Garchomp, Volcarona, Dondozo, Slaking. Chosen by simulated battles from the Pokemon you can catch in Paldea by this point, raised to level 62 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 6).
 
 ## After the champion
 
@@ -2275,7 +2275,7 @@ Opens after the champion; levels 57-67; one weather a day: clear, overcast; ston
 | Glimmet | Rock/Poison | 57-67 | 5.3% | 5.3% | 5.1% |  |
 | Swablu | Normal/Flying | 57-67 | 3.7% | 3.7% | 3.6% |  |
 | Tadbulb | Electric | 57-67 | 3.7% | 3.7% | 3.6% |  |
-| Cufant | Steel | 57-67 | 3.2% | 3.2% | 3.0% | no art yet: not met |
+| Cufant | Steel | 57-67 | 3.2% | 3.2% | 3.0% |  |
 | Hawlucha | Fighting/Flying | 57-67 | 3.2% | 3.2% | 3.0% |  |
 | Lokix | Bug/Dark | 57-67 | 3.2% | 3.2% | 3.0% |  |
 | Meditite | Fighting/Psychic | 57-67 | 3.2% | 3.2% | 3.0% |  |

@@ -9,7 +9,7 @@ Strategy Guide**, says where every Pokemon lives, how to beat every leader, and
 how to win the side games. Read Part 1 once, and keep Part 2 open while you play.
 
 <!-- BEGIN GENERATED: counts -->
-The game holds 1025 Pokemon (984 of them drawn so far), 366 Explore areas in 9 regions, 117 gym leaders, Elite Four members and champions, 58 legendaries with a home, 8 one-off encounters, 30 swarms and 134 TMs plus 10 signature TMs.
+The game holds 1025 Pokemon (988 of them drawn so far), 366 Explore areas in 9 regions, 117 gym leaders, Elite Four members and champions, 58 legendaries with a home, 8 one-off encounters, 30 swarms and 134 TMs plus 10 signature TMs.
 <!-- END GENERATED: counts -->
 Every list in Part 2 and every price in the appendices is generated from the
 game's own data, so they match the firmware this guide was made with.

@@ -386,7 +386,7 @@ Opens from the start; levels 1-18.
 
 | Pokemon | Type | Level | Chance | Notes |
 |---|---|---|---|---|
-| Rolycoly | Rock | 1-18 | 41% | no art yet: not met |
+| Rolycoly | Rock | 1-18 | 41% |  |
 | Corvisquire | Flying | 18 | 17% |  |
 | Zigzagoon | Normal | 1-18 | 7.9% |  |
 | Rookidee | Flying | 1-18 | 7.3% |  |
@@ -407,11 +407,11 @@ Opens from the start; levels 1-18.
 
 | Pokemon | Type | Level | Chance | Notes |
 |---|---|---|---|---|
-| Rolycoly | Rock | 1-18 | 29% | no art yet: not met |
+| Rolycoly | Rock | 1-18 | 29% |  |
 | Woobat | Psychic/Flying | 1-18 | 21% |  |
 | Roggenrola | Rock | 1-18 | 12% |  |
 | Timburr | Fighting | 1-18 | 12% |  |
-| Carkol | Rock/Fire | 18 | 8.3% | no art yet: not met |
+| Carkol | Rock/Fire | 18 | 8.3% |  |
 | Diglett | Ground | 1-18 | 8.3% |  |
 | Drilbur | Ground | 1-18 | 8.3% |  |
 
@@ -546,7 +546,7 @@ Fire specialist. 3 Pokemon, best level 27: your team fights at level 27 at most,
 | Arcanine | Fire | 25 | Flare Blitz, Flamethrower, Double-Edge, Flame Wheel |
 | Centiskorch | Fire/Bug | 27 | Inferno, Flame Wheel, Bug Bite, Ember |
 
-**Hit them with** Rock, Water, Ground moves. **Their attacks are** Normal, Fire, Bug. **Careful with** Grass Pokemon: several of those attacks hit them hard. **Tested team:** Gyarados, Seismitoad, Barraskewda, Drednaw, Ludicolo, Octillery. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 27 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
+**Hit them with** Rock, Water, Ground moves. **Their attacks are** Normal, Fire, Bug. **Careful with** Grass Pokemon: several of those attacks hit them hard. **Tested team:** Gyarados, Seismitoad, Barraskewda, Drednaw, Octillery, Lanturn. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 27 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 3).
 
 ## With the Fire Badge
 
@@ -709,7 +709,7 @@ Opens after the Fire Badge; levels 26-34; one weather a day: clear, overcast, ra
 | Vanillite | Ice | 26-34 | 3.9% | only in snow, snowstorm (27% on such a day) |
 | Lunatone | Rock/Psychic | 26-34 | 3.3% |  |
 | Solrock | Rock/Psychic | 26-34 | 3.3% |  |
-| Rolycoly | Rock | 26-34 | 2.9% | no art yet: not met |
+| Rolycoly | Rock | 26-34 | 2.9% |  |
 | Bunnelby | Normal | 26-34 | 2.5% | only in sandstorm (22% on such a day) |
 | Wooper | Water/Ground | 26-34 | 2.2% | only in rain, thunderstorm (16% on such a day) |
 | Corphish | Water | 26-34 | 2.0% |  |
@@ -725,7 +725,7 @@ Opens after the Fire Badge; levels 26-34; one weather a day: clear, overcast, ra
 | Minccino | Normal | 26-34 | 1.1% |  |
 | Noctowl | Normal/Flying | 26-34 | 1.1% | only in clear, overcast, rain, thunderstorm, snow, harsh sun, sandstorm, fog (4.5% on such a day) |
 | Gyarados | Water/Flying | 26-34 | 1.0% |  |
-| Carkol | Rock/Fire | 26-34 | 1.0% | no art yet: not met; only in harsh sun, sandstorm (4.5% on such a day) |
+| Carkol | Rock/Fire | 26-34 | 1.0% | only in harsh sun, sandstorm (4.5% on such a day) |
 | Eldegoss | Grass | 26-34 | 1.0% | only in clear, overcast, rain, fog (4.5% on such a day) |
 | Golett | Ground/Ghost | 26-34 | 1.0% | only in harsh sun, sandstorm (4.5% on such a day) |
 | Corviknight | Flying/Steel | 36 | 0.9% | above the area's levels |
@@ -870,7 +870,7 @@ Fighting specialist. 4 Pokemon, best level 36: your team fights at level 36 at m
 | Sirfetchd | Fighting | 35 | Rock Smash, Brutal Swing, Peck, Iron Defense |
 | Machamp | Fighting | 36 | Drain Punch, Double-Edge, Low Sweep, Strength |
 
-**Hit them with** Fairy, Flying, Psychic moves. **Their attacks are** Normal, Fighting, Ground, Flying, Dark. **Careful with** Rock, Steel Pokemon: several of those attacks hit them hard. **Tested team:** Togekiss, Noivern, Gallade, Gardevoir, Roserade, Orbeetle. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 36 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Fairy, Flying, Psychic moves. **Their attacks are** Normal, Fighting, Ground, Flying, Dark. **Careful with** Rock, Steel Pokemon: several of those attacks hit them hard. **Tested team:** Togekiss, Gyarados, Noivern, Gallade, Gardevoir, Roserade. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 36 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Fighting Badge
 
@@ -950,7 +950,7 @@ Fairy specialist. 4 Pokemon, best level 38: your team fights at level 38 at most
 | Togekiss | Fairy/Flying | 37 | Double-Edge, Fairy Wind, Aura Sphere, Extremespeed |
 | Alcremie | Fairy | 38 | Dazzle Gleam, Tackle, Acid Armor, Charm |
 
-**Hit them with** Steel, Poison, Ghost moves. **Their attacks are** Normal, Fire, Grass, Fighting, Poison, Psychic, Fairy. **Careful with** Grass, Ice, Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Gengar, Drifblim, Skuntank, Arcanine, Snorlax, Basculegion. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 38 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Steel, Poison, Ghost moves. **Their attacks are** Normal, Fire, Grass, Fighting, Poison, Psychic, Fairy. **Careful with** Grass, Ice, Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Basculegion, Gardevoir, Gengar, Raichu, Skuntank, Arcanine. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 38 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Fairy Badge
 
@@ -1063,7 +1063,7 @@ Rock specialist. 4 Pokemon, best level 42: your team fights at level 42 at most,
 | Stonjourner | Rock | 41 | Rock Slide, Rock Tomb, Rock Throw, Rock Polish |
 | Magcargo | Fire/Rock | 42 | Flamethrower, Lava Plume, Ancientpower, Rock Throw |
 
-**Hit them with** Ground, Fighting, Water moves. **Their attacks are** Normal, Fire, Water, Bug, Rock. **Careful with** Fire, Grass, Ice Pokemon: several of those attacks hit them hard. **Tested team:** Gardevoir, Seismitoad, Excadrill, Machamp, Pangoro, Passimian. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 42 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Ground, Fighting, Water moves. **Their attacks are** Normal, Fire, Water, Bug, Rock. **Careful with** Fire, Grass, Ice Pokemon: several of those attacks hit them hard. **Tested team:** Basculegion, Vaporeon, Gardevoir, Seismitoad, Excadrill, Machamp. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 42 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Rock Badge
 
@@ -1209,7 +1209,7 @@ Dark specialist. 4 Pokemon, best level 46: your team fights at level 46 at most,
 | Skuntank | Poison/Dark | 45 | Poison Jab, Double-Edge, Flamethrower, Bite |
 | Obstagoon | Dark/Normal | 46 | Take Down, Snarl, Tackle, Fury Swipes |
 
-**Hit them with** Fairy, Bug, Fighting moves. **Their attacks are** Normal, Fire, Fighting, Poison, Flying, Psychic, Dark. **Careful with** Grass, Ice, Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Haxorus, Hippowdon, Flygon, Mudsdale, Passimian, Darmanitan. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 46 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Fairy, Bug, Fighting moves. **Their attacks are** Normal, Fire, Fighting, Poison, Flying, Psychic, Dark. **Careful with** Grass, Ice, Fighting Pokemon: several of those attacks hit them hard. **Tested team:** Haxorus, Hippowdon, Mudsdale, Pangoro, Passimian, Sawk. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 46 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Dark Badge
 
@@ -1223,7 +1223,7 @@ Dragon specialist. 4 Pokemon, best level 48: your team fights at level 48 at mos
 | Sandaconda | Ground | 46 | Dig, Slam, Bulldoze, Brutal Swing |
 | Duraludon | Steel/Dragon | 48 | Dragon Claw, Metal Claw, Rock Smash, Iron Defense |
 
-**Hit them with** Ground, Fighting, Ice moves. **Their attacks are** Normal, Fighting, Ground, Rock, Dragon, Dark, Steel. **Careful with** Ice, Rock, Fire Pokemon: several of those attacks hit them hard. **Tested team:** Togekiss, Haxorus, Snorlax, Lapras, Flygon, Gardevoir. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 48 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Ground, Fighting, Ice moves. **Their attacks are** Normal, Fighting, Ground, Rock, Dragon, Dark, Steel. **Careful with** Ice, Rock, Fire Pokemon: several of those attacks hit them hard. **Tested team:** Togekiss, Haxorus, Gyarados, Lapras, Mamoswine, Flygon. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 48 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 ## With the Dragon Badge
 
@@ -1325,7 +1325,7 @@ Dark specialist. 5 Pokemon, best level 49: your team fights at level 49 at most,
 | Morpeko | Electric/Dark | 48 | Bite, Spark, Thundershock, Bullet Seed |
 | Grimmsnarl | Dark/Fairy | 49 | Play Rough, Dark Pulse, Spirit Break, Bite |
 
-**Hit them with** Fairy, Ground, Fighting moves. **Their attacks are** Normal, Electric, Grass, Fighting, Poison, Ground, Dark, Fairy. **Careful with** Rock, Water, Dark Pokemon: several of those attacks hit them hard. **Tested team:** Hippowdon, Gardevoir, Durant, Mr. Mime, Golisopod, Ninetales. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 49 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
+**Hit them with** Fairy, Ground, Fighting moves. **Their attacks are** Normal, Electric, Grass, Fighting, Poison, Ground, Dark, Fairy. **Careful with** Rock, Water, Dark Pokemon: several of those attacks hit them hard. **Tested team:** Hippowdon, Gardevoir, Durant, Darmanitan, Mudsdale, Clefable. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 49 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
 
 #### Elite Four, seat 2: Nessa
 Water specialist. 4 Pokemon, best level 53: your team fights at level 53 at most, and on hard you bring 4 at most. Prize money: $2,650 on easy, $5,300 on hard (half again for a rematch).
@@ -1337,7 +1337,7 @@ Water specialist. 4 Pokemon, best level 53: your team fights at level 53 at most
 | Barraskewda | Water | 51 | Liquidation, Dive, Crunch, Aqua Jet |
 | Drednaw | Water/Rock | 53 | Liquidation, Razor Shell, Rock Tomb, Crunch |
 
-**Hit them with** Electric, Rock, Grass moves. **Their attacks are** Normal, Water, Flying, Bug, Rock, Dark. **Careful with** Fire, Grass, Psychic Pokemon: several of those attacks hit them hard. **Tested team:** Kommo O, Goodra, Haxorus, Jolteon, Roserade, Ferrothorn. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 53 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Electric, Rock, Grass moves. **Their attacks are** Normal, Water, Flying, Bug, Rock, Dark. **Careful with** Fire, Grass, Psychic Pokemon: several of those attacks hit them hard. **Tested team:** Archaludon, Kommo O, Goodra, Haxorus, Jolteon, Flygon. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 53 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 #### Elite Four, seat 3: Bea
 Fighting specialist. 5 Pokemon, best level 53: your team fights at level 53 at most, and on hard you bring 5 at most. Prize money: $2,650 on easy, $5,300 on hard (half again for a rematch).
@@ -1350,7 +1350,7 @@ Fighting specialist. 5 Pokemon, best level 53: your team fights at level 53 at m
 | Falinks | Fighting | 52 | Close Combat, Rock Smash, Tackle, Iron Defense |
 | Machamp | Fighting | 53 | Superpower, Close Combat, Drain Punch, Submission |
 
-**Hit them with** Fairy, Psychic, Flying moves. **Their attacks are** Normal, Fighting, Ground, Flying, Dark. **Careful with** Rock, Steel Pokemon: several of those attacks hit them hard. **Tested team:** Togekiss, Gyarados, Noivern, Golisopod, Centiskorch, Sylveon. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 53 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
+**Hit them with** Fairy, Psychic, Flying moves. **Their attacks are** Normal, Fighting, Ground, Flying, Dark. **Careful with** Rock, Steel Pokemon: several of those attacks hit them hard. **Tested team:** Togekiss, Haxorus, Gyarados, Noivern, Golisopod, Centiskorch. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 53 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 5).
 
 #### Elite Four, seat 4: Raihan
 Dragon specialist. 4 Pokemon, best level 55: your team fights at level 55 at most, and on hard you bring 4 at most. Prize money: $2,750 on easy, $5,500 on hard (half again for a rematch).
@@ -1362,7 +1362,7 @@ Dragon specialist. 4 Pokemon, best level 55: your team fights at level 55 at mos
 | Flygon | Ground/Dragon | 54 | Earthquake, Dragon Claw, Outrage, Earth Power |
 | Duraludon | Steel/Dragon | 55 | Flash Cannon, Dragon Claw, Metal Claw, Rock Smash |
 
-**Hit them with** Dragon, Ground, Fairy moves. **Their attacks are** Fire, Water, Grass, Fighting, Ground, Dragon, Steel. **Careful with** Rock, Ice, Steel Pokemon: several of those attacks hit them hard. **Tested team:** Kommo O, Flygon, Haxorus, Musharna, Togekiss, Mamoswine. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 55 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
+**Hit them with** Dragon, Ground, Fairy moves. **Their attacks are** Fire, Water, Grass, Fighting, Ground, Dragon, Steel. **Careful with** Rock, Ice, Steel Pokemon: several of those attacks hit them hard. **Tested team:** Kommo O, Haxorus, Flygon, Hippowdon, Musharna, Lapras. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 55 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **100%** on hard (bringing the first 4).
 
 #### Champion: Leon
 Fire specialist. 6 Pokemon, best level 65: your team fights at level 65 at most, and on hard you bring 6 at most. Prize money: $6,500 on easy, $13,000 on hard (half again for a rematch).
@@ -1376,7 +1376,7 @@ Fire specialist. 6 Pokemon, best level 65: your team fights at level 65 at most,
 | Rhyperior | Ground/Rock | 64 | Rock Wrecker, Earthquake, Megahorn, Giga Impact |
 | Charizard | Fire/Flying | 65 | Flare Blitz, Inferno, Flamethrower, Heat Wave |
 
-**Hit them with** Dark, Ghost, Ice moves. **Their attacks are** Normal, Fire, Water, Fighting, Ground, Flying, Bug, Rock, Ghost, Dragon, Dark, Steel. **Careful with** Ice, Rock, Fire Pokemon: several of those attacks hit them hard. **Tested team:** Flygon, Gyarados, Barraskewda, Ferrothorn, Kommo O, Goodra. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 65 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **95%** on hard (bringing the first 6).
+**Hit them with** Dark, Ghost, Ice moves. **Their attacks are** Normal, Fire, Water, Fighting, Ground, Flying, Bug, Rock, Ghost, Dragon, Dark, Steel. **Careful with** Ice, Rock, Fire Pokemon: several of those attacks hit them hard. **Tested team:** Haxorus, Flygon, Jellicent, Goodra, Gyarados, Barraskewda. Chosen by simulated battles from the Pokemon you can catch in Galar by this point, raised to level 65 and evolved by level where they can; with IVs around 20 and training 75 it won **100%** of battles on easy and **95%** on hard (bringing the first 6).
 
 ## After the champion
 

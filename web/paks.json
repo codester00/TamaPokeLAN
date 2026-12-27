@@ -3,57 +3,57 @@
   "regions": {
     "kanto": {
       "index": 0,
-      "bytes": 42655644,
-      "crc32": "18184d3e",
+      "bytes": 42660478,
+      "crc32": "4cef8172",
       "sprites": 303
     },
     "johto": {
       "index": 1,
-      "bytes": 29204717,
-      "crc32": "fe93cb56",
+      "bytes": 29209551,
+      "crc32": "673e1c81",
       "sprites": 201
     },
     "hoenn": {
       "index": 2,
-      "bytes": 40706320,
-      "crc32": "84c812f1",
+      "bytes": 40711154,
+      "crc32": "87ccae2a",
       "sprites": 271
     },
     "sinnoh": {
       "index": 3,
-      "bytes": 35134980,
-      "crc32": "a7fdd685",
+      "bytes": 35139814,
+      "crc32": "ec38cad3",
       "sprites": 215
     },
     "unova": {
       "index": 4,
-      "bytes": 42266094,
-      "crc32": "f35b1d11",
+      "bytes": 42270928,
+      "crc32": "a2302493",
       "sprites": 286
     },
     "kalos": {
       "index": 5,
-      "bytes": 22330385,
-      "crc32": "a806ca5d",
+      "bytes": 22335219,
+      "crc32": "0e5584fd",
       "sprites": 145
     },
     "alola": {
       "index": 6,
-      "bytes": 29408411,
-      "crc32": "66ac8921",
+      "bytes": 29413245,
+      "crc32": "c1c06239",
       "sprites": 169
     },
     "galar": {
       "index": 7,
-      "bytes": 27686813,
-      "crc32": "8c1ecb78",
-      "sprites": 178
+      "bytes": 28166264,
+      "crc32": "3815f370",
+      "sprites": 182
     },
     "paldea": {
       "index": 8,
-      "bytes": 31119310,
-      "crc32": "fc12216f",
-      "sprites": 202
+      "bytes": 31298911,
+      "crc32": "46cdf3c3",
+      "sprites": 203
     }
   }
 }

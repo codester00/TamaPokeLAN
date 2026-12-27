@@ -129,11 +129,13 @@ def local():
     d = os.path.join(ROOT, 'tools', 'sdcard', 'mons')
     if not os.path.isdir(d):
         return have
+    # p1000.bin and up have four digits: slicing three read them as 100-102
+    # and reported 21 Paldea species as undrawn while their packs held them.
+    import re as _re
     for f in os.listdir(d):
-        if f.startswith('p') and f[1:4].isdigit() and f.endswith('.bin'):
-            have.add(int(f[1:4]))
-        elif f.startswith('ps') and f[2:5].isdigit():
-            have.add(int(f[2:5]))
+        m = _re.fullmatch(r'ps?(\d+)\.bin', f)
+        if m:
+            have.add(int(m.group(1)))
     return have
 
 
