@@ -190,7 +190,9 @@ not be harmed and cannot run away.
 | **06:00 to 18:00** (a nap) | It gets up by itself once its **energy is full**, about 15 minutes from tired. |
 
 - From **06:00 to 08:00** it **sleeps in**, unless you disturb it: petting it
-  or tapping food, bath or training wakes it.
+  wakes it.
+- While it sleeps -- at night, sleeping in or napping -- food, bath and
+  training are greyed. Turn on the light first, then care for it.
 - From **08:00 to 18:00**, anything still asleep gets up once its energy is
   full.
 - You can always wake it yourself with the Light button.
@@ -1306,7 +1308,7 @@ One item per win, a second 25% of the time (50% on hard):
 | Care mistake | a need at 10 or below, after the 8 hours |
 | Runaway | all needs at zero for an hour; it leaves by itself |
 | Nap | 06:00 to 18:00; up when energy is full |
-| Bedtime | 18:00 to 06:00; sleeps in until 08:00 (petting or care wakes it) |
+| Bedtime | 18:00 to 06:00; sleeps in until 08:00 (petting wakes it) |
 | Passing out | awake and worn out for 2 hours after 18:00 (20:00 at the earliest); a care mistake, up at 06:00 |
 | Evolution | every need at 40 or more |
 | Training session | up to 18 points; full costs 12 energy, 5 food |

@@ -207,6 +207,28 @@ int main(){
     ck(true, "and awake, every icon is live again");
   }
 
+  // Every sleep alike (owner, v4.16): sleeping in at dawn, too, the care icons
+  // are greyed and refuse; only the light wakes it. v4.13 let them wake it from
+  // 06:00 to 08:00, so the buttons were live then and greyed at every other sleep.
+  {
+    const int BTN_LIGHT_IDX = uiSleepButton(nullptr, nullptr);
+    pet.lastSeenEpoch = 10UL * 86400 + (NAP_START * 60 + 30) * 60;   // 06:30
+    if (!pet.sleeping) pet.toggleLight();
+    pet.sleepAuto = SLEEP_PLAYER;                                    // a night's bed
+    ck(pet.sleeping && pet.dawnWakeable(), "asleep, sleeping in at dawn");
+    bool anyLive = false;
+    for (int i = 0; i < 4; i++) if (i != BTN_LIGHT_IDX && !uiButtonDisabled(i)) anyLive = true;
+    ck(!anyLive, "and every care icon is greyed, as at any other sleep");
+    int fx = 0, fy = 0;
+    uiButtonAt(0, &fx, &fy, nullptr);
+    onTap((int16_t)fx, (int16_t)fy);
+    ck(pet.sleeping, "and tapping food does not wake it");
+    int lx = 0, ly = 0;
+    uiSleepButton(&lx, &ly);
+    onTap((int16_t)lx, (int16_t)ly);
+    ck(!pet.sleeping, "the light does");
+  }
+
   // the home icons must not overlap each other now that they are bigger
   {
     int worst = 9999;

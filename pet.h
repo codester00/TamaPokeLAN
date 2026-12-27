@@ -690,8 +690,9 @@ public:
   void toggleLight();
   bool isNightHour() const;   // NAP_END..NAP_START: when a drained creature passes out
   int hourNow() const;        // the RTC's hour, -1 with no clock
-  // Sleeping in at dawn (NAP_START..SLEEP_IN_END): a care action wakes it
-  // (v4.13). wakeAtDawn() does, and says whether it did.
+  // Sleeping in at dawn (NAP_START..SLEEP_IN_END): petting wakes it (v4.13).
+  // wakeAtDawn() does, and says whether it did. The care buttons do not (v4.16):
+  // asleep they are greyed, every sleep alike.
   bool dawnWakeable() const;
   bool wakeAtDawn();
   uint8_t passOutMin = 0;     // minutes of night drained; RAM only (a reboot just restarts it)

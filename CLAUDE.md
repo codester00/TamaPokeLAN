@@ -943,6 +943,17 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: every sleep greys the care buttons (v4.16)
+
+Owner, 2026-12-27: "All sleep should function the same regarding the buttons
+... a deliberate choice when you wake the pokemon by turning on the light and
+then doing the action." `uiButtonDisabled()` is `pet.sleeping` for every
+button but the light; the home row's tap no longer calls `wakeAtDawn()`.
+v4.13 had let food/bath/train wake a creature sleeping in (06:00-08:00), so
+they were live only then. Sleep itself is unchanged, and `caress()` still wakes
+it at dawn (petting is not a button). `hit_test` (asleep at 06:30: greyed, a
+food tap does not wake it, the light does); negative-checked.
+
 ### Done: a party of six, and Explore brings it all (v4.15)
 
 Owner, 2026-12-27, after a party of seven fought Explore with two. `party6_test`;

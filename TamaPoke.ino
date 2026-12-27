@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.15"
+#define FW_VERSION "4.16"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -2730,9 +2730,11 @@ void uiButtonHeights(int *out, int max, int *n) {
 // light cannot put the creature to bed (no rest in the League), only wake it.
 bool uiButtonDisabled(int i) {
   if (i == BTN_LIGHT) return !pet.sleeping && leagueActive();
-  // Asleep, care waits -- except sleeping in at dawn, when a care action wakes
-  // it (v4.13, Pet::wakeAtDawn()).
-  return pet.sleeping && !pet.dawnWakeable();
+  // Asleep, care waits, every sleep alike (owner, v4.16): waking it is a
+  // deliberate choice, the light, then the action. v4.13 let the care buttons
+  // wake a creature sleeping in at dawn, so they were live from 06:00 to 08:00
+  // and greyed at every other sleep. Petting at dawn still wakes it.
+  return pet.sleeping;
 }
 
 int uiSleepButton(int *cx, int *cy) {
@@ -3405,7 +3407,6 @@ void onTap(int16_t x, int16_t y) {
     if (dx * dx + dy * dy <= BTN_HIT * BTN_HIT) {
       if (uiButtonDisabled(i)) { sfxPlay(SFX_DENY); return; }
       sfxPlay(SFX_TAP);
-      if (i != BTN_LIGHT) pet.wakeAtDawn();   // a care action wakes it at dawn
       if (i == BTN_FOOD) feedMenuUntil = millis() + 6000;
       else if (i == BTN_LIGHT) pet.toggleLight();
       else if (i == BTN_BATH) startBath();

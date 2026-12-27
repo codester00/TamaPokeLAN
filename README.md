@@ -3,7 +3,7 @@
 [![Flash in browser](https://img.shields.io/badge/flash-in%20browser-FF6B00?logo=googlechrome&logoColor=white)](https://codester00.github.io/TamaPokeLAN/web/)
 [![MakerWorld](https://img.shields.io/badge/MakerWorld-3D%20case-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/es/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi)
 ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C?logo=espressif&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-v4.15-8A2BE2)
+![Firmware](https://img.shields.io/badge/firmware-v4.16-8A2BE2)
 ![Code](https://img.shields.io/badge/code-MIT-blue)
 ![Languages](https://img.shields.io/badge/languages-6-FFCB05)
 [![Stars](https://img.shields.io/github/stars/DylanPDao/TamaPoke?style=flat&logo=github&color=yellow)](https://github.com/DylanPDao/TamaPoke/stargazers)
@@ -421,7 +421,9 @@ While **awake**:
   never passes out.
 - ⏰ **The morning (v4.12):** from 06:00 to 08:00 it **sleeps in**: a creature
   that went to bed at night stays asleep until 08:00 — unless disturbed: since
-  v4.13 petting it or any care button (food, bath, training) wakes it then. **From 08:00 to 18:00
+  v4.13 petting it wakes it then. The care buttons (food, bath, training) are
+  greyed whenever it sleeps, every sleep alike (since v4.16): turn on the light
+  first. **From 08:00 to 18:00
   anything still asleep gets up by itself once its energy is full** — a
   night's bed or a nap alike. Wake it by hand whenever
   you like; put back to bed between 06:00 and 18:00, it is a nap. (Before
