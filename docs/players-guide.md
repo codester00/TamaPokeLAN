@@ -681,7 +681,8 @@ Swipe to **MART**. Tap **BUY** or **SELL** at the top.
   and **YES** buys them all at once.
 - **TMs:** the Mart sells **five TMs a day**, a different five each day. A TM
   you own is never offered again.
-- **Sell:** the Mart buys anything it sells for **half the price**. It does not
+- **Sell:** the Mart buys anything it sells for **half the price**. The same
+  **-** and **+** choose how many to sell at once. It does not
   buy what it never sells (the Master Ball, Ether, PP Max, Bottle Cap).
 
 ### Using items

@@ -1766,6 +1766,8 @@ has **-** and **+** for how many: from 1 up to what the wallet pays for and
 what the bag has room for (a stack holds 99). The cost shown is the total, and
 YES buys them all in one go. An item with 99 in the bag cannot be bought (it
 used to charge and add nothing). TMs are owned once and buy one at a time.
+**Selling** has the same - and +, up to what the bag holds (and what the
+wallet has room for below its cap), and pays the total.
 
 **Selling (v3.90).** Tap **SELL** on the Mart's title pill: it lists what your
 bag holds, with how many, and the Mart pays **half its price** for each — the

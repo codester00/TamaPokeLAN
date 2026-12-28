@@ -954,7 +954,10 @@ a quantity** (`martQty`, reset to 1 by the row tap): `martQtyRect(0/1)` are
 THE limit for the + button, the row tap (a full stack is refused -- it used to
 charge and add nothing) and YES (which re-checks and charges price x qty).
 Buying an item draws a taller panel (`MART_QTY_PANEL_Y` 96) with YES/NO at the
-usual `uiConfirmRects()`; TMs and selling keep the plain panel. `martqty_test`,
+usual `uiConfirmRects()`. **Selling has it too**: `martQtyLimit()` is THE
+limit for either dialog (`martSellMax(k)` = min(bag count, wallet room below
+`WALLET_CAP` / sell price)), and `martSellMany(k, n)` sells all n or none
+(`martSellOne()` = n 1, the bot's). TMs keep the plain panel. `martqty_test`,
 `oneoff_test` § repeat; three guards negative-checked.
 
 ### Done: legendaries and one-offs ask before the fight (v4.19)

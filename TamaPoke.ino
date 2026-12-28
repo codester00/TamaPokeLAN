@@ -12616,7 +12616,21 @@ void martQtyRect(int which, int *x, int *y, int *w, int *h) {
   *y = MART_QTY_Y; *w = MART_QTY_W; *h = MART_QTY_H;
 }
 static_assert(MART_QTY_Y + MART_QTY_H + 16 <= CONFIRM_B1_Y, "the cost line fits above YES");
-static bool martBuyingItem() { return martConfirmItem && !martConfirmSell && !martConfirmTm; }
+// The most of k one sale can take: what the bag holds and what the wallet has
+// room for below its cap (money past it would be thrown away). 0 = none.
+uint8_t martSellMax(uint8_t k) {
+  uint32_t p = itemSellPrice(k);
+  if (!p || pet.wallet >= Pet::WALLET_CAP) return 0;
+  uint32_t room = (Pet::WALLET_CAP - pet.wallet) / p;
+  uint8_t have = bag.count(k);
+  return (uint8_t)(room < have ? room : have);
+}
+// An item dialog (buying or selling) carries a quantity; a TM does not.
+static bool martQtyDialog() { return martConfirmItem && !martConfirmTm; }
+// THE limit for the dialog's + button, its YES and the row tap.
+static uint8_t martQtyLimit() {
+  return martConfirmSell ? martSellMax(martConfirmItem) : martQtyMax(martConfirmItem);
+}
 
 void renderMart() {
   int h = sceneHour();
@@ -12733,11 +12747,15 @@ void renderMart() {
     else
       snprintf(cost, sizeof(cost), T(S_MART_PRICE_FMT),
                (unsigned long)(martConfirmTm ? tmPrice(martConfirmTm) : itemEntry(martConfirmItem).price));
-    if (martBuyingItem()) {
+    if (martQtyDialog()) {
       // A taller panel with the quantity between the question and YES/NO,
       // which stay where every other confirm has them.
-      snprintf(cost, sizeof(cost), T(S_MART_PRICE_FMT),
-               (unsigned long)itemEntry(martConfirmItem).price * martQty);
+      if (martConfirmSell)
+        snprintf(cost, sizeof(cost), T(S_MART_PAYS_FMT),
+                 (unsigned long)itemSellPrice(martConfirmItem) * martQty);
+      else
+        snprintf(cost, sizeof(cost), T(S_MART_PRICE_FMT),
+                 (unsigned long)itemEntry(martConfirmItem).price * martQty);
       int ph = CONFIRM_Y + CONFIRM_H - MART_QTY_PANEL_Y;
       gfx->fillRoundRect(CONFIRM_X, MART_QTY_PANEL_Y, CONFIRM_W, ph, 16, UI_WHITE);
       gfx->drawRoundRect(CONFIRM_X, MART_QTY_PANEL_Y, CONFIRM_W, ph, 16, UI_INK);
@@ -12746,7 +12764,7 @@ void renderMart() {
       gfx->setTextSize(qs);
       gfx->setCursor(CX - (int)strlen(q) * 3 * qs, MART_QTY_PANEL_Y + 12);
       gfx->print(q);
-      uint8_t mx = martQtyMax(martConfirmItem);
+      uint8_t mx = martQtyLimit();
       for (int w = 0; w < 2; w++) {
         int bx, by, bw, bh;
         martQtyRect(w, &bx, &by, &bw, &bh);
@@ -12787,34 +12805,35 @@ void renderMart() {
 // (each saved): a power cut between them loses one sale, never duplicates
 // money. Refused when the Mart does not buy it, the bag has none, or the money
 // would overflow the wallet (it would be thrown away at the cap).
-bool martSellOne(uint8_t k) {
-  uint32_t p = itemSellPrice(k);
-  if (!p || !bag.count(k) || pet.wallet + p > Pet::WALLET_CAP) return false;
-  if (!bag.consume(k)) return false;
-  pet.earnMoney(p);
+// martSellMany() sells n at once on the same terms: all of them or none.
+bool martSellMany(uint8_t k, uint8_t n) {
+  if (!n || n > martSellMax(k)) return false;
+  if (!bag.consume(k, n)) return false;
+  pet.earnMoney(itemSellPrice(k) * n);
   pet.saveNow();
   return true;
 }
+bool martSellOne(uint8_t k) { return martSellMany(k, 1); }
 
 void martTap(int16_t x, int16_t y) {
   if (martConfirmItem || martConfirmTm) {
     int b1Top, b1Bot, b2Top, b2Bot;
     uiConfirmRects(&b1Top, &b1Bot, &b2Top, &b2Bot);
     bool inX = (x >= CONFIRM_BTN_X && x <= CONFIRM_BTN_X + CONFIRM_BTN_W);
-    if (martBuyingItem()) {
+    if (martQtyDialog()) {
       for (int w = 0; w < 2; w++) {   // - and +, a little larger than drawn
         int bx, by, bw, bh;
         martQtyRect(w, &bx, &by, &bw, &bh);
         if (x < bx - 6 || x > bx + bw + 6 || y < by - 6 || y > by + bh + 6) continue;
-        uint8_t mx = martQtyMax(martConfirmItem);
+        uint8_t mx = martQtyLimit();
         if (w ? martQty < mx : martQty > 1) { martQty = (uint8_t)(martQty + (w ? 1 : -1)); sfxPlay(SFX_TAP); }
         else sfxPlay(SFX_DENY);
         return;
       }
     }
     if (inX && y >= b1Top && y <= b1Bot && martConfirmSell) {   // YES, sell
-      // martSellOne() is the one way an item is sold (the bot uses it too)
-      sfxPlay(martSellOne(martConfirmItem) ? SFX_TAP : SFX_DENY);
+      // martSellMany() is the one way items are sold (the bot uses it too)
+      sfxPlay(martSellMany(martConfirmItem, martQty) ? SFX_TAP : SFX_DENY);
       martConfirmItem = ITEM_NONE;
       martConfirmSell = false;
     } else if (inX && y >= b1Top && y <= b1Bot) {    // YES
@@ -12859,7 +12878,8 @@ void martTap(int16_t x, int16_t y) {
     uint8_t tm = martRowTm(idx);
     if (martSelling) {
       ItemKey k = martSellAt(idx);
-      if (pet.wallet + itemSellPrice(k) > Pet::WALLET_CAP) { sfxPlay(SFX_DENY); return; }
+      if (!martSellMax(k)) { sfxPlay(SFX_DENY); return; }
+      martQty = 1;
       martConfirmItem = k;
       martConfirmSell = true;
       sfxPlay(SFX_TAP);

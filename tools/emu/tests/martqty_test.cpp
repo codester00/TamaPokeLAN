@@ -26,7 +26,8 @@ void martQtyRect(int which, int *x, int *y, int *w, int *h);
 uint8_t martQtyMax(uint8_t k);
 extern Pet pet;
 extern Inventory bag;
-extern bool martOpen, martSelling;
+extern bool martOpen, martSelling, martConfirmSell;
+uint8_t martSellMax(uint8_t k);
 extern ItemKey martConfirmItem;
 extern uint8_t martConfirmTm, martQty;
 
@@ -98,6 +99,36 @@ int main() {
   ck(bag.count(IT_POKEBALL) == 99 && pet.wallet == 99600, "the last two fit and are charged");
   tapRow(0);
   ck(!martConfirmItem && pet.wallet == 99600, "a full stack cannot be bought: no dialog, no charge");
+
+  // 7. Selling has the same buttons (v4.20): up to what the bag holds and
+  //    what the wallet has room for, paying the total.
+  martConfirmItem = ITEM_NONE;
+  for (uint8_t k = 1; k < ITEM_COUNT; k++) while (bag.count(k)) bag.consume(k);
+  bag.add(IT_FIRESTONE, 4);                          // sells for $1,050
+  pet.wallet = 1000;
+  onTap(CX + 70, 55);                                // SELL
+  ck(martSelling, "(SELL)");
+  tapRow(0);
+  ck(martConfirmItem == IT_FIRESTONE && martConfirmSell && martQty == 1, "a sell row asks, starting at x1");
+  for (int i = 0; i < 10; i++) tapQty(1);
+  ck(martQty == 4, "+ stops at what the bag holds (4)");
+  s = printed();
+  ck(s.find("x4") != std::string::npos && s.find("4200") != std::string::npos, "the panel shows x4 and pays $4200");
+  tapQty(0);
+  tapNo();
+  ck(bag.count(IT_FIRESTONE) == 4 && pet.wallet == 1000, "NO sells nothing");
+  tapRow(0); tapQty(1); tapQty(1);
+  tapYes();
+  ck(bag.count(IT_FIRESTONE) == 1 && pet.wallet == 1000 + 3 * 1050, "YES sells three and pays $3,150");
+  bag.add(IT_FIRESTONE, 4);                          // 5
+  pet.wallet = Pet::WALLET_CAP - 2200;               // room for two
+  tapRow(0);
+  for (int i = 0; i < 10; i++) tapQty(1);
+  ck(martQty == 2 && martSellMax(IT_FIRESTONE) == 2, "+ stops at the wallet's room (2)");
+  tapYes();
+  ck(bag.count(IT_FIRESTONE) == 3 && pet.wallet == Pet::WALLET_CAP - 100, "and those two are paid");
+  tapRow(0);
+  ck(!martConfirmItem, "no room for even one: the row is refused");
 
   printf("\n%s (%d failure%s)\n", bad ? "FAILED" : "ALL PASSED", bad, bad == 1 ? "" : "s");
   return bad ? 1 : 0;
