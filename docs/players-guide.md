@@ -243,7 +243,9 @@ A Pokemon knows up to **four moves**.
   fills by itself; with four already, the game asks which move to forget, or
   you can skip it.
 - **The MOVES page** of the card lets you swap in **any move it could know** at
-  its level, at any time, and as often as you like.
+  its level, at any time, and as often as you like. The list shows each move's
+  PP: the move already in that slot reads what it has left, and any other
+  shows the PP it would have there.
 - **TMs** (chapter 11) teach moves a species learns only by TM. Once you own a
   TM it teaches every Pokemon that can learn it, at any level, as often as you
   like.

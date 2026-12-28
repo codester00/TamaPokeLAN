@@ -3,7 +3,7 @@
 [![Flash in browser](https://img.shields.io/badge/flash-in%20browser-FF6B00?logo=googlechrome&logoColor=white)](https://codester00.github.io/TamaPokeLAN/web/)
 [![MakerWorld](https://img.shields.io/badge/MakerWorld-3D%20case-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/es/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi)
 ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C?logo=espressif&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-v4.20-8A2BE2)
+![Firmware](https://img.shields.io/badge/firmware-v4.21-8A2BE2)
 ![Code](https://img.shields.io/badge/code-MIT-blue)
 ![Languages](https://img.shields.io/badge/languages-6-FFCB05)
 [![Stars](https://img.shields.io/github/stars/DylanPDao/TamaPoke?style=flat&logo=github&color=yellow)](https://github.com/DylanPDao/TamaPoke/stargazers)
@@ -592,7 +592,9 @@ see `docs/move-expansion-report.md`). Two kinds:
   your tap) became a Kadabra that knew nothing, since every Kadabra move counted
   as passed. A Pokémon you make your live pet also fills any empty slots from
   the moves it has passed, without offers. The **MOVES** page still lets you
-  swap in any move your Pokémon could know at its level, any time.
+  swap in any move your Pokémon could know at its level, any time. Its list shows
+  each move's PP (v4.21): the move already in the slot reads what it has left,
+  any other the PP it would have in that slot, PP Ups included.
 - **TMs are items** (since v3.51). A move your species learns only by TM is
   learnable once you **own that TM**, at any level, and chosen on demand from
   the **MOVES** page of the stats card (swipe across, then tap a slot). A TM is

@@ -944,6 +944,15 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: the move picker shows PP (v4.21)
+
+Owner, 2026-12-28. `renderMovePick()` puts PP on each row, where the Moves card
+has it: the move already in the slot through `drawMovePp()` (left/max from the
+PP book), any other as `ppMaxFor(mv, ppUpsAt(pickTargetUps(), slot))` -- the
+slot's PP Ups, since they belong to the slot. `pickTargetUid()`/
+`pickTargetUps()` sit beside `pickTargetDex()` (live pet or party creature).
+`pickpp_test`; negative-checked (no PP drawn, PP Ups ignored).
+
 ### Done: only a first meeting asks, and the Mart buys many (v4.20)
 
 Owner, 2026-12-28. **v4.19's question is for the certain FIRST meeting only**:

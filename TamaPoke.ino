@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.20"
+#define FW_VERSION "4.21"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -6338,6 +6338,12 @@ int movePickRowY(int i) { return MOVE_PICK_Y(i); }
 uint8_t *pickTargetMoves() {
   return movePickParty ? party.slots[movePickParty - 1].moves : pet.moves;
 }
+const CreatureUid &pickTargetUid() {
+  return movePickParty ? party.slots[movePickParty - 1].uid : pet.uid;
+}
+uint8_t pickTargetUps() {
+  return movePickParty ? party.slots[movePickParty - 1].reserved[1] : pet.ppUps;
+}
 int16_t pickTargetDex() {
   return movePickParty ? party.slots[movePickParty - 1].dex : pet.speciesId;
 }
@@ -6359,7 +6365,21 @@ void renderMovePick() {
     if (idx >= n) break;
     // the move already in this slot is highlighted, so replacing like for like
     // is obvious rather than a guess
-    drawMoveRow(MOVE_PICK_Y(i), all[idx], all[idx] == pickTargetMoves()[movePickSlot], pickTargetDex());
+    uint8_t mv = all[idx];
+    drawMoveRow(MOVE_PICK_Y(i), mv, mv == pickTargetMoves()[movePickSlot], pickTargetDex());
+    // Its PP, as it would be in this slot: the move already here reads what it
+    // has left (the Moves card's figure); any other comes in full, with the
+    // slot's PP Ups (they belong to the slot, so a move placed there gets them).
+    if (mv == pickTargetMoves()[movePickSlot]) {
+      drawMovePp(MOVE_PICK_Y(i), pickTargetUid(), movePickSlot, mv, pickTargetUps());
+    } else {
+      char pp[12];
+      snprintf(pp, sizeof(pp), "%s %u", T(S_PP), (unsigned)ppMaxFor(mv, ppUpsAt(pickTargetUps(), movePickSlot)));
+      gfx->setTextSize(1);
+      gfx->setTextColor(UI_INK);
+      gfx->setCursor(384 - (int)strlen(pp) * 6, MOVE_PICK_Y(i) + 12);
+      gfx->print(pp);
+    }
   }
   if (pages > 9) {   // dots stop fitting the panel: a page number instead
     char pg[12];
