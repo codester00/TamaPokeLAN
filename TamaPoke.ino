@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.18"
+#define FW_VERSION "4.19"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -795,6 +795,16 @@ bool btlRunAsk = false;
 // The Master Ball asks before it is thrown (owner, v4.18): there is one, it
 // is never sold, and a stray tap in the battle bag used to spend it.
 bool btlMasterAsk = false;
+// A legendary or a fixed one-off asks before its fight opens (owner, v4.19):
+// tapping EXPLORE draws the encounter as usual, and if it is one of those the
+// fight waits for YES. NO opens nothing and marks nothing met, so a guaranteed
+// meeting is still due on the next tap. Only the Explore button asks
+// (wildAskFirst); the console and the tests start the fight straight away.
+struct WildAsk { bool due; uint8_t region; bool hard; int16_t dex; uint8_t lvl;
+                 int8_t legend, fixed; bool cheated; };
+WildAsk wildAsk = {};
+bool wildAskFirst = false;   // the Explore button's call asks
+bool wildAskTake = false;    // YES: the start uses wildAsk's encounter
 uint32_t lanWaitSince = 0;   // 0 = not currently waiting on the rival
 
 // True whenever this device has done everything it can for the current turn
@@ -3069,6 +3079,25 @@ void onTap(int16_t x, int16_t y) {
     battleTap(x, y);
     return;
   }
+  if (exploreOpen && wildAsk.due && !hallOpen && !areaListOpen) {   // modal: YES or NO
+    int c1t, c1b, c2t, c2b;
+    uiConfirmRects(&c1t, &c1b, &c2t, &c2b);
+    bool inX = (x >= CONFIRM_BTN_X && x <= CONFIRM_BTN_X + CONFIRM_BTN_W);
+    if (inX && y >= c1t && y <= c1b) {
+      wildAsk.due = false;
+      if (wildAsk.cheated) cheatLegendNext = false;   // the cheat's meeting, taken now
+      wildAskTake = true;
+      bool started = startWildBattle(wildAsk.region, wildAsk.hard);
+      wildAskTake = false;
+      if (!started) { sfxPlay(SFX_DENY); return; }
+      exploreOpen = false;
+      sfxPlay(SFX_TAP);
+    } else if (inX && y >= c2t && y <= c2b) {
+      wildAsk.due = false;
+      sfxPlay(SFX_TAP);
+    }
+    return;
+  }
   if (exploreOpen) {
     if (hallOpen) { hallTap(x, y); return; }
     if (areaListOpen) { areaListTap(x, y); return; }
@@ -3095,7 +3124,11 @@ void onTap(int16_t x, int16_t y) {
     exploreBtnRect(&bx, &by, &bw, &bh);
     if (x >= bx - EXPLORE_BTN_PAD && x <= bx + bw + EXPLORE_BTN_PAD &&
         y >= by - EXPLORE_BTN_PAD && y <= by + bh + EXPLORE_BTN_PAD) {
-      if (!startWildBattle(currentExploreRegion(), exploreHard)) { sfxPlay(SFX_DENY); return; }
+      wildAsk.due = false;
+      wildAskFirst = true;
+      bool started = startWildBattle(currentExploreRegion(), exploreHard);
+      wildAskFirst = false;
+      if (!started) { sfxPlay(wildAsk.due ? SFX_TAP : SFX_DENY); return; }
       exploreOpen = false;
       sfxPlay(SFX_TAP);
     }
@@ -3716,7 +3749,7 @@ void uiTileGo(int i) {
     // region was last set. Opening straight into it is how Johto and Hoenn came
     // to be built, reachable, and completely invisible.
     case SCR_GYM: gymOpen = true; gymPick = true; gymPage = 0; rpickPage = 0; break;
-    case SCR_EXPLORE: exploreOpen = true; break;
+    case SCR_EXPLORE: exploreOpen = true; wildAsk.due = false; break;
     case SCR_MART: martOpen = true; martPage = 0; break;
     case SCR_PARTY: partyOpen = true; break;
     case SCR_GALLERY:
@@ -5116,6 +5149,12 @@ void renderExplore() {
   gfx->setTextSize(3);
   gfx->setCursor(CX - (int)strlen(T(S_EXPLORE)) * 9, by + 22);
   gfx->print(T(S_EXPLORE));
+  if (wildAsk.due) {
+    char q[48];
+    snprintf(q, sizeof(q), T(S_ONEOFF_Q), DEX_TBL[wildAsk.dex].name);
+    drawConfirmPanel(q, nullptr, nullptr, UI_INK,
+                     T(S_YES), UI_BAR_OK, UI_WHITE, T(S_NO), UI_TRACK, UI_INK);
+  }
   uiChrome();
   gfx->flush();
 }
@@ -12789,16 +12828,20 @@ bool startWildBattle(uint8_t region, bool hard) {
     // No legendary in a Safari area: a fight you cannot fight is no meeting
     // (gen_wild.py refuses a home there; this keeps out the roamers and the
     // cheat's legendary too, which waits for the next ordinary area).
-    legend = (cheatLegendNext && !safari) ? wildLegendForced(region, pet) : -1;
-    if (legend >= 0) { cheatLegendNext = false; wildCheated = true; }   // the CHEAT's meeting
-    else if (!safari) legend = wildLegendFor(area, pet, (uint32_t)random(65536) * 31u + random(31));
-    // Then a fixed one-off (v3.77), the same way: its guaranteed meeting, or
-    // the rare repeat until caught.
-    // A certain meeting outranks a rare repeat: a legendary's first meeting,
-    // then a one-off's, then either's repeat (a legendary's first).
-    if (!safari && !wildCheated && (legend < 0 || pet.legendMet((uint8_t)legend))) {
-      int f = wildFixedFor(area, pet, (uint32_t)random(65536) * 31u + random(31));
-      if (f >= 0 && (legend < 0 || !pet.fixedMet((uint8_t)f))) { fixed = f; legend = -1; }
+    if (wildAskTake) {   // YES to the question: the encounter already drawn
+      legend = wildAsk.legend; fixed = wildAsk.fixed; wildCheated = wildAsk.cheated;
+    } else {
+      legend = (cheatLegendNext && !safari) ? wildLegendForced(region, pet) : -1;
+      if (legend >= 0) { cheatLegendNext = false; wildCheated = true; }   // the CHEAT's meeting
+      else if (!safari) legend = wildLegendFor(area, pet, (uint32_t)random(65536) * 31u + random(31));
+      // Then a fixed one-off (v3.77), the same way: its guaranteed meeting, or
+      // the rare repeat until caught.
+      // A certain meeting outranks a rare repeat: a legendary's first meeting,
+      // then a one-off's, then either's repeat (a legendary's first).
+      if (!safari && !wildCheated && (legend < 0 || pet.legendMet((uint8_t)legend))) {
+        int f = wildFixedFor(area, pet, (uint32_t)random(65536) * 31u + random(31));
+        if (f >= 0 && (legend < 0 || !pet.fixedMet((uint8_t)f))) { fixed = f; legend = -1; }
+      }
     }
     if (legend >= 0) {
       dex = wildLegendDex((uint8_t)legend);
@@ -12816,6 +12859,14 @@ bool startWildBattle(uint8_t region, bool hard) {
                          (uint32_t)random(65536) * 31u + random(31));
       if (!dex) return false;   // nothing live: the area reads NEEDS PACK
       lvl = wildAreaLevel(area, dex, (uint32_t)random(65536));
+    }
+    wildAskTake = false;
+    if (wildAskFirst && (legend >= 0 || fixed >= 0)) {
+      // Asked first: nothing is spent or marked until YES.
+      if (wildCheated) cheatLegendNext = true;   // NO must not use up the cheat
+      wildAsk = { true, region, hard, dex, lvl, (int8_t)legend, (int8_t)fixed, wildCheated };
+      wildCheated = false;
+      return false;
     }
   } else {
     // A region whose areas have not landed yet keeps the region-wide pool.

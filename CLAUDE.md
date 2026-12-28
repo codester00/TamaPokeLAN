@@ -944,6 +944,21 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: legendaries and one-offs ask before the fight (v4.19)
+
+Owner, 2026-12-28: "a confirmation step before starting all 1 time battles".
+Read as every legendary and fixed one-off encounter, certain meeting or rare
+repeat. The EXPLORE button sets `wildAskFirst`. `startWildBattle()` draws the
+encounter as usual, and if it is a legendary or a one-off it parks it in
+`wildAsk` and returns false before anything is spent or marked met. A cheat
+legendary puts `cheatLegendNext` back. `renderExplore()` draws
+`S_ONEOFF_Q` over the screen. In `onTap()`, the Explore branch answers it
+first: YES re-enters with `wildAskTake`, which skips the draw and takes
+`wildAsk`'s legend/fixed; NO drops it. `uiTileGo()` clears it. The console's
+`WILD` and every test calling `startWildBattle()` directly do not ask.
+`oneoff_test`; `legendui_test` taps YES. Both guards negative-checked: no
+question, and met while asking.
+
 ### Done: the Master Ball asks first (v4.18)
 
 Owner, 2026-12-28. Tapping the MASTER BALL in the battle bag sets

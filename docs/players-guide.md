@@ -509,6 +509,9 @@ or **hard** and tap the big button to meet a Pokemon.
   Lapras on Fridays, the red Gyarados and a few more. They work the same way.
 - A row shows **`* AREA *`** when a legendary's certain meeting is waiting, and
   **`! AREA !`** for a one-off.
+- **The game asks before these fights.** When EXPLORE would meet a legendary
+  or a one-off, it shows "Battle ZAPDOS now?" first. **YES** starts the fight;
+  **NO** starts nothing, and a first meeting is still waiting next time.
 
 ### Catching
 

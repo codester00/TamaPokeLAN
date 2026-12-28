@@ -88,6 +88,12 @@ int main() {
   ck(!areaListOpen && exploreAreaOf(0) == seafoam, "Seafoam Islands is chosen through the list");
   ck(!pet.legendMet(art), "(Articuno has not been met)");
   tapRect(exploreBtnRect);
+  ck(!battleOpen && !pet.legendMet(art), "EXPLORE asks first (v4.19): no fight, nothing met");
+  {
+    int c1t, c1b, c2t, c2b;
+    uiConfirmRects(&c1t, &c1b, &c2t, &c2b);
+    onTap(233, (int16_t)((c1t + c1b) / 2));       // YES
+  }
   ck(battleOpen && wildDex == 144 && wildLegend == art, "the first Explore there meets Articuno");
   ck(wildLvl == wildLegendLevel(art), "at the level the game fights it at");
   ck(pet.legendMet(art), "and the meeting is spent as the fight starts");
