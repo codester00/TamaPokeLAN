@@ -944,6 +944,19 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: only a first meeting asks, and the Mart buys many (v4.20)
+
+Owner, 2026-12-28. **v4.19's question is for the certain FIRST meeting only**:
+`startWildBattle()` asks when `wildAskFirst` and the legend's or one-off's met
+bit is still clear; a rare repeat starts at once. **The Mart's buy dialog has
+a quantity** (`martQty`, reset to 1 by the row tap): `martQtyRect(0/1)` are
+- and +, `martQtyMax(k)` = min(bag room to `BAG_STACK_MAX`, wallet / price) is
+THE limit for the + button, the row tap (a full stack is refused -- it used to
+charge and add nothing) and YES (which re-checks and charges price x qty).
+Buying an item draws a taller panel (`MART_QTY_PANEL_Y` 96) with YES/NO at the
+usual `uiConfirmRects()`; TMs and selling keep the plain panel. `martqty_test`,
+`oneoff_test` § repeat; three guards negative-checked.
+
 ### Done: legendaries and one-offs ask before the fight (v4.19)
 
 Owner, 2026-12-28: "a confirmation step before starting all 1 time battles".

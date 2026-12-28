@@ -123,11 +123,21 @@ int main() {
   }
   ck(!askedPlain, "Route 1's ordinary encounters open straight away, 20 of 20");
 
-  // ---- the second one-off asks in its turn
   tapExplore((uint16_t)plant);
   int el2 = -1;
   for (uint8_t i = 0; i < wildFixedCount(); i++) if (wildFixedDex(i) == 101 && i != el1) el2 = i;
-  ck(wildAsk.due && wildAsk.fixed == el2, "(the second Electrode asks)");
+  ck(wildAsk.due && wildAsk.fixed == el2, "the second Electrode's first meeting asks too");
+  // ---- a rare repeat does not ask (v4.20): only the certain first meeting
+  {
+    onTap(233, (int16_t)yesY);                    // the second Electrode's fight
+    bool repeat = false, askedRepeat = false;
+    for (int i = 0; i < 4000 && !repeat; i++) {
+      tapExplore((uint16_t)plant);
+      if (wildAsk.due) { askedRepeat = true; wildAsk.due = false; }
+      if (battleOpen && (wildLegend >= 0 || wildFixed >= 0)) repeat = true;
+    }
+    ck(repeat && !askedRepeat, "a met Zapdos or Electrode coming back starts at once, no question");
+  }
   printf("\n%s (%d failure%s)\n", bad ? "FAILED" : "ALL PASSED", bad, bad == 1 ? "" : "s");
   return bad ? 1 : 0;
 }

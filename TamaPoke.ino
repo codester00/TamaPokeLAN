@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.19"
+#define FW_VERSION "4.20"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -795,9 +795,10 @@ bool btlRunAsk = false;
 // The Master Ball asks before it is thrown (owner, v4.18): there is one, it
 // is never sold, and a stray tap in the battle bag used to spend it.
 bool btlMasterAsk = false;
-// A legendary or a fixed one-off asks before its fight opens (owner, v4.19):
-// tapping EXPLORE draws the encounter as usual, and if it is one of those the
-// fight waits for YES. NO opens nothing and marks nothing met, so a guaranteed
+// A legendary's or a fixed one-off's FIRST, certain meeting asks before its
+// fight opens (owner, v4.19; v4.20: the rare repeat does not ask): tapping
+// EXPLORE draws the encounter as usual, and if it is that meeting the fight
+// waits for YES. NO opens nothing and marks nothing met, so a guaranteed
 // meeting is still due on the next tap. Only the Explore button asks
 // (wildAskFirst); the console and the tests start the fight straight away.
 struct WildAsk { bool due; uint8_t region; bool hard; int16_t dex; uint8_t lvl;
@@ -1040,6 +1041,9 @@ ItemKey martConfirmItem = ITEM_NONE;
 uint8_t martConfirmTm = 0;   // a TM row being bought (a move index), 0 = none
 bool martSelling = false;    // the SELL half of the Mart (v3.90): the bag's items
 bool martConfirmSell = false;   // martConfirmItem is being SOLD, not bought
+// How many of martConfirmItem the buy dialog will buy (v4.20): - and + on the
+// dialog move it between 1 and martQtyMax(). TMs are owned once and never ask.
+uint8_t martQty = 1;
 #define MART_PER_PAGE 3
 // Rows start well below the wallet block -- it is bold/size-4 and, per
 // uiSafeHalfWidth(), needs to sit lower on the round panel than a plain title
@@ -12591,6 +12595,29 @@ uint8_t martPages() {
   return n ? (uint8_t)((n + MART_PER_PAGE - 1) / MART_PER_PAGE) : 1;
 }
 
+// The most of an item one purchase can take: what the bag has room for (a
+// stack holds BAG_STACK_MAX) and what the wallet can pay for. 0 = none at all.
+uint8_t martQtyMax(uint8_t k) {
+  uint32_t p = itemEntry(k).price;
+  if (!p) return 0;
+  uint8_t have = bag.count(k);
+  uint32_t room = have >= BAG_STACK_MAX ? 0 : (uint32_t)(BAG_STACK_MAX - have);
+  uint32_t afford = pet.wallet / p;
+  return (uint8_t)(room < afford ? room : afford);
+}
+// The buy dialog's - (which 0) and + (which 1) buttons, drawn and tapped from
+// here, and its taller panel's top.
+#define MART_QTY_PANEL_Y 96
+#define MART_QTY_Y 132
+#define MART_QTY_H 52
+#define MART_QTY_W 80
+void martQtyRect(int which, int *x, int *y, int *w, int *h) {
+  *x = which ? CONFIRM_BTN_X + CONFIRM_BTN_W - MART_QTY_W : CONFIRM_BTN_X;
+  *y = MART_QTY_Y; *w = MART_QTY_W; *h = MART_QTY_H;
+}
+static_assert(MART_QTY_Y + MART_QTY_H + 16 <= CONFIRM_B1_Y, "the cost line fits above YES");
+static bool martBuyingItem() { return martConfirmItem && !martConfirmSell && !martConfirmTm; }
+
 void renderMart() {
   int h = sceneHour();
   gNight = pet.sleeping || h < 6 || h >= 20;
@@ -12706,8 +12733,51 @@ void renderMart() {
     else
       snprintf(cost, sizeof(cost), T(S_MART_PRICE_FMT),
                (unsigned long)(martConfirmTm ? tmPrice(martConfirmTm) : itemEntry(martConfirmItem).price));
-    drawConfirmPanel(q, cost, nullptr, UI_INK_SOFT,
-                     T(S_YES), UI_BAR_OK, UI_WHITE, T(S_NO), UI_TRACK, UI_INK);
+    if (martBuyingItem()) {
+      // A taller panel with the quantity between the question and YES/NO,
+      // which stay where every other confirm has them.
+      snprintf(cost, sizeof(cost), T(S_MART_PRICE_FMT),
+               (unsigned long)itemEntry(martConfirmItem).price * martQty);
+      int ph = CONFIRM_Y + CONFIRM_H - MART_QTY_PANEL_Y;
+      gfx->fillRoundRect(CONFIRM_X, MART_QTY_PANEL_Y, CONFIRM_W, ph, 16, UI_WHITE);
+      gfx->drawRoundRect(CONFIRM_X, MART_QTY_PANEL_Y, CONFIRM_W, ph, 16, UI_INK);
+      int qs = (int)strlen(q) * 12 <= CONFIRM_W - 16 ? 2 : 1;
+      gfx->setTextColor(UI_INK);
+      gfx->setTextSize(qs);
+      gfx->setCursor(CX - (int)strlen(q) * 3 * qs, MART_QTY_PANEL_Y + 12);
+      gfx->print(q);
+      uint8_t mx = martQtyMax(martConfirmItem);
+      for (int w = 0; w < 2; w++) {
+        int bx, by, bw, bh;
+        martQtyRect(w, &bx, &by, &bw, &bh);
+        bool live = w ? martQty < mx : martQty > 1;
+        gfx->fillRoundRect(bx, by, bw, bh, 12, live ? UI_BAR_OK : UI_TRACK);
+        gfx->setTextColor(live ? UI_WHITE : UI_INK_SOFT);
+        gfx->setTextSize(3);
+        gfx->setCursor(bx + bw / 2 - 9, by + bh / 2 - 11);
+        gfx->print(w ? "+" : "-");
+      }
+      char qn[8];
+      snprintf(qn, sizeof(qn), "x%u", (unsigned)martQty);
+      gfx->setTextColor(UI_INK);
+      gfx->setTextSize(3);
+      gfx->setCursor(CX - (int)strlen(qn) * 9, MART_QTY_Y + MART_QTY_H / 2 - 11);
+      gfx->print(qn);
+      gfx->setTextSize(2);
+      gfx->setCursor(CX - (int)strlen(cost) * 6, MART_QTY_Y + MART_QTY_H + 2);
+      gfx->print(cost);
+      gfx->fillRoundRect(CONFIRM_BTN_X, CONFIRM_B1_Y, CONFIRM_BTN_W, CONFIRM_BTN_H, 12, UI_BAR_OK);
+      gfx->setTextColor(UI_WHITE);
+      gfx->setCursor(CX - (int)strlen(T(S_YES)) * 6, CONFIRM_B1_Y + 18);
+      gfx->print(T(S_YES));
+      gfx->fillRoundRect(CONFIRM_BTN_X, CONFIRM_B2_Y, CONFIRM_BTN_W, CONFIRM_BTN_H, 12, UI_TRACK);
+      gfx->setTextColor(UI_INK);
+      gfx->setCursor(CX - (int)strlen(T(S_NO)) * 6, CONFIRM_B2_Y + 18);
+      gfx->print(T(S_NO));
+    } else {
+      drawConfirmPanel(q, cost, nullptr, UI_INK_SOFT,
+                       T(S_YES), UI_BAR_OK, UI_WHITE, T(S_NO), UI_TRACK, UI_INK);
+    }
   }
   uiChrome();
   gfx->flush();
@@ -12731,19 +12801,35 @@ void martTap(int16_t x, int16_t y) {
     int b1Top, b1Bot, b2Top, b2Bot;
     uiConfirmRects(&b1Top, &b1Bot, &b2Top, &b2Bot);
     bool inX = (x >= CONFIRM_BTN_X && x <= CONFIRM_BTN_X + CONFIRM_BTN_W);
+    if (martBuyingItem()) {
+      for (int w = 0; w < 2; w++) {   // - and +, a little larger than drawn
+        int bx, by, bw, bh;
+        martQtyRect(w, &bx, &by, &bw, &bh);
+        if (x < bx - 6 || x > bx + bw + 6 || y < by - 6 || y > by + bh + 6) continue;
+        uint8_t mx = martQtyMax(martConfirmItem);
+        if (w ? martQty < mx : martQty > 1) { martQty = (uint8_t)(martQty + (w ? 1 : -1)); sfxPlay(SFX_TAP); }
+        else sfxPlay(SFX_DENY);
+        return;
+      }
+    }
     if (inX && y >= b1Top && y <= b1Bot && martConfirmSell) {   // YES, sell
       // martSellOne() is the one way an item is sold (the bot uses it too)
       sfxPlay(martSellOne(martConfirmItem) ? SFX_TAP : SFX_DENY);
       martConfirmItem = ITEM_NONE;
       martConfirmSell = false;
     } else if (inX && y >= b1Top && y <= b1Bot) {    // YES
-      uint32_t price = martConfirmTm ? tmPrice(martConfirmTm) : itemEntry(martConfirmItem).price;
-      // a TM already owned (bought, then a drop arrived) is not charged twice
+      uint8_t qty = martConfirmTm ? 1 : martQty;
+      uint32_t price = martConfirmTm ? tmPrice(martConfirmTm)
+                                     : itemEntry(martConfirmItem).price * qty;
+      // a TM already owned (bought, then a drop arrived) is not charged twice,
+      // and nothing is charged for what the bag has no room for
       if (martConfirmTm && pet.hasTm(martConfirmTm)) {
+        sfxPlay(SFX_DENY);
+      } else if (!martConfirmTm && qty > martQtyMax(martConfirmItem)) {
         sfxPlay(SFX_DENY);
       } else if (pet.spendWallet(price)) {
         if (martConfirmTm) pet.giveTm(martConfirmTm);
-        else bag.add(martConfirmItem);
+        else bag.add(martConfirmItem, qty);
         sfxPlay(SFX_TAP);
       } else {
         sfxPlay(SFX_DENY);   // the wallet moved between the tap and the confirm
@@ -12781,6 +12867,8 @@ void martTap(int16_t x, int16_t y) {
     }
     uint32_t price = tm ? tmPrice(tm) : itemEntry(martKeyAt(idx)).price;
     if (pet.wallet < price) { sfxPlay(SFX_DENY); return; }
+    if (!tm && !martQtyMax(martKeyAt(idx))) { sfxPlay(SFX_DENY); return; }   // the bag holds 99
+    martQty = 1;
     if (tm) martConfirmTm = tm;
     else martConfirmItem = martKeyAt(idx);
     sfxPlay(SFX_TAP);
@@ -12861,7 +12949,11 @@ bool startWildBattle(uint8_t region, bool hard) {
       lvl = wildAreaLevel(area, dex, (uint32_t)random(65536));
     }
     wildAskTake = false;
-    if (wildAskFirst && (legend >= 0 || fixed >= 0)) {
+    // Only a CERTAIN first meeting asks (owner, v4.20): a rare repeat of a
+    // creature already met is an ordinary encounter and starts at once.
+    bool firstMeeting = (legend >= 0 && !pet.legendMet((uint8_t)legend)) ||
+                        (fixed >= 0 && !pet.fixedMet((uint8_t)fixed));
+    if (wildAskFirst && firstMeeting) {
       // Asked first: nothing is spent or marked until YES.
       if (wildCheated) cheatLegendNext = true;   // NO must not use up the cheat
       wildAsk = { true, region, hard, dex, lvl, (int8_t)legend, (int8_t)fixed, wildCheated };

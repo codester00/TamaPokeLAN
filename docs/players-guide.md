@@ -509,9 +509,10 @@ or **hard** and tap the big button to meet a Pokemon.
   Lapras on Fridays, the red Gyarados and a few more. They work the same way.
 - A row shows **`* AREA *`** when a legendary's certain meeting is waiting, and
   **`! AREA !`** for a one-off.
-- **The game asks before these fights.** When EXPLORE would meet a legendary
-  or a one-off, it shows "Battle ZAPDOS now?" first. **YES** starts the fight;
-  **NO** starts nothing, and a first meeting is still waiting next time.
+- **The game asks before a first meeting.** When EXPLORE would bring a
+  legendary's or a one-off's certain first meeting, it shows "Battle ZAPDOS
+  now?" first. **YES** starts the fight; **NO** starts nothing, and the meeting
+  is still waiting next time. A later chance meeting starts straight away.
 
 ### Catching
 
@@ -674,7 +675,10 @@ region), and your **medals**.
 Swipe to **MART**. Tap **BUY** or **SELL** at the top.
 
 - **Buy:** balls, potions, vitamins, stones, X items, the Linking Cord and
-  PP Up. Prices are in [Appendix B](#appendix-b-quick-reference).
+  PP Up. Prices are in [Appendix B](#appendix-b-quick-reference). Tap an item
+  and the Mart asks first: **-** and **+** choose how many (up to what you can
+  pay for and what the bag holds, 99 of each), the total shows under them,
+  and **YES** buys them all at once.
 - **TMs:** the Mart sells **five TMs a day**, a different five each day. A TM
   you own is never offered again.
 - **Sell:** the Mart buys anything it sells for **half the price**. It does not

@@ -3,7 +3,7 @@
 [![Flash in browser](https://img.shields.io/badge/flash-in%20browser-FF6B00?logo=googlechrome&logoColor=white)](https://codester00.github.io/TamaPokeLAN/web/)
 [![MakerWorld](https://img.shields.io/badge/MakerWorld-3D%20case-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/es/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi)
 ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C?logo=espressif&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-v4.19-8A2BE2)
+![Firmware](https://img.shields.io/badge/firmware-v4.20-8A2BE2)
 ![Code](https://img.shields.io/badge/code-MIT-blue)
 ![Languages](https://img.shields.io/badge/languages-6-FFCB05)
 [![Stars](https://img.shields.io/github/stars/DylanPDao/TamaPoke?style=flat&logo=github&color=yellow)](https://github.com/DylanPDao/TamaPoke/stargazers)
@@ -1185,10 +1185,11 @@ encounters (a roamer, in 3 % across every open area of its region) until it is
 **caught**, and then never again. Its home's row wears a star while that first,
 certain meeting is still due; once met, the star goes, caught or not -- a marker
 means a meeting for certain, never a chance (v3.77). Difficulty does not change
-its level. **It asks first (v4.19):** tapping EXPLORE when a legendary or a
-one-off would appear shows "Battle <NAME> now?" -- YES opens the fight, NO opens
-nothing and spends nothing, so a certain meeting stays due for the next tap.
-This covers the rare repeat too.
+its level. **Its first meeting asks first (v4.19):** tapping EXPLORE when a
+legendary's or a one-off's certain first meeting is due shows "Battle <NAME>
+now?" -- YES opens the fight, NO opens nothing and spends nothing, so the
+meeting stays due for the next tap. A rare repeat of one already met starts at
+once, like any encounter (v4.20).
 
 **One-offs stand where the games put them (v3.77).** A few creatures were not in
 any wild table but stood on the map, met once: the **row reads `! AREA !`**
@@ -1759,6 +1760,12 @@ comes from *Legends: Arceus*, and its price was set to match the vitamins —
 about a day's walking per evolution. See [trade evolution](#evolution-and-moves).
 The stones are the X/Y Stone Emporium's **$2,100**; the **Black Augurite**
 (*Legends: Arceus*, sold nowhere there) is **$3,000** by the owner's call.
+
+**Buying many at once (v4.20).** Tapping an item asks first, and the dialog
+has **-** and **+** for how many: from 1 up to what the wallet pays for and
+what the bag has room for (a stack holds 99). The cost shown is the total, and
+YES buys them all in one go. An item with 99 in the bag cannot be bought (it
+used to charge and add nothing). TMs are owned once and buy one at a time.
 
 **Selling (v3.90).** Tap **SELL** on the Mart's title pill: it lists what your
 bag holds, with how many, and the Mart pays **half its price** for each — the

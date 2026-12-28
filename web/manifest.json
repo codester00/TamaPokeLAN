@@ -1,6 +1,6 @@
 {
-  "name": "TamaPoke v4.19",
-  "version": "4.19",
+  "name": "TamaPoke v4.20",
+  "version": "4.20",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -19,7 +19,7 @@
           "offset": 57344
         },
         {
-          "path": "firmware/app.bin?v=9bbbd3fa04da00a7",
+          "path": "firmware/app.bin?v=ae48d92fed358674",
           "offset": 65536
         }
       ]
