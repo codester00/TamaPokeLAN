@@ -516,7 +516,8 @@ Weaken it first, then throw a ball from the **BAG**. Throwing takes your turn.
 
 - A ball works better the lower its HP and if it has a status problem. A Great
   Ball is 1.5 times a Poke Ball, an Ultra Ball twice, and a **Master Ball**
-  never fails.
+  never fails. Because it is so rare, the game asks "Use the MASTER BALL?"
+  before throwing one; NO puts it back in the bag.
 - A wild Pokemon may **run away** when it is low on HP, most often at about a
   fifth of its HP. It stops running when it is nearly beaten, which is the best
   moment to throw.

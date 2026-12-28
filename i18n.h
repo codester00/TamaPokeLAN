@@ -316,6 +316,7 @@ enum StrId : uint16_t {
   S_IVCAP_PICK, S_SYM_TOUR, S_SYM_SILVER, S_SYM_GOLD,  // the new prizes and the zone's symbols (v4.08)
   S_CHG_SUN, S_CHG_DIG, S_CHG_FLY, S_CHG_DIVE, S_CHG_VANISH, S_CHG_BOUNCE, S_BTL_AVOIDED, S_RUN_Q, S_BTL_FORFEIT, S_LAN_FORFEIT, S_TRADE_BTN, S_DAY, S_WD_SUN, S_WD_MON, S_WD_TUE, S_WD_WED, S_WD_THU, S_WD_FRI, S_WD_SAT,  // v4.12
   S_TRIM_TITLE, S_TRIM_ASK, S_TRIM_Q,  // a party of seven from before v4.15 sends one to the PC
+  S_MASTER_Q,  // the Master Ball asks first (v4.18)
   STR_COUNT
 };
 

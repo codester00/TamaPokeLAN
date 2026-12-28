@@ -944,6 +944,15 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: the Master Ball asks first (v4.18)
+
+Owner, 2026-12-28. Tapping the MASTER BALL in the battle bag sets
+`btlMasterAsk` and draws `drawConfirmPanel(S_MASTER_Q)` over the fight; YES
+throws it (`btlThrowBall(IT_MASTERBALL)`), NO returns to the bag with it kept,
+any other tap answers nothing. Answered first in the battle's tap handler, beside
+`btlRunAsk`, and reset everywhere that is. Other balls throw on the tap as
+before. `masterask_test`; negative-checked both ways (no question; NO throwing).
+
 ### Done: four new species drawn (v4.17)
 
 Owner, 2026-12-27: SpriteCollab added ROLYCOLY 837, CARKOL 838, CUFANT 878 and

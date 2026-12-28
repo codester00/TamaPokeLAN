@@ -23,6 +23,7 @@ String FakeSerial::readStringUntil(char) { return String(""); }
 void setup();
 void onTap(int16_t x, int16_t y);
 bool startWildBattle(uint8_t region, bool hard);
+void uiConfirmRects(int *b1Top, int *b1Bot, int *b2Top, int *b2Bot);
 int btlCellIndexAt(int16_t x, int16_t y);
 void areaRowRect(int i, int *x, int *y, int *w, int *h);
 void areaListPos(uint16_t area, uint8_t *page, uint8_t *row);
@@ -107,6 +108,11 @@ int main() {
   ck(cellPoint(1, bx, by) && cellPoint(0, cx, cy), "(the battle menu's cells were found)");
   onTap(bx, by);                                  // BAG
   onTap(cx, cy);                                  // the only item: the Master Ball
+  {                                               // it asks first (v4.18): YES
+    int c1t, c1b, c2t, c2b;
+    uiConfirmRects(&c1t, &c1b, &c2t, &c2b);
+    onTap(233, (int16_t)((c1t + c1b) / 2));
+  }
   ck(wildCaught && btlOver, "the Master Ball catches it");
   for (int t = 0; t < 40 && battleOpen; t++) onTap(233, 233);
   ck(!battleOpen, "(the fight closed)");

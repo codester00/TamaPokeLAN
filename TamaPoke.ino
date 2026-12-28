@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.17"
+#define FW_VERSION "4.18"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -792,6 +792,9 @@ bool btlLinkHost = false;
 bool lanQuitConfirm = false;
 // RUN from any fight but a wild one asks first (v4.12): running is a loss.
 bool btlRunAsk = false;
+// The Master Ball asks before it is thrown (owner, v4.18): there is one, it
+// is never sold, and a stray tap in the battle bag used to spend it.
+bool btlMasterAsk = false;
 uint32_t lanWaitSince = 0;   // 0 = not currently waiting on the rival
 
 // True whenever this device has done everything it can for the current turn
@@ -6831,6 +6834,7 @@ void startLinkBattle() {
   btlEnterUntil[0] = btlEnterUntil[1] = 0;
   btlHideReset(0); btlHideReset(1);
   btlRunAsk = false;
+  btlMasterAsk = false;
   btlHpShown[0] = btlYou.maxHp;
   btlHpShown[1] = btlFoe.maxHp;
   btlSyncSprite(0, btlYou);
@@ -6877,6 +6881,7 @@ void startTrainerBattle(uint8_t idx, bool hard) {
   btlEnterUntil[0] = btlEnterUntil[1] = 0;
   btlHideReset(0); btlHideReset(1);
   btlRunAsk = false;
+  btlMasterAsk = false;
   btlHpShown[0] = btlYou.maxHp;
   btlHpShown[1] = btlFoe.maxHp;
   btlSyncSprite(0, btlYou);
@@ -6921,6 +6926,7 @@ void startBattle(int16_t dex, uint8_t lvl) {
   btlEnterUntil[0] = btlEnterUntil[1] = 0;
   btlHideReset(0); btlHideReset(1);
   btlRunAsk = false;
+  btlMasterAsk = false;
   btlHpShown[0] = btlYou.maxHp;
   btlHpShown[1] = btlFoe.maxHp;
   btlSyncSprite(0, btlYou);
@@ -8179,9 +8185,13 @@ void renderBattle() {
     }
   }
   if (btlOver) btlRunAsk = false;   // the fight ended under the question (the rival ran, the link dropped)
+  if (btlOver) btlMasterAsk = false;
   if (btlRunAsk)   // RUN from a trainer, the zone, the Hall or a rival: a loss (v4.12)
     drawConfirmPanel(T(S_RUN_Q), nullptr, nullptr, UI_BAR_BAD,
                      T(S_YES), UI_BAR_BAD, UI_WHITE, T(S_NO), UI_TRACK, UI_INK);
+  if (btlMasterAsk)
+    drawConfirmPanel(T(S_MASTER_Q), nullptr, nullptr, UI_INK,
+                     T(S_YES), UI_BAR_OK, UI_WHITE, T(S_NO), UI_TRACK, UI_INK);
   gfx->flush();
 }
 
@@ -8455,6 +8465,7 @@ static int8_t btlChargingSlot() {
 // League run ends -- and in LAN the rival is told, so both boards record it.
 static void btlForfeit() {
   btlRunAsk = false;
+  btlMasterAsk = false;
   btlMenu = 0;
   btlOver = true;
   btlWon = false;
@@ -8545,6 +8556,14 @@ void battleTap(int16_t x, int16_t y) {
     if (btlSwapDue) btlAfterFaint();    // a choice first, or straight on (v4.02)
     return;
   }
+  if (btlMasterAsk) {   // modal: YES throws it, NO goes back to the bag
+    int c1t, c1b, c2t, c2b;
+    uiConfirmRects(&c1t, &c1b, &c2t, &c2b);
+    bool inX = (x >= CONFIRM_BTN_X && x <= CONFIRM_BTN_X + CONFIRM_BTN_W);
+    if (inX && y >= c1t && y <= c1b) { btlMasterAsk = false; btlThrowBall(IT_MASTERBALL); return; }
+    if (inX && y >= c2t && y <= c2b) { btlMasterAsk = false; sfxPlay(SFX_TAP); }
+    return;
+  }
   if (btlRunAsk) {   // modal: only its two buttons answer
     int c1t, c1b, c2t, c2b;
     uiConfirmRects(&c1t, &c1b, &c2t, &c2b);
@@ -8621,6 +8640,7 @@ void battleTap(int16_t x, int16_t y) {
       // uiButtonDisabled() exists to prevent on the home row.
       if (itemIsBall(k)) {
         if (!btlWild) { sfxPlay(SFX_DENY); return; }
+        if (k == IT_MASTERBALL) { btlMasterAsk = true; sfxPlay(SFX_TAP); return; }
         btlThrowBall(k);
       } else {
         btlUseItem(k);
@@ -9771,6 +9791,7 @@ bool zoneStartFight(const ZoneFoe &f) {
   btlEnterUntil[0] = btlEnterUntil[1] = 0;
   btlHideReset(0); btlHideReset(1);
   btlRunAsk = false;
+  btlMasterAsk = false;
   btlHpShown[0] = btlYou.maxHp;
   btlHpShown[1] = btlFoe.maxHp;
   btlSyncSprite(0, btlYou);
@@ -10688,6 +10709,7 @@ bool bhallNextFight() {
   btlEnterUntil[0] = btlEnterUntil[1] = 0;
   btlHideReset(0); btlHideReset(1);
   btlRunAsk = false;
+  btlMasterAsk = false;
   btlHpShown[0] = btlYou.maxHp;
   btlHpShown[1] = btlFoe.maxHp;
   btlSyncSprite(0, btlYou);
@@ -12878,6 +12900,7 @@ bool startWildBattle(uint8_t region, bool hard) {
   btlEnterUntil[0] = btlEnterUntil[1] = 0;
   btlHideReset(0); btlHideReset(1);
   btlRunAsk = false;
+  btlMasterAsk = false;
   btlHpShown[0] = btlYou.maxHp;
   btlHpShown[1] = btlFoe.maxHp;
   btlSyncSprite(0, btlYou);
