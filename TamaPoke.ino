@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.21"
+#define FW_VERSION "4.22"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -12235,9 +12235,26 @@ void renderBag() {
       gfx->setTextSize(2);
       gfx->setCursor(92, y + 9);
       gfx->print(moveName(mv));
-      char pl[24];
-      snprintf(pl, sizeof(pl), "%s %u/%u  +%u", T(S_PP), ppLeftSlot(*puid, (uint8_t)s, mv, u),
-               ppMaxFor(mv, u), u);
+      // v4.22: say what the item WILL do, not only what the slot has.
+      // PP UP / PP MAX: "PP 15/15 -> 18   PP UPS 0/3" (the max it would reach;
+      // the PP left stays until a rest). ETHER: "PP 5/15 -> 15".
+      uint8_t left = ppLeftSlot(*puid, (uint8_t)s, mv, u), mx = ppMaxFor(mv, u);
+      char pl[48];
+      int w;
+      if (ppPickItem == IT_ETHER) {
+        uint16_t to = (uint16_t)left + (uint16_t)itemEntry(IT_ETHER).param;
+        if (to > mx) to = mx;
+        w = can ? snprintf(pl, sizeof(pl), "%s %u/%u -> %u", T(S_PP), left, mx, (unsigned)to)
+                : snprintf(pl, sizeof(pl), "%s %u/%u", T(S_PP), left, mx);
+      } else {
+        ItemKey k = itemPicksRow((ItemKey)ppPickItem) ? (ItemKey)ppPickItem : IT_PPUP;
+        uint8_t to = (uint8_t)(u + itemEntry(k).amount);
+        if (to > PP_UPS_MAX) to = PP_UPS_MAX;
+        w = can ? snprintf(pl, sizeof(pl), "%s %u/%u -> %u   ", T(S_PP), left, mx, ppMaxFor(mv, to))
+                : snprintf(pl, sizeof(pl), "%s %u/%u   ", T(S_PP), left, mx);
+        if (w > 0 && w < (int)sizeof(pl))
+          snprintf(pl + w, sizeof(pl) - w, T(S_PPUP_UPS_FMT), u, (unsigned)PP_UPS_MAX);
+      }
       gfx->setTextSize(1);
       gfx->setCursor(92, y + 31);
       gfx->print(pl);

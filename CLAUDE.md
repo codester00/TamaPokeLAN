@@ -944,6 +944,15 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: the PP UP list says what it will do (v4.22)
+
+Owner, 2026-12-31: a player read the bag's move list ("PP 15/15 +0") as a PP UP
+having no effect -- the +0 was the slot's Ups so far. Each row now reads
+"PP left/max -> new max   PP UPS u/3" (`S_PPUP_UPS_FMT`; PP MAX's gain by its
+`amount`), a full slot drops the arrow, and ETHER reads "PP left/max -> after".
+`ppup_test` reads the panel; negative-checked (gain from the current Ups, an
+arrow on a full slot).
+
 ### Done: the move picker shows PP (v4.21)
 
 Owner, 2026-12-28. `renderMovePick()` puts PP on each row, where the Moves card

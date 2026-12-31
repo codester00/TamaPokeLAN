@@ -318,6 +318,7 @@ enum StrId : uint16_t {
   S_TRIM_TITLE, S_TRIM_ASK, S_TRIM_Q,  // a party of seven from before v4.15 sends one to the PC
   S_MASTER_Q,  // the Master Ball asks first (v4.18)
   S_ONEOFF_Q,  // a legendary or one-off asks before its fight (v4.19)
+  S_PPUP_UPS_FMT,  // PP UP's list: the slot's Ups so far, of three (v4.22)
   STR_COUNT
 };
 

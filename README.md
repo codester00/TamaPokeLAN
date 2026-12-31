@@ -3,7 +3,7 @@
 [![Flash in browser](https://img.shields.io/badge/flash-in%20browser-FF6B00?logo=googlechrome&logoColor=white)](https://codester00.github.io/TamaPokeLAN/web/)
 [![MakerWorld](https://img.shields.io/badge/MakerWorld-3D%20case-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/es/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi)
 ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C?logo=espressif&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-v4.21-8A2BE2)
+![Firmware](https://img.shields.io/badge/firmware-v4.22-8A2BE2)
 ![Code](https://img.shields.io/badge/code-MIT-blue)
 ![Languages](https://img.shields.io/badge/languages-6-FFCB05)
 [![Stars](https://img.shields.io/github/stars/DylanPDao/TamaPoke?style=flat&logo=github&color=yellow)](https://github.com/DylanPDao/TamaPoke/stargazers)
@@ -684,6 +684,9 @@ boards need v3.55 to fight each other (the link refuses an older build).
 (the party ring, or the creature you are raising when there is no party), then
 which move, and raises that move's PP by **a fifth of its base, rounded down —
 three times at most**: TACKLE 35 → 42 → 49 → 56, SURF 15 → 18 → 21 → 24. The
+move list shows each move's new maximum and its PP Ups so far
+(`PP 15/15 -> 18   PP UPS 0/3`, since v4.22; it read a bare `+0` before, which
+looked like no effect). The PP left fills to the new maximum at the next rest. The
 PP Ups belong to the creature (they travel with it through the party, Bill's PC,
 trades and LAN battles) and to the move SLOT: teaching a new move in that slot
 keeps them, which is simpler than the games, where a forgotten move loses its

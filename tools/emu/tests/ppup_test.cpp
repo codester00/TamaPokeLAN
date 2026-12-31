@@ -15,6 +15,7 @@
 #include "link.h"
 #include <cstdio>
 #include <cstring>
+#include <string>
 
 uint32_t g_seed = 0x99AA;
 FakeSerial Serial; FakeESP ESP; FakeWire Wire;
@@ -34,6 +35,14 @@ extern uint8_t bagPage, vitPick, ppUpWho;
 static const uint8_t PPUP_LIVE = 0xFE;   // the sketch's value
 
 static int bad = 0;
+static std::string printed() {
+  std::string log;
+  Arduino_Canvas::textLog = &log;
+  render();
+  Arduino_Canvas::textLog = nullptr;
+  return log;
+}
+static bool has(const std::string &s, const char *t) { return s.find(t) != std::string::npos; }
 static void ck(bool ok, const char *w) { printf("%s  %s\n", ok ? "PASS" : "FAIL", w); if (!ok) bad++; }
 
 static const int CX = 233, CY = 233;
@@ -64,10 +73,24 @@ int main() {
   bag.add(IT_PPUP, 5);
   tapBagItem(IT_PPUP);
   ck(ppUpWho == PPUP_LIVE, "no party: PP UP asks which of the live pet's moves");
+  {
+    // v4.22: each row says what this PP UP will do and how many the slot has
+    std::string t = printed();
+    ck(has(t, "PP 35/35 -> 42"), "the list shows TACKLE's max after this PP UP (35 -> 42)");
+    ck(has(t, "PP 15/15 -> 18"), "and SURF's (15 -> 18)");
+    ck(has(t, "PP UPS 0/3") && !has(t, "+0"), "the Ups so far read as 0 of 3, not a bare +0");
+  }
   tapRow(0);
   ck(ppUpsAt(pet.ppUps, 0) == 1 && bag.count(IT_PPUP) == 4, "a tap on TACKLE gives it one PP Up");
   for (int n = 0; n < 2; n++) { tapBagItem(IT_PPUP); tapRow(0); }
   ck(ppUpsAt(pet.ppUps, 0) == 3 && bag.count(IT_PPUP) == 2, "three on one move");
+  tapBagItem(IT_PPUP);
+  {
+    std::string t = printed();
+    ck(has(t, "PP UPS 3/3") && !has(t, "/56 ->"), "a full slot reads 3 of 3 with no gain promised");
+    ck(has(t, "PP 15/15 -> 18   PP UPS 0/3"), "the slot next to it still offers its gain");
+  }
+  onTap(10, 10);   // cancel: the item is kept
   tapBagItem(IT_PPUP); tapRow(0);
   ck(ppUpsAt(pet.ppUps, 0) == 3 && bag.count(IT_PPUP) == 2, "a fourth is refused and kept");
   tapBagItem(IT_PPUP); tapRow(2);
