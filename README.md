@@ -3,7 +3,7 @@
 [![Flash in browser](https://img.shields.io/badge/flash-in%20browser-FF6B00?logo=googlechrome&logoColor=white)](https://codester00.github.io/TamaPokeLAN/web/)
 [![MakerWorld](https://img.shields.io/badge/MakerWorld-3D%20case-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/es/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi)
 ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C?logo=espressif&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-v4.22-8A2BE2)
+![Firmware](https://img.shields.io/badge/firmware-v4.23-8A2BE2)
 ![Code](https://img.shields.io/badge/code-MIT-blue)
 ![Languages](https://img.shields.io/badge/languages-6-FFCB05)
 [![Stars](https://img.shields.io/github/stars/DylanPDao/TamaPoke?style=flat&logo=github&color=yellow)](https://github.com/DylanPDao/TamaPoke/stargazers)
@@ -693,7 +693,11 @@ keeps them, which is simpler than the games, where a forgotten move loses its
 PP Ups. A trade or a LAN battle needs v3.92 on both boards.
 
 **ETHER** (since v3.94): **10 PP back to one move**, never past its max, from the
-bag outside a fight (whose, then which move, like PP UP). **Wild drops only**, at
+bag outside a fight (whose, then which move, like PP UP) and, since v4.23, **in
+a fight**: the battle's BAG offers it, it asks which of the creature out's moves
+(each reads `PP 5/15 -> 15`; a full move is greyed and refused), and it costs
+the turn like any item. Not where the battle bag is off (the Battle Zone, the
+Hall, LAN), and not when PP is not counted. **Wild drops only**, at
 drop weight 2 of 122 (about 1.6% an item drawn), never sold — so, like the
 Master Ball, the Mart does not buy it either.
 

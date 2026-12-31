@@ -60,7 +60,7 @@
 // 3.29 was the first build after v3.28 (it was briefly "1.01", which read as a
 // downgrade and matched nothing); 3.30 starts creatures at fitness 75.
 // 3.33 adds trading between two boards; 3.34 the 8-hour grace decay.
-#define FW_VERSION "4.22"
+#define FW_VERSION "4.23"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -1153,6 +1153,10 @@ uint8_t btlMenu = 0;
 #define BTL_MENU_PICK 4
 #define BTL_MENU_SHIFT_Q 5
 #define BTL_MENU_SHIFT 6
+// An ETHER from the battle bag (v4.23): which of the creature out's moves.
+// The four move cells, BACK returns to the bag.
+#define BTL_MENU_ETHER 7
+uint8_t btlEtherItem = 0;   // the ItemKey being used (IC_ETHER)
 #define BTL_LUNGE_MS 260
 #define BTL_HIT_MS 420
 char btlMsg[8][40];   // a turn now narrates stat changes too
@@ -7470,6 +7474,47 @@ static bool btlBagAt(uint8_t i, ItemKey *out) {
   return false;
 }
 
+// A move slot's PP ceiling in this fight: a TRANSFORM's borrowed move has the
+// table's PP (battleTransform()), the creature's own has its slot's PP Ups.
+// The FIGHT grid and the ETHER pick both draw it.
+static uint8_t btlPpMaxAt(uint8_t i) {
+  uint8_t mv = btlYou.moves[i];
+  if (!mv || mv >= MOVE_COUNT) return 0;
+  return btlYou.trueDex ? MOVE_TBL[mv].pp : ppMaxFor(mv, ppUpsAt(btlYou.ppUps, i));
+}
+// THE rule for an ETHER on slot i in a fight: a real move with PP to give
+// back, in a fight that counts PP. The pick's drawing and its tap both ask it.
+static bool btlEtherCan(uint8_t i) {
+  if (i >= MOVE_SLOTS || !btlYou.ppOn) return false;
+  uint8_t mv = btlYou.moves[i];
+  if (!mv || mv >= MOVE_COUNT || mv == MV_STRUGGLE) return false;
+  return btlYou.pp[i] < btlPpMaxAt(i);
+}
+static bool btlEtherAny() {
+  for (uint8_t i = 0; i < MOVE_SLOTS; i++) if (btlEtherCan(i)) return true;
+  return false;
+}
+// The PP slot i would have after the ETHER.
+static uint8_t btlEtherTo(uint8_t i) {
+  uint16_t to = (uint16_t)btlYou.pp[i] + (uint16_t)itemEntry((ItemKey)btlEtherItem).param;
+  uint8_t mx = btlPpMaxAt(i);
+  return to > mx ? mx : (uint8_t)to;
+}
+// Uses the ETHER on slot i: the item is spent, the PP comes back, the turn
+// is used (as in the games). The fight's PP reaches the PP book at its end
+// (btlRecordPp), as PP spent does.
+static void btlEtherOn(uint8_t i) {
+  if (!btlEtherCan(i)) { sfxPlay(SFX_DENY); return; }
+  ItemKey k = (ItemKey)btlEtherItem;
+  if (!bag.consume(k)) { sfxPlay(SFX_DENY); btlMenu = 0; return; }
+  btlYou.pp[i] = btlEtherTo(i);
+  btlMenu = 0;
+  sfxPlay(SFX_TAP);
+  btlSay(T(S_ITEM_USED), itemEntry(k).name);
+  btlSay(T(S_BTL_PP_BACK_FMT), moveName(btlYou.moves[i]));
+  btlResolve(0);
+}
+
 static void btlUseItem(ItemKey k) {
   const ItemEntry &e = itemEntry(k);
   bool useful = (e.category == IC_HEAL) ? btlYou.hp < btlYou.maxHp
@@ -8149,6 +8194,29 @@ void renderBattle() {
       gfx->setCursor(CX - (int)strlen(T(S_BAG_EMPTY)) * 3, BTL_GRID_Y + 40);
       gfx->print(T(S_BAG_EMPTY));
     }
+  } else if (btlMenu == BTL_MENU_ETHER) {
+    // An ETHER's move (v4.23): each of the four with "PP left/max -> after";
+    // a move with nothing to give back is greyed and reads only its PP.
+    drawBtlBack();
+    for (uint8_t i = 0; i < MOVE_SLOTS; i++) {
+      int x = BTL_CELL_X(i), y = BTL_CELL_Y(i);
+      uint8_t mv = btlYou.moves[i];
+      bool can = btlEtherCan(i);
+      gfx->fillRoundRect(x, y, BTL_CELL_W, BTL_CELL_H, 10, can ? UI_BG_DAY : UI_TRACK);
+      gfx->drawRoundRect(x, y, BTL_CELL_W, BTL_CELL_H, 10, can ? UI_INK : 0x8410);
+      if (!mv || mv >= MOVE_COUNT) continue;
+      const char *name = moveName(mv);
+      gfx->setTextColor(can ? UI_INK : 0x8410);
+      gfx->setTextSize(strlen(name) <= 11 ? 2 : 1);
+      gfx->setCursor(x + 10, y + 7);
+      gfx->print(name);
+      char pp[24];
+      if (can) snprintf(pp, sizeof(pp), "%s %u/%u -> %u", T(S_PP), btlYou.pp[i], btlPpMaxAt(i), btlEtherTo(i));
+      else snprintf(pp, sizeof(pp), "%s %u/%u", T(S_PP), btlYou.pp[i], btlPpMaxAt(i));
+      gfx->setTextSize(1);
+      gfx->setCursor(x + 10, y + 34);
+      gfx->print(pp);
+    }
   } else if (btlMenu == BTL_MENU_SHIFT_Q) {
     // "LEADER is about to use NAME. Change POKEMON?" over YES / NO, in the
     // grid's bottom row (the top row's band holds the question)
@@ -8239,7 +8307,7 @@ void renderBattle() {
       // the move is refused (battleTap asks the same battleSlotReady()).
       if (btlYou.ppOn) {
         char pp[12];
-        snprintf(pp, sizeof(pp), "%s %u/%u", T(S_PP), btlYou.pp[i], btlYou.trueDex ? MOVE_TBL[mv].pp : ppMaxFor(mv, ppUpsAt(btlYou.ppUps, i)));
+        snprintf(pp, sizeof(pp), "%s %u/%u", T(S_PP), btlYou.pp[i], btlPpMaxAt((uint8_t)i));
         gfx->setTextSize(1);
         gfx->setTextColor(battleSlotReady(btlYou, i) ? UI_INK : UI_BAR_BAD);
         gfx->setCursor(x + BTL_CELL_W - 8 - (int)strlen(pp) * 6, y + 38);
@@ -8705,12 +8773,28 @@ void battleTap(int16_t x, int16_t y) {
         if (!btlWild) { sfxPlay(SFX_DENY); return; }
         if (k == IT_MASTERBALL) { btlMasterAsk = true; sfxPlay(SFX_TAP); return; }
         btlThrowBall(k);
+      } else if (itemEntry(k).category == IC_ETHER) {
+        // which move: only if one has PP to give back (in a fight that counts PP)
+        if (!btlEtherAny()) { sfxPlay(SFX_DENY); btlSay("%s", T(S_ITEM_NOUSE)); btlMenu = 0; return; }
+        btlEtherItem = (uint8_t)k;
+        btlMenu = BTL_MENU_ETHER;
+        sfxPlay(SFX_TAP);
       } else {
         btlUseItem(k);
       }
       return;
     }
     btlMenu = 0;      // anywhere else backs out
+    return;
+  }
+  if (btlMenu == BTL_MENU_ETHER) {
+    if (btlBackTap(x, y)) { btlMenu = 3; return; }   // back to the bag, the item kept
+    for (uint8_t i = 0; i < MOVE_SLOTS; i++) {
+      if (!btlCellHit(i, x, y)) continue;
+      btlEtherOn(i);   // refuses (and keeps it) on a move with nothing to give back
+      return;
+    }
+    btlMenu = 3;      // anywhere else: back to the bag, the item kept
     return;
   }
   if (btlMenu == BTL_MENU_SHIFT_Q) {

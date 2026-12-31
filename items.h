@@ -162,7 +162,8 @@ inline bool itemPicksRow(ItemKey k) {
   return c == IC_PPUP || c == IC_ETHER || c == IC_IVCAP;
 }
 // Usable from inside a fight. Training is permanent and belongs to the care
-// sim, so it stays out of the battle bag.
+// sim, so it stays out of the battle bag. ETHER joined in v4.23: it asks which
+// of the creature out's moves (BTL_MENU_ETHER), as in the games.
 //
 // Stated as what IS allowed, not as "anything but training": that was a list
 // of exclusions, and the Linking Cord would have walked straight into the
@@ -170,7 +171,7 @@ inline bool itemPicksRow(ItemKey k) {
 inline bool itemUsableInBattle(ItemKey k) {
   if (!itemValid(k)) return false;
   uint8_t c = itemEntry(k).category;
-  return c == IC_BALL || c == IC_HEAL || c == IC_CURE || c == IC_XSTAT;
+  return c == IC_BALL || c == IC_HEAL || c == IC_CURE || c == IC_XSTAT || c == IC_ETHER;
 }
 
 // The Poke Mart's catalogue, derived from `price` rather than restated as its

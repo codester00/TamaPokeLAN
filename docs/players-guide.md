@@ -698,7 +698,7 @@ Open the **BAG** from the menu.
 | **Linking Cord** | Marks the Pokemon you are raising to evolve as if traded. Kept if it would do nothing. |
 | **PP Up** | Pick a Pokemon and a move: that move gets a fifth more PP, up to three times. It stays with the Pokemon. The list shows each move's new maximum and how many PP Ups it has ("PP 15/15 -> 18, PP UPS 0/3"). The PP left fills up to the new maximum at the next full rest. |
 | **PP Max** | Fills every PP Up a move still has room for, at once. |
-| **Ether** | 10 PP back to one move. |
+| **Ether** | 10 PP back to one move, never past its maximum. Works from the bag and in battle: in a fight, tap it in the battle's BAG and pick the move ("PP 5/15 -> 15"); it uses your turn. |
 | **Bottle Cap** | Raises one IV of your choice to 31. |
 | **Balls, potions, Full Heal, X items** | In battle only, from the battle's BAG. |
 

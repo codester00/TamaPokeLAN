@@ -319,6 +319,7 @@ enum StrId : uint16_t {
   S_MASTER_Q,  // the Master Ball asks first (v4.18)
   S_ONEOFF_Q,  // a legendary or one-off asks before its fight (v4.19)
   S_PPUP_UPS_FMT,  // PP UP's list: the slot's Ups so far, of three (v4.22)
+  S_BTL_PP_BACK_FMT,  // an ETHER in a fight: the move's PP came back (v4.23)
   STR_COUNT
 };
 

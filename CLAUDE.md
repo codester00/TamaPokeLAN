@@ -944,6 +944,19 @@ easy gyms pay half of hard; five chains evolve twice at once today (Ursaluna,
 Mamoswine, Kingambit, Azumarill, Blissey), fixes proposed in plan § E11. The handoff for
 a new session is **HANDOVER.md § 1h** (v3.97, 2026-11-04).
 
+### Done: ETHER in a fight (v4.23)
+
+Owner, 2026-12-31. `itemUsableInBattle()` names `IC_ETHER`; the battle bag's
+tap opens `BTL_MENU_ETHER` (7, the four move cells, BACK and a miss return to
+the bag) when `btlEtherAny()`, else refuses and keeps it. **`btlEtherCan(i)`**
+is THE rule (PP counted, a real move, below `btlPpMaxAt(i)`) for the drawing
+and the tap; `btlEtherOn()` spends it, raises `btlYou.pp[i]` to at most the
+max and costs the turn (`btlResolve(0)`). `btlPpMaxAt()` is also the FIGHT
+grid's PP figure now (a TRANSFORM's borrowed move: the table's PP). The book
+gets it at the fight's end through `btlRecordPp()`, as spent PP does.
+`btlether_test`; negative-checked (no turn used, a full move accepted, not in
+the battle bag).
+
 ### Done: the PP UP list says what it will do (v4.22)
 
 Owner, 2026-12-31: a player read the bag's move list ("PP 15/15 +0") as a PP UP
